@@ -14,8 +14,20 @@ Proje ilk olarak bağımsız bir uygulama olarak geliştirilecek. Yayın ve canl
 
 ## Geliştirme durumu
 
-Repo iskeleti hazır. Uygulama kurulumu frontend ile başlayacak, ardından FastAPI altyapısı eklenecek.
+Repo iskeleti ve frontend başlangıç ekranı hazır. Sıradaki adım FastAPI kurulumu.
 
 ## İlerleme
 
 [Proje ilerlemesi](docs/ilerleme.md) sayfasından frontend, backend ve veri/RAG kayıtlarına ulaşabilirsin.
+
+## Frontend'i yerelde çalıştırma
+
+Node.js 22.12+ (veya 20.19+) gerekir. Repo kökünden çalıştır:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Vite'ın terminalde gösterdiği yerel adresi aç. Üretim derlemesini doğrulamak için `npm run build` çalıştır.
