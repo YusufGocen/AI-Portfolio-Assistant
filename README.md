@@ -12,14 +12,6 @@ Yusuf Göçen'in eğitimi, deneyimi, teknik yetkinlikleri ve projeleri hakkında
 
 Proje ilk olarak bağımsız bir uygulama olarak geliştirilecek. Yayın ve canlı ortam testlerinden sonra sohbet arayüzü mevcut portfolyoya açılır bileşen olarak entegre edilecek.
 
-## Geliştirme durumu
-
-Repo iskeleti ve frontend başlangıç ekranı hazır. Sıradaki adım FastAPI kurulumu.
-
-## İlerleme
-
-[Proje ilerlemesi](docs/ilerleme.md) sayfasından frontend, backend ve veri/RAG kayıtlarına ulaşabilirsin.
-
 ## Frontend'i yerelde çalıştırma
 
 Node.js 22.12+ (veya 20.19+) gerekir. Repo kökünden çalıştır:
