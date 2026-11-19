@@ -23,3 +23,21 @@ npm run dev
 ```
 
 Vite'ın terminalde gösterdiği yerel adresi aç. Üretim derlemesini doğrulamak için `npm run build` çalıştır.
+
+## Backend'i yerelde çalıştırma
+
+Python 3.12 ile repo kökünden ilk kurulumu yap:
+
+```bash
+cd backend
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+`backend/` klasöründeyken sunucuyu başlat:
+
+```bash
+.venv/bin/python -m uvicorn app.main:app --reload
+```
+
+Sağlık kontrolü [GET /api/v1/health](http://127.0.0.1:8000/api/v1/health) adresinde `200 OK` ve `{"status":"ok"}` döndürür. Swagger arayüzü [`/docs`](http://127.0.0.1:8000/docs) adresindedir.
