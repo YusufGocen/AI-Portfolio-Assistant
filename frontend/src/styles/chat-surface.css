@@ -240,17 +240,17 @@
     conic-gradient(
       from 71deg at 0 50%,
       transparent 0deg,
-      rgb(63 106 243 / 34%) 8deg,
+      rgb(63 106 243 / 23%) 8deg,
       transparent 14deg,
-      rgb(36 81 222 / 46%) 19deg,
+      rgb(36 81 222 / 31%) 19deg,
       transparent 25deg,
-      rgb(85 122 245 / 30%) 32deg,
+      rgb(85 122 245 / 21%) 32deg,
       transparent 39deg
     ),
-    radial-gradient(ellipse 55% 34% at 0 50%, rgb(39 79 223 / 52%), transparent),
-    radial-gradient(ellipse 85% 47% at 0 50%, rgb(113 161 255 / 23%), transparent);
+    radial-gradient(ellipse 55% 34% at 0 50%, rgb(39 79 223 / 35%), transparent),
+    radial-gradient(ellipse 85% 47% at 0 50%, rgb(113 161 255 / 15%), transparent);
   mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 13%, rgb(0 0 0 / 45%) 66%, transparent);
-  filter: blur(.095em);
+  filter: blur(.055em);
 }
 
 @keyframes wordmark-reveal {
