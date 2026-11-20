@@ -1,52 +1,37 @@
 import type { CSSProperties } from 'react'
 
-const lines = [
-  'const [draft, setDraft] = useState("")',
-  'export function Chat() {',
-  'const reply = await fetch("/api/v1/chat")',
-  'return <Message role="assistant" />',
-  'messages.map(renderMessage)',
-  'const assistant = createAssistant()',
-  'useEffect(() => syncMessages(), [messages])',
-  'const handleSubmit = (event) => {',
-  'const response = await reply.json()',
-  'return <ChatPanel messages={messages} />',
-  'import { useState } from "react"',
-  'const next = [...messages, message]',
+const terms = [
+  'function', 'class', 'method', 'if', 'else', 'return', 'const', 'let',
+  'async', 'await', 'import', 'export', 'interface', 'type', 'extends',
+  'new', 'this', 'super', 'try', 'catch', 'throw', 'finally', 'for',
+  'while', 'switch', 'case', 'break', 'continue', 'yield', 'lambda',
+  'def', 'from', 'public', 'private', 'static', 'enum', 'struct',
+  'match', 'where', 'package', 'module', 'trait', 'override',
 ] as const
 
-const columns = [
-  { position: 2, duration: 29, delay: -9 },
-  { position: 17, duration: 37, delay: -23 },
-  { position: 32, duration: 33, delay: -18 },
-  { position: 49, duration: 42, delay: -32 },
-  { position: 65, duration: 35, delay: -26 },
-  { position: 80, duration: 39, delay: -15 },
-  { position: 94, duration: 31, delay: -21 },
-] as const
+const lanes = Array.from({ length: 28 }, (_, index) => {
+  const duration = 3.1 + ((index * 7) % 15) * 0.15
+  const phase = ((index * 17 + 5) % 29) / 29
+  const offset = index * 5
+
+  return {
+    key: index,
+    words: [0, 1, 2].map((step) => terms[(offset + step) % terms.length]),
+    style: {
+      '--rain-x': ((index + 0.5) / 28) * 100 + '%',
+      '--rain-duration': duration + 's',
+      '--rain-delay': -duration * phase + 's',
+      '--rain-rest': phase * 80 + 'vh',
+    } as CSSProperties,
+  }
+})
 
 export function CodeBackdrop() {
   return (
     <div className="code-backdrop" aria-hidden="true">
-      {columns.map(({ position, duration, delay }, index) => (
-        <div
-          key={position}
-          className="code-backdrop__lane"
-          style={{
-            '--code-position': position + '%',
-            '--code-duration': duration + 's',
-            '--code-delay': delay + 's',
-          } as CSSProperties}
-        >
-          <div className="code-backdrop__track">
-            {[0, 1].map((copy) => (
-              <div className="code-backdrop__group" key={copy}>
-                {lines.map((lineKey, offset) => (
-                  <code key={lineKey}>{lines[(index * 3 + offset) % lines.length]}</code>
-                ))}
-              </div>
-            ))}
-          </div>
+      {lanes.map(({ key, words, style }) => (
+        <div key={key} className="code-backdrop__lane" style={style}>
+          {words.map((word) => <span key={word}>{word}</span>)}
         </div>
       ))}
     </div>

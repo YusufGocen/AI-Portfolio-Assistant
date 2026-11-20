@@ -49,72 +49,61 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  color: #c5c2d1;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 93%, transparent);
 }
 
 .code-backdrop__lane {
   position: absolute;
-  inset-block-start: 0;
-  left: var(--code-position);
-  max-width: min(16vw, 15rem);
+  top: 0;
+  left: var(--rain-x);
+  display: flex;
+  gap: .35em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: clamp(8px, .8vw, 11px);
+  letter-spacing: -.13em;
+  line-height: 1;
+  color: #dfdce8;
+  text-shadow: 0 0 3px #fff, 0 0 8px #fff;
+  mask-image: linear-gradient(to bottom, transparent, #000 78%);
+  opacity: .54;
+  animation: code-fall var(--rain-duration) linear var(--rain-delay) infinite;
 }
 
-.code-backdrop__track {
-  animation: code-flow var(--code-duration) linear var(--code-delay) infinite;
+.code-backdrop__lane span {
+  pointer-events: auto;
 }
 
-.code-backdrop__lane:has(code:hover) .code-backdrop__track {
+.code-backdrop__lane span:last-child {
+  color: #c9c3d9;
+  text-shadow: 0 0 3px #fff, 0 0 8px #fff, 0 0 12px #e9e0ff;
+}
+
+.code-backdrop__lane:hover {
+  color: #ad90d1;
+  opacity: .85;
   animation-play-state: paused;
 }
 
-.code-backdrop__lane::before {
-  position: absolute;
-  inset-block-start: 0;
-  left: 0;
-  width: 1px;
-  height: 100dvh;
-  background: linear-gradient(transparent, #efecf4, transparent);
-  content: "";
+@keyframes code-fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100dvh); }
 }
 
-.code-backdrop__group {
-  display: grid;
-  gap: clamp(3rem, 10vh, 7.5rem);
-  padding-block-end: clamp(3rem, 10vh, 7.5rem);
-}
-
-.code-backdrop__group code {
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  pointer-events: auto;
-  font-size: 0.7rem;
-  opacity: 0.28;
-  text-shadow: 0 0 5px #fff, 0 0 9px #fff;
-  transition: opacity 150ms, color 150ms;
-}
-
-.code-backdrop__group code:hover {
-  color: #9876c8;
-  opacity: .86;
-}
-
-@keyframes code-flow {
-  from { transform: translateY(-50%); }
-  to { transform: translateY(0); }
+@media (max-width: 639px) {
+  .code-backdrop__lane:nth-child(2n) {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .code-backdrop__track,
+  .code-backdrop__lane,
   .chat-typing-dot {
     animation: none;
   }
 
-  .code-backdrop__group code {
-    transition: none;
+  .code-backdrop__lane {
+    top: var(--rain-rest);
   }
 }
