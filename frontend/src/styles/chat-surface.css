@@ -211,3 +211,12 @@
   background: currentColor;
   box-shadow: inset -1px 0 rgb(255 255 255 / 10%), 1px 2px #b3b4bb;
 }
+
+.welcome-wordmark__symbol {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--pixel-size) * .79);
+  font-weight: 500;
+  line-height: 1;
+  opacity: .8;
+}

@@ -23,14 +23,16 @@ export function ChatPage() {
         }} />
 
         <main className="flex min-h-0 flex-1 flex-col">
-          {messages.length > 0 ? (
-            <MessageList messages={messages} pending={pending} error={error} onRetry={retryReply} />
-          ) : (
-            <div className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
-              <div className="my-auto">
-                <ChatWelcome onQuestionSelect={sendMessage} />
-              </div>
+          <div
+            hidden={messages.length > 0}
+            className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"
+          >
+            <div className="my-auto">
+              <ChatWelcome onQuestionSelect={sendMessage} />
             </div>
+          </div>
+          {messages.length > 0 && (
+            <MessageList messages={messages} pending={pending} error={error} onRetry={retryReply} />
           )}
         </main>
 
