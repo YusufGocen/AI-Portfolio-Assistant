@@ -195,18 +195,10 @@
   line-height: 1.05;
 }
 
-.welcome-wordmark__frame {
-  display: inline-block;
-  max-width: 100%;
-  padding: .19em .5em .23em;
-  border: 1px solid rgb(56 118 223 / 26%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 42%);
-}
-
 .welcome-wordmark__track {
   position: relative;
-  display: block;
+  display: inline-block;
+  max-width: 100%;
   white-space: nowrap;
   isolation: isolate;
 }
@@ -220,10 +212,6 @@
   font: italic 800 1em / 1.05 system-ui, sans-serif;
   letter-spacing: -.045em;
   animation: wordmark-reveal var(--wordmark-reveal);
-}
-
-.welcome-wordmark__name {
-  font-family: Georgia, "Times New Roman", serif;
 }
 
 .welcome-wordmark__front {
