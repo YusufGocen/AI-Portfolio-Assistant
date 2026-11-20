@@ -12,7 +12,7 @@ function hex(value: number, length: number) {
 }
 
 const fragments = Array.from({ length: 48 }, (_, index) => {
-  const duration = .51 + (index % 6) * .045
+  const duration = .24 + (index % 6) * .024
 
   return {
     prefix: '0x' + (0x1000 + index * 29).toString(16).toUpperCase(),
@@ -41,15 +41,43 @@ export function BackdropFragments() {
 
     if (!element || !scene) return
 
+    let hoveredFragment: string | undefined
+
+    const setHoveredFragment = (fragment: string | undefined) => {
+      if (fragment === hoveredFragment) return
+
+      const updateRate = (id: string | undefined, rate: number) => {
+        if (!id) return
+
+        for (const animation of element.getAnimations({ subtree: true })) {
+          if (!(animation instanceof CSSAnimation) || animation.animationName !== 'fragment-cycle') continue
+
+          const effect = animation.effect
+          if (effect instanceof KeyframeEffect &&
+            effect.target?.closest<HTMLElement>('[data-fragment]')?.dataset.fragment === id) {
+            animation.updatePlaybackRate(rate)
+          }
+        }
+      }
+
+      updateRate(hoveredFragment, 1)
+      updateRate(fragment, .55)
+      hoveredFragment = fragment
+    }
+
     const updateSpotlight = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
 
       const bounds = element.getBoundingClientRect()
       element.style.setProperty('--cursor-x', event.clientX - bounds.left + 'px')
       element.style.setProperty('--cursor-y', event.clientY - bounds.top + 'px')
+
+      const target = event.target instanceof Element ? event.target : null
+      setHoveredFragment(target?.closest<HTMLElement>('[data-fragment]')?.dataset.fragment)
     }
 
     const clearSpotlight = () => {
+      setHoveredFragment(undefined)
       element.style.removeProperty('--cursor-x')
       element.style.removeProperty('--cursor-y')
     }
@@ -68,7 +96,7 @@ export function BackdropFragments() {
       {['neutral', 'highlight'].map((layer) => (
         <div key={layer} className={`backdrop-fragments backdrop-fragments--${layer}`}>
           {fragments.map(({ prefix, variants, style }) => (
-            <div key={prefix} className="backdrop-fragment" style={style}>
+            <div key={prefix} className="backdrop-fragment" data-fragment={prefix} style={style}>
               <span>{prefix}</span>
               <div className="backdrop-fragment__variants">
                 {variants.map((variant) => <span key={variant}>{variant}</span>)}

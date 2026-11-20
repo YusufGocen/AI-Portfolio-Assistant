@@ -123,12 +123,16 @@
   color: #eeedf1;
   font-size: clamp(9px, .84vw, 13px);
   line-height: 1.1;
-  animation: fragment-drift var(--fragment-duration) linear var(--fragment-phase) infinite alternate;
+  animation: fragment-drift 1.6s ease-in-out var(--fragment-phase) infinite alternate;
+}
+
+.backdrop-fragments--neutral .backdrop-fragment {
+  pointer-events: auto;
 }
 
 @keyframes fragment-drift {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(12px); }
+  from { transform: translateY(-2px); }
+  to { transform: translateY(2px); }
 }
 
 .backdrop-fragment__variants {
