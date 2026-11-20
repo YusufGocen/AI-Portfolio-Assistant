@@ -10,16 +10,18 @@ const terms = [
   'match', 'where', 'package', 'module', 'trait', 'override',
 ] as const
 
-const lanes = Array.from({ length: 28 }, (_, index) => {
+const laneCount = 56
+
+const lanes = Array.from({ length: laneCount }, (_, index) => {
   const duration = 3.1 + ((index * 7) % 15) * 0.15
-  const phase = ((index * 17 + 5) % 29) / 29
+  const phase = ((index * 17 + 5) % 59) / 59
   const offset = index * 5
 
   return {
     key: index,
     words: [0, 1, 2].map((step) => terms[(offset + step) % terms.length]),
     style: {
-      '--rain-x': ((index + 0.5) / 28) * 100 + '%',
+      '--rain-x': ((index + 0.5) / laneCount) * 100 + '%',
       '--rain-duration': duration + 's',
       '--rain-delay': -duration * phase + 's',
       '--rain-rest': phase * 80 + 'vh',

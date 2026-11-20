@@ -12,7 +12,7 @@ function hex(value: number, length: number) {
 }
 
 const fragments = Array.from({ length: 48 }, (_, index) => {
-  const duration = 1.55 + (index % 6) * .16
+  const duration = .51 + (index % 6) * .045
 
   return {
     prefix: '0x' + (0x1000 + index * 29).toString(16).toUpperCase(),

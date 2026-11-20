@@ -83,7 +83,10 @@
 .code-backdrop__lane:hover {
   color: #ad90d1;
   opacity: .85;
-  animation-play-state: paused;
+}
+
+.code-backdrop__lane:hover span:last-child {
+  color: #ad90d1;
 }
 
 @keyframes code-fall {
@@ -120,6 +123,12 @@
   color: #eeedf1;
   font-size: clamp(9px, .84vw, 13px);
   line-height: 1.1;
+  animation: fragment-drift var(--fragment-duration) linear var(--fragment-phase) infinite alternate;
+}
+
+@keyframes fragment-drift {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(12px); }
 }
 
 .backdrop-fragment__variants {
@@ -162,6 +171,7 @@
 @media (prefers-reduced-motion: reduce) {
   .code-backdrop__lane,
   .chat-typing-dot,
+  .backdrop-fragment,
   .backdrop-fragment__variants span {
     animation: none;
   }
