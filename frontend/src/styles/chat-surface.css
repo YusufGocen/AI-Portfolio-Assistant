@@ -197,13 +197,14 @@
   flex-wrap: wrap;
   column-gap: clamp(.75rem, 2.3vw, 2rem);
   row-gap: .6rem;
+  font-size: clamp(1.95rem, 4.5vw, 3.6rem);
 }
 
 .welcome-wordmark__banner {
   width: max-content;
   color: #111827;
   font-family: Menlo, Consolas, monospace;
-  font-size: clamp(.55rem, 1.5vw, .92rem);
+  font-size: .112em;
   font-weight: 400;
   line-height: 1.14;
   text-align: left;
@@ -211,10 +212,10 @@
 }
 
 .welcome-wordmark__accent {
-  background: linear-gradient(105deg, #087fc5, #0865df 48%, #2445e1);
+  background: linear-gradient(100deg, #06aaf1 0%, #087cf8 48%, #173fff 100%);
   background-clip: text;
   color: transparent;
-  font: italic 800 clamp(1.35rem, 4vw, 2.75rem) / 1.2 system-ui, sans-serif;
+  font: italic 800 1em / 1.05 system-ui, sans-serif;
   letter-spacing: -.045em;
   padding-inline: .08em;
 }
