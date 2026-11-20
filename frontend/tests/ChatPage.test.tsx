@@ -41,7 +41,7 @@ it('ignores blank drafts and cancels an in-flight reply when a new chat starts',
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
   expect(document.activeElement).toBe(input)
   expect(screen.queryByRole('log')).toBeNull()
-  expect(screen.getByRole('heading', { name: 'Yusuf AI Asistanı' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Yusuf' })).toBeTruthy()
 
   await user.click(screen.getByRole('button', { name: 'Eğitim' }))
   await screen.findByText(/Bu bir örnek asistan yanıtı/)

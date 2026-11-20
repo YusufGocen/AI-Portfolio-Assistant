@@ -16,7 +16,7 @@ export function ChatPage() {
   return (
     <div className="chat-scene relative isolate grid h-dvh grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden p-2 text-slate-950 sm:p-6">
       <CodeBackdrop />
-      <div className="chat-panel relative flex w-full max-w-5xl flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+      <div className="chat-panel relative flex w-full max-w-[54rem] flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
         <ChatHeader onNewChat={() => {
           resetChat()
           inputRef.current?.focus()

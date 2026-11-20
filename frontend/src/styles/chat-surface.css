@@ -3,7 +3,7 @@
 }
 
 .chat-panel {
-  height: min(42rem, 100%);
+  height: min(36rem, 100%);
   background: linear-gradient(155deg, #fff 35%, #fcfaff 100%);
   border: 1px solid #e9e4f1;
   box-shadow: 0 30px 75px -33px rgb(73 48 116 / 25%), inset 0 1px 0 #fff;
@@ -187,4 +187,27 @@
   .backdrop-fragment__variants span:not(:first-child) {
     visibility: hidden;
   }
+}
+
+.welcome-wordmark {
+  --pixel-size: clamp(.37rem, 1.05vw, .72rem);
+  color: #191a20;
+}
+
+.welcome-wordmark__letters {
+  display: inline-flex;
+  gap: calc(var(--pixel-size) * .7);
+  vertical-align: middle;
+}
+
+.welcome-wordmark__glyph {
+  display: grid;
+  grid-template-columns: repeat(5, var(--pixel-size));
+  grid-auto-rows: calc(var(--pixel-size) * .85);
+  row-gap: 1px;
+}
+
+.welcome-wordmark__pixel {
+  background: currentColor;
+  box-shadow: inset -1px 0 rgb(255 255 255 / 10%), 1px 2px #b3b4bb;
 }
