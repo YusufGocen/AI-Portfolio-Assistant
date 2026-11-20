@@ -190,6 +190,7 @@
 }
 
 .welcome-wordmark {
+  --wordmark-gradient: linear-gradient(100deg, #06aaf1 0%, #087cf8 48%, #173fff 100%);
   --wordmark-reveal: 1.32s cubic-bezier(.35, .05, .4, 1) .12s both;
   font-size: clamp(1.33rem, 5.1vw, 3.6rem);
   line-height: 1.05;
@@ -206,7 +207,7 @@
 .welcome-wordmark__text {
   display: block;
   padding: .05em .08em .09em;
-  background: linear-gradient(100deg, #06aaf1 0%, #087cf8 48%, #173fff 100%);
+  background: var(--wordmark-gradient);
   background-clip: text;
   color: transparent;
   font: italic 800 1em / 1.05 system-ui, sans-serif;
@@ -236,21 +237,28 @@
   width: clamp(5rem, 28vw, 22rem);
   height: 2.35em;
   transform: translateY(-50%);
-  background:
+  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 13%, rgb(0 0 0 / 45%) 66%, transparent);
+  filter: blur(.055em);
+}
+
+.welcome-wordmark__beam::before {
+  position: absolute;
+  inset: 0;
+  background: var(--wordmark-gradient);
+  content: "";
+  mask-image:
     conic-gradient(
       from 71deg at 0 50%,
       transparent 0deg,
-      rgb(63 106 243 / 23%) 8deg,
+      rgb(0 0 0 / 23%) 8deg,
       transparent 14deg,
-      rgb(36 81 222 / 31%) 19deg,
+      rgb(0 0 0 / 31%) 19deg,
       transparent 25deg,
-      rgb(85 122 245 / 21%) 32deg,
+      rgb(0 0 0 / 21%) 32deg,
       transparent 39deg
     ),
-    radial-gradient(ellipse 55% 34% at 0 50%, rgb(39 79 223 / 35%), transparent),
-    radial-gradient(ellipse 85% 47% at 0 50%, rgb(113 161 255 / 15%), transparent);
-  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 13%, rgb(0 0 0 / 45%) 66%, transparent);
-  filter: blur(.055em);
+    radial-gradient(ellipse 55% 34% at 0 50%, rgb(0 0 0 / 35%), transparent),
+    radial-gradient(ellipse 85% 47% at 0 50%, rgb(0 0 0 / 15%), transparent);
 }
 
 @keyframes wordmark-reveal {
