@@ -1,3 +1,5 @@
+import { ChatAvatar } from './ChatAvatar'
+
 type ChatReplyStatusProps = {
   pending: boolean
   error: string | null
@@ -7,9 +9,15 @@ type ChatReplyStatusProps = {
 export function ChatReplyStatus({ pending, error, onRetry }: ChatReplyStatusProps) {
   if (pending) {
     return (
-      <p role="status" className="w-fit rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-blue-900">
-        Asistan yanıt hazırlıyor…
-      </p>
+      <div className="flex items-center gap-2.5">
+        <ChatAvatar role="assistant" />
+        <div role="status" className="chat-bubble flex items-center gap-1.5 rounded-2xl px-4 py-3">
+          <span className="sr-only">Asistan yanıt hazırlıyor…</span>
+          {[0, 1, 2].map((dot) => (
+            <span key={dot} aria-hidden="true" className="chat-typing-dot size-1.5 rounded-full" />
+          ))}
+        </div>
+      </div>
     )
   }
 

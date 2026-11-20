@@ -16,7 +16,12 @@ export function useChat() {
   useEffect(() => () => activeRequest.current?.abort(), [])
 
   function appendMessage(role: ChatMessage['role'], content: string) {
-    const message = { id: crypto.randomUUID(), role, content }
+    const message = {
+      id: crypto.randomUUID(),
+      role,
+      content,
+      createdAt: new Date().toISOString(),
+    }
     setMessages((current) => [...current, message])
   }
 

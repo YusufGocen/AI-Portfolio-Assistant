@@ -10,9 +10,9 @@ export function QuestionCard({ topic, question, icon: Icon, onSelect }: Question
       type="button"
       title={question}
       onClick={onSelect}
-      className="flex min-h-11 h-full w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/75 px-2 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:px-3 sm:text-sm"
+      className="flex min-h-12 h-full w-full items-center gap-2.5 rounded-lg border border-slate-200/80 bg-slate-50/80 px-3 py-2 text-left text-xs font-medium text-slate-700 transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 sm:px-4 sm:text-sm"
     >
-      <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />
+      <Icon aria-hidden="true" className="size-4 shrink-0 text-slate-500" strokeWidth={1.8} />
       <span>{topic}</span>
     </button>
   )

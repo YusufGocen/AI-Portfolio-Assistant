@@ -1,23 +1,55 @@
 .chat-scene {
-  background:
-    radial-gradient(ellipse at 50% 12%, #fff 3%, transparent 56%),
-    radial-gradient(ellipse at 92% 86%, #e0ebff, transparent 43%),
-    radial-gradient(ellipse at 4% 94%, #e5eafd, transparent 43%),
-    #f3f6fc;
+  background: radial-gradient(ellipse at 50% 92%, #f4efff 0%, transparent 48%), #fff;
 }
 
 .chat-panel {
   height: min(42rem, 100%);
-  background: rgb(255 255 255 / 96%);
-  border: 1px solid rgb(105 131 187 / 20%);
-  box-shadow: 0 28px 70px -32px rgb(30 53 107 / 37%), inset 0 1px 0 #fff;
+  background: linear-gradient(155deg, #fff 35%, #fcfaff 100%);
+  border: 1px solid #e9e4f1;
+  box-shadow: 0 30px 75px -33px rgb(73 48 116 / 25%), inset 0 1px 0 #fff;
+}
+
+.chat-avatar {
+  color: #7545bd;
+  background: linear-gradient(145deg, #fff, #efe6ff);
+  border: 1px solid #ece2fc;
+  box-shadow: 0 5px 12px -8px #7956b7;
+}
+
+.chat-bubble {
+  background: #fff;
+  color: #27223a;
+  border: 1px solid #eee9f6;
+  box-shadow: 0 5px 15px -11px #7956b7;
+}
+
+.chat-bubble--user {
+  background: #eee5fb;
+  border-color: #e8dcf8;
+}
+
+.chat-send {
+  background: linear-gradient(145deg, #6334a3, #9a59d7);
+}
+
+.chat-typing-dot {
+  background: #8650c9;
+  animation: typing-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.chat-typing-dot:nth-of-type(3) { animation-delay: 150ms; }
+.chat-typing-dot:nth-of-type(4) { animation-delay: 300ms; }
+
+@keyframes typing-pulse {
+  from { opacity: .35; }
+  to { opacity: 1; }
 }
 
 .code-backdrop {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  color: #6c83b3;
+  color: #c5c2d1;
   pointer-events: none;
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 82%, transparent);
 }
@@ -37,6 +69,16 @@
   animation-play-state: paused;
 }
 
+.code-backdrop__lane::before {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  width: 1px;
+  height: 100dvh;
+  background: linear-gradient(transparent, #efecf4, transparent);
+  content: "";
+}
+
 .code-backdrop__group {
   display: grid;
   gap: clamp(3rem, 10vh, 7.5rem);
@@ -51,13 +93,14 @@
   white-space: nowrap;
   pointer-events: auto;
   font-size: 0.7rem;
-  opacity: 0.44;
+  opacity: 0.28;
+  text-shadow: 0 0 5px #fff, 0 0 9px #fff;
   transition: opacity 150ms, color 150ms;
 }
 
 .code-backdrop__group code:hover {
-  color: #155bd3;
-  opacity: 1;
+  color: #9876c8;
+  opacity: .86;
 }
 
 @keyframes code-flow {
@@ -66,7 +109,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .code-backdrop__track {
+  .code-backdrop__track,
+  .chat-typing-dot {
     animation: none;
   }
 

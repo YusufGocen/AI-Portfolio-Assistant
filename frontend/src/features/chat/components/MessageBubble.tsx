@@ -1,18 +1,27 @@
 import type { ChatMessage } from '../types'
+import { ChatAvatar } from './ChatAvatar'
+
+const formatTime = new Intl.DateTimeFormat('tr-TR', {
+  hour: '2-digit',
+  minute: '2-digit',
+})
 
 export function MessageBubble({ message }: { message: ChatMessage }) {
   const isUser = message.role === 'user'
 
   return (
-    <div className={isUser ? 'flex justify-end' : 'flex justify-start'}>
-      <div className={isUser
-        ? 'max-w-[85%] rounded-2xl bg-blue-700 px-4 py-3 text-white'
-        : 'max-w-[85%] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-950'}
-      >
-        <span className="sr-only">{isUser ? 'Siz' : 'Asistan'}</span>
-        <p className="whitespace-pre-wrap break-words text-sm leading-relaxed sm:text-base">
-          {message.content}
-        </p>
+    <div className={isUser ? 'flex flex-row-reverse items-start gap-2.5' : 'flex items-start gap-2.5'}>
+      <ChatAvatar role={message.role} />
+      <div className={`min-w-0 max-w-[82%] sm:max-w-[76%] ${isUser ? 'text-right' : 'text-left'}`}>
+        <div className={`chat-bubble rounded-2xl px-4 py-2.5 text-left ${isUser ? 'chat-bubble--user rounded-tr-md' : 'rounded-tl-md'}`}>
+          <span className="sr-only">{isUser ? 'Siz' : 'Asistan'}</span>
+          <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
+            {message.content}
+          </p>
+        </div>
+        <time dateTime={message.createdAt} className="mt-1 block px-1 text-[11px] text-slate-500">
+          {formatTime.format(new Date(message.createdAt))}
+        </time>
       </div>
     </div>
   )
