@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { BackdropFragments } from './BackdropFragments'
 
 const terms = [
   'function', 'class', 'method', 'if', 'else', 'return', 'const', 'let',
@@ -34,6 +35,7 @@ export function CodeBackdrop() {
           {words.map((word) => <span key={word}>{word}</span>)}
         </div>
       ))}
+      <BackdropFragments />
     </div>
   )
 }
