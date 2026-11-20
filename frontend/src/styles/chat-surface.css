@@ -233,14 +233,24 @@
   position: absolute;
   top: 50%;
   left: 0;
-  width: clamp(5rem, 33vw, 23rem);
-  height: 1.75em;
+  width: clamp(5rem, 28vw, 22rem);
+  height: 2.35em;
   transform: translateY(-50%);
   background:
-    conic-gradient(from 68deg at 0 50%, transparent, rgb(64 121 246 / 38%) 14deg, transparent 25deg, rgb(26 78 224 / 48%) 35deg, transparent 46deg),
-    radial-gradient(ellipse at 0 50%, rgb(46 121 245 / 49%), transparent 68%);
-  mask-image: linear-gradient(90deg, #000, rgb(0 0 0 / 42%) 62%, transparent);
-  filter: blur(.075em);
+    conic-gradient(
+      from 71deg at 0 50%,
+      transparent 0deg,
+      rgb(63 106 243 / 34%) 8deg,
+      transparent 14deg,
+      rgb(36 81 222 / 46%) 19deg,
+      transparent 25deg,
+      rgb(85 122 245 / 30%) 32deg,
+      transparent 39deg
+    ),
+    radial-gradient(ellipse 55% 34% at 0 50%, rgb(39 79 223 / 52%), transparent),
+    radial-gradient(ellipse 85% 47% at 0 50%, rgb(113 161 255 / 23%), transparent);
+  mask-image: radial-gradient(ellipse 100% 50% at 0 50%, #000 13%, rgb(0 0 0 / 45%) 66%, transparent);
+  filter: blur(.095em);
 }
 
 @keyframes wordmark-reveal {
