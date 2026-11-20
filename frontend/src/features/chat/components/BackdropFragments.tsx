@@ -1,33 +1,80 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 
-const fragments = [
-  { x: 5, y: 13, terms: ['0x08AF', 'async iterator', 'cache: hit'] },
-  { x: 26, y: 7, terms: ['UTF-8', 'HTTP/2', 'content-type'] },
-  { x: 62, y: 10, terms: ['stream: open', 'event: ready', 'status 200'] },
-  { x: 87, y: 16, terms: ['0x2F3A', 'edge: ready', 'keep-alive'] },
-  { x: 2, y: 34, terms: ['json → object', 'parse: ok', 'type: string'] },
-  { x: 89, y: 43, terms: ['request-id', '0x12BC', 'accept: json'] },
-  { x: 3, y: 60, terms: ['build: ready', 'vite: hmr', 'module: esm'] },
-  { x: 88, y: 68, terms: ['cache: miss', 'max-age: 60', 'etag: W/'] },
-  { x: 15, y: 89, terms: ['Promise', 'task: queued', 'await: done'] },
-  { x: 50, y: 92, terms: ['SSE / stream', 'event: message', 'event: done'] },
-  { x: 77, y: 87, terms: ['sha256', '0x73D1', 'trace: idle'] },
+const labels = [
+  'content-type', 'cache: hit', 'HTTP/2', 'event: ready', 'keep-alive',
+  'parse: ok', 'accept: json', 'module: esm', 'cache: miss', 'max-age: 60',
+  'task: queued', 'SSE / stream', 'trace: idle', 'application/json',
+  'await', 'interface', 'export', 'runtime', 'etag: W/', 'UTF-8',
 ] as const
 
+function hex(value: number, length: number) {
+  return (Math.imul(value, 0x9e3779b1) >>> 0).toString(16).toUpperCase().padStart(8, '0').slice(0, length)
+}
+
+const fragments = Array.from({ length: 48 }, (_, index) => {
+  const duration = 1.55 + (index % 6) * .16
+
+  return {
+    prefix: '0x' + (0x1000 + index * 29).toString(16).toUpperCase(),
+    variants: [0, 1, 2].map((step) => {
+      const seed = index * 23 + step * 11 + 1
+
+      return step === (index % 3)
+        ? hex(seed, 3) + '  ' + labels[index % labels.length]
+        : [hex(seed, 3), hex(seed + 2, 8), hex(seed + 5, 8), hex(seed + 7, 5)].join(' ')
+    }),
+    style: {
+      '--fragment-x': ((index * 37 + 7) % 101) - 4 + '%',
+      '--fragment-y': ((index * 61 + 3) % 103) + '%',
+      '--fragment-duration': duration + 's',
+      '--fragment-phase': -(index % 13) * .137 + 's',
+    } as CSSProperties,
+  }
+})
+
 export function BackdropFragments() {
+  const field = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const element = field.current
+    const scene = element?.closest<HTMLElement>('.chat-scene')
+
+    if (!element || !scene) return
+
+    const updateSpotlight = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return
+
+      const bounds = element.getBoundingClientRect()
+      element.style.setProperty('--cursor-x', event.clientX - bounds.left + 'px')
+      element.style.setProperty('--cursor-y', event.clientY - bounds.top + 'px')
+    }
+
+    const clearSpotlight = () => {
+      element.style.removeProperty('--cursor-x')
+      element.style.removeProperty('--cursor-y')
+    }
+
+    scene.addEventListener('pointermove', updateSpotlight)
+    scene.addEventListener('pointerleave', clearSpotlight)
+
+    return () => {
+      scene.removeEventListener('pointermove', updateSpotlight)
+      scene.removeEventListener('pointerleave', clearSpotlight)
+    }
+  }, [])
+
   return (
-    <div className="code-backdrop__fragments">
-      {fragments.map(({ x, y, terms }, index) => (
-        <div
-          key={x}
-          className="backdrop-fragment"
-          style={{
-            '--fragment-x': x + '%',
-            '--fragment-y': y + '%',
-            '--fragment-phase': -(index % 5) * 0.19 + 's',
-          } as CSSProperties}
-        >
-          {terms.map((term) => <span key={term}>{term}</span>)}
+    <div ref={field} className="code-backdrop__fragments">
+      {['neutral', 'highlight'].map((layer) => (
+        <div key={layer} className={`backdrop-fragments backdrop-fragments--${layer}`}>
+          {fragments.map(({ prefix, variants, style }) => (
+            <div key={prefix} className="backdrop-fragment" style={style}>
+              <span>{prefix}</span>
+              <div className="backdrop-fragment__variants">
+                {variants.map((variant) => <span key={variant}>{variant}</span>)}
+              </div>
+            </div>
+          ))}
         </div>
       ))}
     </div>
