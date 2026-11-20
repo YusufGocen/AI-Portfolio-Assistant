@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react'
 import { useId, type Ref } from 'react'
 
 type MessageComposerProps = {
@@ -15,9 +16,9 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const inputId = useId()
   return (
-    <footer className="border-t border-slate-200 bg-white px-4 py-3 sm:px-8">
+    <footer className="shrink-0 px-4 pb-4 sm:px-8 sm:pb-7">
       <form
-        className="mx-auto flex max-w-4xl items-end gap-2 rounded-2xl border border-slate-300 bg-white p-2 focus-within:border-blue-600 sm:gap-3"
+        className="mx-auto flex items-center gap-2 rounded-[1.8rem] border border-slate-200 bg-white/90 p-1.5 shadow-[0_10px_24px_-16px_#4e6ba8] focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 sm:gap-3"
         onSubmit={(event) => {
           event.preventDefault()
           onSend()
@@ -27,18 +28,20 @@ export function MessageComposer({
         <textarea
           id={inputId}
           ref={inputRef}
-          rows={2}
+          rows={1}
           value={draft}
           placeholder="Yusuf hakkında bir soru yazın…"
           onChange={(event) => onDraftChange(event.target.value)}
-          className="min-w-0 flex-1 resize-none rounded-lg px-3 py-2 text-base outline-none"
+          className="min-w-0 flex-1 resize-none rounded-full bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
           disabled={!draft.trim()}
-          className="rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:bg-slate-200 disabled:text-slate-600"
+          aria-label="Gönder"
+          title="Gönder"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-700 text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:bg-blue-100 disabled:text-blue-700"
         >
-          Gönder
+          <Send aria-hidden="true" className="size-[18px]" />
         </button>
       </form>
     </footer>

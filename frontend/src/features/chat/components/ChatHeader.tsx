@@ -1,19 +1,23 @@
+import { CodeXml, SquarePen } from 'lucide-react'
+
 export function ChatHeader({ onNewChat }: { onNewChat: () => void }) {
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-4xl items-center gap-3 px-5 py-4 sm:px-8">
-        <span aria-hidden="true" className="rounded-xl bg-blue-700 px-2.5 py-2 text-xs font-bold text-white">
-          AI
+    <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-4 sm:px-8 sm:pt-6">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <CodeXml aria-hidden="true" className="size-6 shrink-0 text-blue-700 sm:size-7" />
+        <span className="text-sm leading-tight font-semibold text-slate-900 sm:text-base">
+          AI Portfolio Assistant
         </span>
-        <span className="mr-auto text-sm font-semibold">AI Portfolio Assistant</span>
-        <button
-          type="button"
-          onClick={onNewChat}
-          className="shrink-0 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-        >
-          Yeni sohbet
-        </button>
       </div>
+      <button
+        type="button"
+        onClick={onNewChat}
+        aria-label="Yeni sohbet"
+        title="Yeni sohbet"
+        className="grid size-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white/80 text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+      >
+        <SquarePen aria-hidden="true" className="size-[18px]" />
+      </button>
     </header>
   )
 }

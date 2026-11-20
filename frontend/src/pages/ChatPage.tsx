@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import { CodeBackdrop } from '../features/chat/components/CodeBackdrop'
+import '../styles/chat-surface.css'
 import { ChatHeader } from '../features/chat/components/ChatHeader'
 import { ChatWelcome } from '../features/chat/components/ChatWelcome'
 import { MessageComposer } from '../features/chat/components/MessageComposer'
@@ -10,34 +12,39 @@ export function ChatPage() {
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
   return (
-    <div className="flex h-dvh flex-col bg-slate-50 text-slate-950">
-      <ChatHeader onNewChat={() => {
-        resetChat()
-        inputRef.current?.focus()
-      }} />
+    <div className="chat-scene relative isolate grid h-dvh grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden p-2 text-slate-950 sm:p-6">
+      <CodeBackdrop />
+      <div className="chat-panel relative flex w-full max-w-5xl flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
+        <ChatHeader onNewChat={() => {
+          resetChat()
+          inputRef.current?.focus()
+        }} />
 
-      <main className="flex min-h-0 flex-1 flex-col">
-        {messages.length > 0 ? (
-          <MessageList messages={messages} />
-        ) : (
-          <div className="flex-1 overflow-y-auto">
-            <ChatWelcome
-              selectedQuestion={draft}
-              onQuestionSelect={(question) => {
-                setDraft(question)
-                inputRef.current?.focus()
-              }}
-            />
-          </div>
-        )}
-      </main>
+        <main className="flex min-h-0 flex-1 flex-col">
+          {messages.length > 0 ? (
+            <MessageList messages={messages} />
+          ) : (
+            <div className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
+              <div className="my-auto">
+                <ChatWelcome
+                  selectedQuestion={draft}
+                  onQuestionSelect={(question) => {
+                    setDraft(question)
+                    inputRef.current?.focus()
+                  }}
+                />
+              </div>
+            </div>
+          )}
+        </main>
 
-      <MessageComposer
-        draft={draft}
-        onDraftChange={setDraft}
-        onSend={sendMessage}
-        inputRef={inputRef}
-      />
+        <MessageComposer
+          draft={draft}
+          onDraftChange={setDraft}
+          onSend={sendMessage}
+          inputRef={inputRef}
+        />
+      </div>
     </div>
   )
 }

@@ -5,16 +5,17 @@ type QuestionCardProps = SuggestedQuestion & {
   onSelect: () => void
 }
 
-export function QuestionCard({ topic, question, selected, onSelect }: QuestionCardProps) {
+export function QuestionCard({ topic, question, icon: Icon, selected, onSelect }: QuestionCardProps) {
   return (
     <button
       type="button"
+      title={question}
       aria-pressed={selected}
       onClick={onSelect}
-      className="flex h-full w-full flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 text-left transition hover:border-blue-400 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 aria-pressed:border-blue-700 aria-pressed:bg-blue-50"
+      className="flex min-h-11 h-full w-full items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/75 px-2 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 aria-pressed:border-blue-500 aria-pressed:bg-blue-50 aria-pressed:text-blue-800 sm:px-3 sm:text-sm"
     >
-      <span className="text-sm font-semibold text-blue-800">{topic}</span>
-      <span className="font-medium">{question}</span>
+      <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.8} />
+      <span>{topic}</span>
     </button>
   )
 }

@@ -13,20 +13,18 @@ export function SuggestedQuestions({
   onSelect,
 }: SuggestedQuestionsProps) {
   return (
-    <>
-      <h2 className="mt-10 text-sm font-semibold text-slate-700">Önerilen sorular</h2>
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-        {questions.map(({ topic, question }) => (
-          <li key={question}>
-            <QuestionCard
-              topic={topic}
-              question={question}
-              selected={selectedQuestion === question}
-              onSelect={() => onSelect(question)}
-            />
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul aria-label="Önerilen sorular" className="mx-auto mt-7 grid max-w-3xl grid-cols-2 gap-2.5 sm:mt-9 sm:grid-cols-4">
+      {questions.map(({ topic, question, icon }) => (
+        <li key={question}>
+          <QuestionCard
+            topic={topic}
+            question={question}
+            icon={icon}
+            selected={selectedQuestion === question}
+            onSelect={() => onSelect(question)}
+          />
+        </li>
+      ))}
+    </ul>
   )
 }

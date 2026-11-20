@@ -10,8 +10,8 @@ it('puts a suggested question into the editable composer using the keyboard', as
   render(<ChatPage />)
 
   const questions = screen.getByRole('list')
-  expect(within(questions).getAllByRole('button')).toHaveLength(4)
-  const projects = within(questions).getByRole('button', { name: /hangi yazılım projelerini/i })
+  expect(within(questions).getAllByRole('button')).toHaveLength(8)
+  const projects = within(questions).getByRole('button', { name: 'Projeler' })
   const input = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mesajınız' })
 
   projects.focus()
@@ -48,5 +48,5 @@ it('ignores blank drafts, shows sent messages in order and resets the conversati
   expect(input.value).toBe('')
   expect(document.activeElement).toBe(input)
   expect(screen.queryByRole('log')).toBeNull()
-  expect(screen.getByRole('heading', { name: 'Yusuf Göçen’i tanıyın' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Yusuf AI Asistanı' })).toBeTruthy()
 })
