@@ -3,13 +3,11 @@ import { QuestionCard } from './QuestionCard'
 
 type SuggestedQuestionsProps = {
   questions: readonly SuggestedQuestion[]
-  selectedQuestion: string
   onSelect: (question: string) => void
 }
 
 export function SuggestedQuestions({
   questions,
-  selectedQuestion,
   onSelect,
 }: SuggestedQuestionsProps) {
   return (
@@ -20,7 +18,6 @@ export function SuggestedQuestions({
             topic={topic}
             question={question}
             icon={icon}
-            selected={selectedQuestion === question}
             onSelect={() => onSelect(question)}
           />
         </li>

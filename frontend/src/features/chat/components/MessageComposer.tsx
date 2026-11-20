@@ -5,6 +5,7 @@ type MessageComposerProps = {
   draft: string
   onDraftChange: (draft: string) => void
   onSend: () => void
+  sendBlocked: boolean
   inputRef: Ref<HTMLTextAreaElement>
 }
 
@@ -12,6 +13,7 @@ export function MessageComposer({
   draft,
   onDraftChange,
   onSend,
+  sendBlocked,
   inputRef,
 }: MessageComposerProps) {
   const inputId = useId()
@@ -36,7 +38,7 @@ export function MessageComposer({
         />
         <button
           type="submit"
-          disabled={!draft.trim()}
+          disabled={sendBlocked || !draft.trim()}
           aria-label="Gönder"
           title="Gönder"
           className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-700 text-white transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:bg-blue-100 disabled:text-blue-700"

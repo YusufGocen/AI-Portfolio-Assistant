@@ -1,28 +1,30 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { ChatPage } from '../src/pages/ChatPage'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
-it('puts a suggested question into the editable composer using the keyboard', async () => {
+it('sends a suggested question directly and shows the demo reply', async () => {
   const user = userEvent.setup()
   render(<ChatPage />)
 
-  const questions = screen.getByRole('list')
+  const questions = screen.getByRole('list', { name: 'Önerilen sorular' })
   expect(within(questions).getAllByRole('button')).toHaveLength(8)
-  const projects = within(questions).getByRole('button', { name: 'Projeler' })
-  const input = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mesajınız' })
-
-  projects.focus()
+  within(questions).getByRole('button', { name: 'Projeler' }).focus()
   await user.keyboard('{Enter}')
 
-  expect(input.value).toBe('Hangi yazılım projelerini geliştirdi?')
-  expect(document.activeElement).toBe(input)
-  expect(projects.getAttribute('aria-pressed')).toBe('true')
+  const input = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mesajınız' })
+  expect(input.value).toBe('')
+  expect(screen.getByRole('log').textContent).toContain('Hangi yazılım projelerini geliştirdi?')
+  expect(screen.getByRole('status').textContent).toContain('Asistan yanıt hazırlıyor')
+  expect(await screen.findByText(/Bu bir örnek asistan yanıtı/)).toBeTruthy()
 })
 
-it('ignores blank drafts, shows sent messages in order and resets the conversation', async () => {
+it('ignores blank drafts and cancels an in-flight reply when a new chat starts', async () => {
   const user = userEvent.setup()
   render(<ChatPage />)
 
@@ -30,23 +32,32 @@ it('ignores blank drafts, shows sent messages in order and resets the conversati
   const send = screen.getByRole<HTMLButtonElement>('button', { name: 'Gönder' })
   await user.type(input, '   ')
   expect(send.disabled).toBe(true)
-  expect(screen.queryByRole('log')).toBeNull()
 
-  await user.clear(input)
-  await user.type(input, '  İlk soru  ')
+  await user.type(input, 'İlk soru  ')
   await user.click(send)
+  expect(screen.getByRole('log').textContent).toContain('İlk soru')
   expect(input.value).toBe('')
-  await user.type(input, 'İkinci soru')
-  await user.click(send)
 
-  const list = screen.getByRole('log')
-  expect(within(list).getAllByRole('listitem').map((item) => item.querySelector('p')?.textContent))
-    .toEqual(['İlk soru', 'İkinci soru'])
-
-  await user.type(input, 'Kalan taslak')
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
-  expect(input.value).toBe('')
   expect(document.activeElement).toBe(input)
   expect(screen.queryByRole('log')).toBeNull()
   expect(screen.getByRole('heading', { name: 'Yusuf AI Asistanı' })).toBeTruthy()
+
+  await user.click(screen.getByRole('button', { name: 'Eğitim' }))
+  await screen.findByText(/Bu bir örnek asistan yanıtı/)
+  expect(screen.getAllByRole('listitem')).toHaveLength(2)
+})
+
+it('retries after a connection error without duplicating the question', async () => {
+  const network = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false)
+  const user = userEvent.setup()
+  render(<ChatPage />)
+
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('Çevrimdışısınız')
+
+  network.mockReturnValue(true)
+  await user.click(screen.getByRole('button', { name: 'Yeniden dene' }))
+  expect(await screen.findByText(/Bu bir örnek asistan yanıtı/)).toBeTruthy()
+  expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
 })

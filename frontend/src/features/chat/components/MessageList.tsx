@@ -1,15 +1,23 @@
 import { useEffect, useRef } from 'react'
 import type { ChatMessage } from '../types'
+import { ChatReplyStatus } from './ChatReplyStatus'
 import { MessageBubble } from './MessageBubble'
 
-export function MessageList({ messages }: { messages: readonly ChatMessage[] }) {
+type MessageListProps = {
+  messages: readonly ChatMessage[]
+  pending: boolean
+  error: string | null
+  onRetry: () => void
+}
+
+export function MessageList({ messages, pending, error, onRetry }: MessageListProps) {
   const listRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const list = listRef.current
 
     if (list) list.scrollTop = list.scrollHeight
-  }, [messages])
+  }, [messages, pending, error])
 
   return (
     <div ref={listRef} role="log" aria-label="Sohbet mesajları" className="flex-1 overflow-y-auto">
@@ -18,6 +26,9 @@ export function MessageList({ messages }: { messages: readonly ChatMessage[] }) 
           <li key={message.id}><MessageBubble message={message} /></li>
         ))}
       </ol>
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+        <ChatReplyStatus pending={pending} error={error} onRetry={onRetry} />
+      </div>
     </div>
   )
 }

@@ -8,7 +8,9 @@ import { MessageList } from '../features/chat/components/MessageList'
 import { useChat } from '../features/chat/hooks/useChat'
 
 export function ChatPage() {
-  const { draft, setDraft, messages, sendMessage, resetChat } = useChat()
+  const { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply } = useChat()
+  const pending = reply.status === 'pending'
+  const error = reply.status === 'error' ? reply.message : null
   const inputRef = useRef<HTMLTextAreaElement>(null)
 
   return (
@@ -22,17 +24,11 @@ export function ChatPage() {
 
         <main className="flex min-h-0 flex-1 flex-col">
           {messages.length > 0 ? (
-            <MessageList messages={messages} />
+            <MessageList messages={messages} pending={pending} error={error} onRetry={retryReply} />
           ) : (
             <div className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8">
               <div className="my-auto">
-                <ChatWelcome
-                  selectedQuestion={draft}
-                  onQuestionSelect={(question) => {
-                    setDraft(question)
-                    inputRef.current?.focus()
-                  }}
-                />
+                <ChatWelcome onQuestionSelect={sendMessage} />
               </div>
             </div>
           )}
@@ -41,7 +37,8 @@ export function ChatPage() {
         <MessageComposer
           draft={draft}
           onDraftChange={setDraft}
-          onSend={sendMessage}
+          onSend={() => sendMessage()}
+          sendBlocked={pending || error !== null}
           inputRef={inputRef}
         />
       </div>

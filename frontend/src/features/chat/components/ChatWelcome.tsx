@@ -3,11 +3,10 @@ import { suggestedQuestions } from '../data/suggestedQuestions'
 import { SuggestedQuestions } from './SuggestedQuestions'
 
 type ChatWelcomeProps = {
-  selectedQuestion: string
   onQuestionSelect: (question: string) => void
 }
 
-export function ChatWelcome({ selectedQuestion, onQuestionSelect }: ChatWelcomeProps) {
+export function ChatWelcome({ onQuestionSelect }: ChatWelcomeProps) {
   return (
     <section aria-labelledby="welcome-title" className="mx-auto w-full max-w-3xl text-center">
       <div className="mx-auto mb-6 grid size-20 place-items-center rounded-3xl border border-blue-200/70 bg-linear-to-br from-white via-blue-50 to-blue-200 text-blue-700 shadow-[0_12px_38px_-12px_#76a3ff] sm:mb-8 sm:size-24">
@@ -22,7 +21,6 @@ export function ChatWelcome({ selectedQuestion, onQuestionSelect }: ChatWelcomeP
 
       <SuggestedQuestions
         questions={suggestedQuestions}
-        selectedQuestion={selectedQuestion}
         onSelect={onQuestionSelect}
       />
     </section>
