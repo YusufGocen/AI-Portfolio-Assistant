@@ -190,78 +190,31 @@
 }
 
 
-.welcome-wordmark {
-  color: #101b3e;
-  font-family: system-ui, sans-serif;
-  font-size: clamp(1.35rem, 6vw, 3.35rem);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: 1.2;
-}
-
 .welcome-wordmark__track {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-  padding-inline: .13em;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: clamp(.75rem, 2.3vw, 2rem);
+  row-gap: .6rem;
 }
 
-.welcome-wordmark__track::before {
-  position: absolute;
-  z-index: -1;
-  inset: -35% -8%;
-  background: radial-gradient(ellipse, rgb(104 177 255 / 24%), transparent 70%);
-  content: "";
-}
-
-.welcome-wordmark__text {
-  display: block;
-  padding-inline-end: .13em;
-  animation: wordmark-reveal 900ms steps(17, end) both;
+.welcome-wordmark__banner {
+  width: max-content;
+  color: #111827;
+  font-family: Menlo, Consolas, monospace;
+  font-size: clamp(.55rem, 1.5vw, .92rem);
+  font-weight: 400;
+  line-height: 1.14;
+  text-align: left;
+  white-space: pre;
 }
 
 .welcome-wordmark__accent {
   background: linear-gradient(105deg, #087fc5, #0865df 48%, #2445e1);
   background-clip: text;
   color: transparent;
-}
-
-.welcome-wordmark__caret {
-  position: absolute;
-  top: 14%;
-  bottom: 10%;
-  left: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: #4c75ed;
-  box-shadow: 0 0 10px rgb(48 126 249 / 42%);
-  animation:
-    wordmark-caret-slide 900ms steps(17, end) forwards,
-    wordmark-caret-fade 1.55s linear forwards;
-}
-
-@keyframes wordmark-reveal {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-
-@keyframes wordmark-caret-slide {
-  to { left: 100%; }
-}
-
-@keyframes wordmark-caret-fade {
-  0%, 75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .welcome-wordmark__text {
-    animation: none;
-  }
-
-  .welcome-wordmark__caret {
-    display: none;
-  }
+  font: italic 800 clamp(1.35rem, 4vw, 2.75rem) / 1.2 system-ui, sans-serif;
+  letter-spacing: -.045em;
+  padding-inline: .08em;
 }
