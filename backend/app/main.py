@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from .api.v1.health import router as health_router
+from .api.v1.router import router as api_router
 
 app = FastAPI(title="AI Portfolio Assistant")
-app.include_router(health_router, prefix="/api/v1")
+app.include_router(api_router)
