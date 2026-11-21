@@ -134,3 +134,17 @@ it('recovers from an unavailable backend without changing the conversation', asy
   expect(screen.getAllByText('Devam')).toHaveLength(1)
   expect(post.mock.calls[2][1].body).toBe(post.mock.calls[1][1].body)
 })
+
+it('sends a multiline draft once with Enter and inserts a newline with Shift+Enter', async () => {
+  const post = vi.fn().mockResolvedValue(assistantResponse())
+  vi.stubGlobal('fetch', post)
+  const user = userEvent.setup()
+  render(<ChatPage />)
+  await user.click(screen.getByRole('textbox'))
+  await user.keyboard('{Enter}Merhaba{Shift>}{Enter}{/Shift}Projelerin neler?')
+  expect(post).not.toHaveBeenCalled()
+  await user.keyboard('{Enter}')
+  await screen.findByText('API yanıtı')
+  expect(post).toHaveBeenCalledTimes(1)
+  expect(JSON.parse(post.mock.calls[0][1].body).message).toBe('Merhaba\nProjelerin neler?')
+})

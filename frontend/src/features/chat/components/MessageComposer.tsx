@@ -18,13 +18,14 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const inputId = useId()
   const tooLong = Array.from(draft.trim()).length > 2000
+  const canSend = !sendBlocked && !tooLong && draft.trim().length > 0
   return (
     <footer className="shrink-0 px-4 pb-4 sm:px-8 sm:pb-7">
       <form
         className="mx-auto flex items-center gap-2 rounded-[1.8rem] border border-blue-100 bg-white/95 p-1.5 shadow-[0_8px_25px_-14px_#668cc7] focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 sm:gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          if (!tooLong) onSend()
+          if (canSend) onSend()
         }}
       >
         <label htmlFor={inputId} className="sr-only">Mesajınız</label>
@@ -33,6 +34,12 @@ export function MessageComposer({
           ref={inputRef}
           aria-invalid={tooLong || undefined}
           aria-describedby={tooLong ? inputId + '-limit' : undefined}
+          enterKeyHint="send"
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return
+            event.preventDefault()
+            if (!event.repeat) event.currentTarget.form?.requestSubmit()
+          }}
           rows={1}
           value={draft}
           placeholder="Bir soru sor…"
@@ -41,7 +48,7 @@ export function MessageComposer({
         />
         <button
           type="submit"
-          disabled={sendBlocked || tooLong || !draft.trim()}
+          disabled={!canSend}
           aria-label="Gönder"
           title="Gönder"
           className="grid size-11 shrink-0 place-items-center rounded-full chat-send text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-55"
