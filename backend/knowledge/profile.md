@@ -4,10 +4,6 @@ Yusuf Göçen, İstanbul'da web ve çapraz platform mobil uygulamalar geliştire
 
 İstanbul Aydın Üniversitesi, Yönetim Bilişim Sistemleri lisansı, Eylül 2022 – Haziran 2026. İlgili dersler arasında algoritmalar ve programlama, nesne yönelimli programlama, yönetim ve organizasyon, veritabanı yönetimi, sistem analizi ve tasarımı, web programlama, yapay zekâ ve makine öğrenmesi bulunur.
 
-## Kariyer yönü — deneyimlerden çıkarım
+## Mesleki yön — profil değerlendirmesi
 
-Yusuf'un çalışmaları iki alanda yoğunlaşıyor: web uygulamalarını uçtan uca geliştirmek ve
-mobil ürünler oluşturmak. Otomotiv Bayi Yönetim Sistemi'nde React arayüzünü Java/Spring Boot
-servisleriyle birleştirmesi full-stack geliştirmeye uygunluğunu gösteriyor. Rast Mobile'daki
-React Native deneyimi ve PawsFocus projesi de mobil uygulama geliştirme yönünü destekliyor.
-Bu değerlendirme projelerine dayanır.
+Web ve mobil ürün geliştirme, Yusuf’un deneyiminde öne çıkan iki alan. Yönetim Bilişim Sistemleri eğitimi ile hem arayüz hem de servis geliştirme deneyimi, kullanıcıların neye ihtiyaç duyduğunu anlayıp bu ihtiyacı çalışan bir ürüne dönüştüren roller için uygun bir temel sunuyor.
