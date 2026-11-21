@@ -29,9 +29,11 @@ async def generate_reply(client: AsyncGroq, model: str, question: str) -> str:
             completion = await client.chat.completions.create(
                 model=model,
                 messages=[
-                    {"role": "system", "content": f"{portfolio_context()}\n\n{PORTFOLIO_PROMPT}"},
+                    {"role": "system", "content": PORTFOLIO_PROMPT},
+                    {"role": "user", "content": f"Onaylı portfolyo kaydı:\n{portfolio_context()}"},
                     {"role": "user", "content": question},
                 ],
+                temperature=0.2,
                 reasoning_effort="low",
                 max_completion_tokens=768,
             )
