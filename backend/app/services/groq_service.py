@@ -30,8 +30,11 @@ async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) ->
             completion = await client.chat.completions.create(
                 model=model,
                 messages=[
-                    {"role": "system", "content": PORTFOLIO_PROMPT.format(model_id=model)},
-                    {"role": "user", "content": f"Onaylı portfolyo kaydı:\n{portfolio_context()}"},
+                    {
+                        "role": "system",
+                        "content": f"Portfolio reference:\n{portfolio_context()}\n\n"
+                                   + PORTFOLIO_PROMPT.format(model_id=model),
+                    },
                     *[turn.model_dump() for turn in request.history],
                     {"role": "user", "content": request.message},
                 ],
