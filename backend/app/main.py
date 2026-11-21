@@ -1,10 +1,28 @@
+from contextlib import AsyncExitStack, asynccontextmanager
+
 from fastapi import FastAPI
 
 from .api.v1.router import router as api_router
 from .core.config import Settings
 
+from .services.groq_service import create_groq_client
+
 settings = Settings()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with AsyncExitStack() as stack:
+        key = settings.groq_api_key
+        app.state.groq_client = None
+        if key and key.get_secret_value().strip():
+            app.state.groq_client = await stack.enter_async_context(create_groq_client(settings))
+        app.state.groq_model = settings.groq_model
+        yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title=settings.app_name,
     openapi_url="/openapi.json" if settings.docs_enabled else None,
 )
