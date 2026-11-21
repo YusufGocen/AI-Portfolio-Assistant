@@ -17,19 +17,22 @@ export function MessageComposer({
   inputRef,
 }: MessageComposerProps) {
   const inputId = useId()
+  const tooLong = Array.from(draft.trim()).length > 2000
   return (
     <footer className="shrink-0 px-4 pb-4 sm:px-8 sm:pb-7">
       <form
         className="mx-auto flex items-center gap-2 rounded-[1.8rem] border border-blue-100 bg-white/95 p-1.5 shadow-[0_8px_25px_-14px_#668cc7] focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 sm:gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          onSend()
+          if (!tooLong) onSend()
         }}
       >
         <label htmlFor={inputId} className="sr-only">Mesajınız</label>
         <textarea
           id={inputId}
           ref={inputRef}
+          aria-invalid={tooLong || undefined}
+          aria-describedby={tooLong ? inputId + '-limit' : undefined}
           rows={1}
           value={draft}
           placeholder="Bir soru sor…"
@@ -38,7 +41,7 @@ export function MessageComposer({
         />
         <button
           type="submit"
-          disabled={sendBlocked || !draft.trim()}
+          disabled={sendBlocked || tooLong || !draft.trim()}
           aria-label="Gönder"
           title="Gönder"
           className="grid size-11 shrink-0 place-items-center rounded-full chat-send text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-55"
@@ -46,6 +49,11 @@ export function MessageComposer({
           <Send aria-hidden="true" className="size-[18px]" />
         </button>
       </form>
+      {tooLong && (
+        <p id={inputId + '-limit'} role="alert" className="mt-2 text-sm text-rose-700">
+          Mesaj en fazla 2000 karakter olabilir.
+        </p>
+      )}
     </footer>
   )
 }
