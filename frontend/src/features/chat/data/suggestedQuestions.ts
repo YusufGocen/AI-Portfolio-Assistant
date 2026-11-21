@@ -12,7 +12,7 @@ export type SuggestedQuestion = {
 export const suggestedQuestions = [
   { topic: 'Hakkında', question: 'Yusuf Göçen kimdir?', icon: UserRound },
   { topic: 'Beceriler', question: 'Yusuf hangi teknolojileri kullanıyor?', icon: CodeXml },
-  { topic: 'Deneyim', question: 'Yazılım geliştirme deneyimi neler içeriyor?', icon: BriefcaseBusiness },
+  { topic: 'Deneyim', question: 'Yusuf hangi şirketlerde çalıştı veya staj yaptı? Her birindeki rolünü ve katkısını kısaca anlatır mısın?', icon: BriefcaseBusiness },
   { topic: 'Projeler', question: 'Hangi yazılım projelerini geliştirdi?', icon: Layers3 },
   { topic: 'Eğitim', question: 'Eğitim geçmişi hakkında neler söyleyebilirsin?', icon: GraduationCap },
   { topic: 'Kariyer hedefleri', question: 'Yusuf’un kariyer hedefleri neler?', icon: Target },
