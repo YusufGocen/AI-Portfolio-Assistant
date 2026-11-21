@@ -32,7 +32,7 @@ it('sends a suggested question directly and shows the API reply', async () => {
   expect(screen.getByRole('log').textContent).toContain('Hangi yazılım projelerini geliştirdi?')
   expect(post).toHaveBeenCalledTimes(1)
   expect(post).toHaveBeenCalledWith('/api/v1/chat', expect.objectContaining({
-    method: 'POST', body: JSON.stringify({ message: 'Hangi yazılım projelerini geliştirdi?' }),
+    method: 'POST', body: JSON.stringify({ message: 'Hangi yazılım projelerini geliştirdi?', language: 'tr' }),
   }))
   expect(await screen.findByText('API yanıtı')).toBeTruthy()
 })
@@ -53,7 +53,7 @@ it('ignores blank drafts and cancels an in-flight reply when a new chat starts',
   expect(screen.getByRole('log').textContent).toContain('İlk soru')
   expect(input.value).toBe('')
   expect(post).toHaveBeenCalledTimes(1)
-  expect(post.mock.calls[0][1].body).toBe(JSON.stringify({ message: 'İlk soru' }))
+  expect(post.mock.calls[0][1].body).toBe(JSON.stringify({ message: 'İlk soru', language: 'tr' }))
   expect(screen.getByRole('status').textContent).toContain('Asistan yanıt hazırlıyor')
 
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
@@ -93,11 +93,11 @@ it('reuses the server conversation ID until the user starts a new chat', async (
   await user.click(screen.getByRole('button', { name: 'Gönder' }))
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
     history: [{ role: 'user', content: 'Hangi yazılım projelerini geliştirdi?' }, { role: 'assistant', content: 'API yanıtı' }],
-    message: 'Bir örnek?', conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
+    message: 'Bir örnek?', language: 'tr', conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
   })
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
   await user.click(screen.getByRole('button', { name: 'Projeler' }))
-  expect(JSON.parse(post.mock.calls[2][1].body)).toEqual({ message: 'Hangi yazılım projelerini geliştirdi?' })
+  expect(JSON.parse(post.mock.calls[2][1].body)).toEqual({ message: 'Hangi yazılım projelerini geliştirdi?', language: 'tr' })
 })
 
 it('keeps an oversized draft editable before submitting', async () => {
@@ -182,5 +182,17 @@ it('keeps the selected language on reload and sends English quick questions in E
   await user.selectOptions(screen.getByRole('combobox'), 'tr')
   expect(screen.getByText('Tell me about Yusuf.')).toBeTruthy()
   expect(screen.getByPlaceholderText('Bir soru sor…')).toBeTruthy()
+  localStorage.clear()
+})
+
+it('defaults to Turkish after the old automatic default and remembers an explicit Auto choice', async () => {
+  localStorage.setItem('chat-language', 'auto')
+  const user = userEvent.setup()
+  const view = render(<ChatPage />)
+  expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('tr')
+  await user.selectOptions(screen.getByRole('combobox'), 'auto')
+  view.unmount()
+  render(<ChatPage />)
+  expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('auto')
   localStorage.clear()
 })

@@ -7,15 +7,18 @@ import { MessageComposer } from '../features/chat/components/MessageComposer'
 import { MessageList } from '../features/chat/components/MessageList'
 import { useChat } from '../features/chat/hooks/useChat'
 
-import { initialLanguage, LanguageContext, type LanguageChoice } from '../features/chat/language'
+import { initialLanguage, saveLanguage, LanguageContext, type LanguageChoice } from '../features/chat/language'
 
 export function ChatPage() {
   const [choice, setChoice] = useState<LanguageChoice>(initialLanguage)
   const language = choice === 'en' ? 'en' : 'tr'
   useEffect(() => {
     document.documentElement.lang = language
-    try { localStorage.setItem('chat-language', choice) } catch { /* Optional persistence. */ }
-  }, [choice, language])
+  }, [language])
+  function changeLanguage(next: LanguageChoice) {
+    setChoice(next)
+    saveLanguage(next)
+  }
   const { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply } = useChat(choice)
   const pending = reply.status === 'pending'
   const error = reply.status === 'error' ? reply.message : null
@@ -26,7 +29,7 @@ export function ChatPage() {
       <div className="chat-scene relative isolate grid h-dvh grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden p-2 text-slate-950 sm:p-6">
         <CodeBackdrop />
         <div className="chat-panel relative flex w-full max-w-[54rem] flex-col overflow-hidden rounded-[1.75rem] sm:rounded-[2.25rem]">
-          <ChatHeader choice={choice} onLanguageChange={setChoice} onNewChat={() => {
+          <ChatHeader choice={choice} onLanguageChange={changeLanguage} onNewChat={() => {
             resetChat()
             inputRef.current?.focus()
           }} />
