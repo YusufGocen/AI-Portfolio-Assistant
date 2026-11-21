@@ -46,4 +46,4 @@ Sağlık kontrolü [GET /api/v1/health](http://127.0.0.1:8000/api/v1/health) adr
 
 ### Groq ayarları
 
-Yerel geliştirmede Groq anahtarını `backend/.env` içindeki `GROQ_API_KEY` alanına ekle. Modeli `GROQ_MODEL` ile seçebilirsin. Varsayılan değer `openai/gpt-oss-20b`. Örnek sohbet uç noktası anahtar olmadan da çalışır.
+Yerel geliştirmede Groq anahtarını `backend/.env` içindeki `GROQ_API_KEY` alanına ekle. Modeli `GROQ_MODEL` ile seçebilirsin. Varsayılan değer `openai/gpt-oss-120b`. Örnek sohbet uç noktası anahtar olmadan da çalışır.

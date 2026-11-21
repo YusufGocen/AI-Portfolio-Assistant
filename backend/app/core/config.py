@@ -17,4 +17,4 @@ class Settings(BaseSettings):
     docs_enabled: bool = True
 
     groq_api_key: SecretStr | None = None
-    groq_model: str = Field(default="openai/gpt-oss-20b", min_length=1, pattern=r"^\S+$")
+    groq_model: str = Field(default="openai/gpt-oss-120b", min_length=1, pattern=r"^\S+$")
