@@ -4,6 +4,7 @@ from groq import APIConnectionError, APIError, APITimeoutError, AsyncGroq, RateL
 
 from app.core.config import Settings
 from app.core.prompts import PORTFOLIO_PROMPT
+from app.schemas.chat import ChatRequest
 from app.services.knowledge_service import portfolio_context
 
 
@@ -23,15 +24,16 @@ class GroqReplyError(Exception):
         self.status_code = status_code
 
 
-async def generate_reply(client: AsyncGroq, model: str, question: str) -> str:
+async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) -> str:
     try:
         async with asyncio.timeout(REPLY_TIMEOUT_SECONDS):
             completion = await client.chat.completions.create(
                 model=model,
                 messages=[
-                    {"role": "system", "content": PORTFOLIO_PROMPT},
+                    {"role": "system", "content": PORTFOLIO_PROMPT.format(model_id=model)},
                     {"role": "user", "content": f"Onaylı portfolyo kaydı:\n{portfolio_context()}"},
-                    {"role": "user", "content": question},
+                    *[turn.model_dump() for turn in request.history],
+                    {"role": "user", "content": request.message},
                 ],
                 temperature=0.2,
                 reasoning_effort="low",

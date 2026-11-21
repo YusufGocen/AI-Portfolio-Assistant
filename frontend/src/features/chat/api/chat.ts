@@ -10,14 +10,18 @@ type ChatReply = {
   }
 }
 
-export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal): Promise<{
+export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, previous: ChatMessage[]): Promise<{
   conversationId: string
   message: ChatMessage
 }> {
+  const history = previous.slice(-6).map(({ role, content }) => ({
+    role,
+    content: Array.from(content.trim()).slice(0, 2000).join(''),
+  }))
   const response = await fetch('/api/v1/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, conversation_id: conversationId }),
+    body: JSON.stringify({ message, conversation_id: conversationId, history: history.length ? history : undefined }),
     signal,
   })
 

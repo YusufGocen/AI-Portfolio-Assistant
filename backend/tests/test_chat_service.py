@@ -14,12 +14,15 @@ class ModelReplyTests(IsolatedAsyncioTestCase):
         choice = SimpleNamespace(message=SimpleNamespace(content=" Model yanıtı "))
         call = AsyncMock(return_value=SimpleNamespace(choices=[choice]))
         client.chat.completions.create = call
-        request = ChatRequest(message="Merhaba", conversation_id=uuid4())
+        history = [{"role": "user", "content": "Modelin ne?"}, {"role": "assistant", "content": "configured-model"}]
+        request = ChatRequest(message="Tam ismin?", conversation_id=uuid4(), history=history)
         result = await create_reply(request, client, "configured-model")
         self.assertEqual(result.message.content, "Model yanıtı")
         self.assertEqual(result.conversation_id, request.conversation_id)
         self.assertEqual(call.await_args.kwargs["model"], "configured-model")
-        self.assertEqual(call.await_args.kwargs["messages"][-1], {"role": "user", "content": "Merhaba"})
+        messages = call.await_args.kwargs["messages"]
+        self.assertIn("configured-model", messages[0]["content"])
+        self.assertEqual(messages[-3:], history + [{"role": "user", "content": "Tam ismin?"}])
 
     async def test_empty_choices_cannot_become_an_assistant_message(self):
         client = MagicMock()

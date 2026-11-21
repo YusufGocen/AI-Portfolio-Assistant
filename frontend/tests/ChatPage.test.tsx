@@ -92,11 +92,12 @@ it('reuses the server conversation ID until the user starts a new chat', async (
   await user.type(screen.getByRole('textbox'), 'Bir örnek?')
   await user.click(screen.getByRole('button', { name: 'Gönder' }))
   expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
+    history: [{ role: 'user', content: 'Hangi yazılım projelerini geliştirdi?' }, { role: 'assistant', content: 'API yanıtı' }],
     message: 'Bir örnek?', conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
   })
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
   await user.click(screen.getByRole('button', { name: 'Projeler' }))
-  expect(JSON.parse(post.mock.calls[2][1].body)).not.toHaveProperty('conversation_id')
+  expect(JSON.parse(post.mock.calls[2][1].body)).toEqual({ message: 'Hangi yazılım projelerini geliştirdi?' })
 })
 
 it('keeps an oversized draft editable before submitting', async () => {

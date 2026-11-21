@@ -12,7 +12,7 @@ async def create_reply(request: ChatRequest, client: AsyncGroq, model: str) -> C
         conversation_id=request.conversation_id or uuid4(),
         message=AssistantMessage(
             id=uuid4(),
-            content=await generate_reply(client, model, request.message),
+            content=await generate_reply(client, model, request),
             created_at=datetime.now(UTC),
         ),
     )
