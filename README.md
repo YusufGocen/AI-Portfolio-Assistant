@@ -34,6 +34,8 @@ python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
+Yerel ayarları değiştirmek için `.env.example` dosyasını `backend/.env` olarak kopyalayabilirsin. `APP_NAME` API başlığını değiştirir, `DOCS_ENABLED=false` Swagger, ReDoc ve OpenAPI uçlarını kapatır. İşletim sistemi ortam değişkenleri dosyadaki değerlerden önceliklidir.
+
 `backend/` klasöründeyken sunucuyu başlat:
 
 ```bash
