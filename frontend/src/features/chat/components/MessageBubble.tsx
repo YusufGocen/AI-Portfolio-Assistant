@@ -1,3 +1,4 @@
+import { AssistantText } from './AssistantText'
 import type { ChatMessage } from '../types'
 import { ChatAvatar } from './ChatAvatar'
 
@@ -16,7 +17,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
         <div className={`chat-bubble rounded-2xl px-4 py-2.5 text-left ${isUser ? 'chat-bubble--user rounded-tr-md' : 'rounded-tl-md'}`}>
           <span className="sr-only">{isUser ? 'Siz' : 'Asistan'}</span>
           <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
-            {message.content}
+            {isUser ? message.content : <AssistantText content={message.content} />}
           </p>
         </div>
         <time dateTime={message.createdAt} className="mt-1 block px-1 text-[11px] text-slate-500">

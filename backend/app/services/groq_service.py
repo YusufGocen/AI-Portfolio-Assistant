@@ -4,6 +4,7 @@ from groq import APIConnectionError, APIError, APITimeoutError, AsyncGroq, RateL
 
 from app.core.config import Settings
 from app.core.prompts import PORTFOLIO_PROMPT
+from app.services.knowledge_service import portfolio_context
 
 
 REPLY_TIMEOUT_SECONDS = 20
@@ -28,7 +29,7 @@ async def generate_reply(client: AsyncGroq, model: str, question: str) -> str:
             completion = await client.chat.completions.create(
                 model=model,
                 messages=[
-                    {"role": "system", "content": PORTFOLIO_PROMPT},
+                    {"role": "system", "content": f"{portfolio_context()}\n\n{PORTFOLIO_PROMPT}"},
                     {"role": "user", "content": question},
                 ],
                 reasoning_effort="low",
