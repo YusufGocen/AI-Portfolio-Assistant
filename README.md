@@ -43,3 +43,7 @@ Yerel ayarları değiştirmek için `.env.example` dosyasını `backend/.env` ol
 ```
 
 Sağlık kontrolü [GET /api/v1/health](http://127.0.0.1:8000/api/v1/health) adresinde `200 OK` ve `{"status":"ok"}` döndürür. Swagger arayüzü [`/docs`](http://127.0.0.1:8000/docs) adresindedir.
+
+### Groq ayarları
+
+Yerel geliştirmede Groq anahtarını `backend/.env` içindeki `GROQ_API_KEY` alanına ekle. Modeli `GROQ_MODEL` ile seçebilirsin. Varsayılan değer `openai/gpt-oss-20b`. Örnek sohbet uç noktası anahtar olmadan da çalışır.

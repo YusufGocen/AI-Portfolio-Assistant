@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -15,3 +15,6 @@ class Settings(BaseSettings):
 
     app_name: str = Field(default="AI Portfolio Assistant", min_length=1)
     docs_enabled: bool = True
+
+    groq_api_key: SecretStr | None = None
+    groq_model: str = Field(default="openai/gpt-oss-20b", min_length=1, pattern=r"^\S+$")
