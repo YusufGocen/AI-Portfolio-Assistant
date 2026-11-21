@@ -1,35 +1,49 @@
-from groq import APIError, AsyncGroq
+import asyncio
+
+from groq import APIConnectionError, APIError, APITimeoutError, AsyncGroq, RateLimitError
 
 from app.core.config import Settings
 from app.core.prompts import PORTFOLIO_PROMPT
+
+
+REPLY_TIMEOUT_SECONDS = 20
 
 
 def create_groq_client(settings: Settings) -> AsyncGroq:
     key = settings.groq_api_key
     if key is None or not key.get_secret_value().strip():
         raise ValueError("Groq istemcisi için GROQ_API_KEY gerekli.")
-    return AsyncGroq(api_key=key.get_secret_value().strip())
+    return AsyncGroq(api_key=key.get_secret_value().strip(), max_retries=0, timeout=REPLY_TIMEOUT_SECONDS)
 
 
 class GroqReplyError(Exception):
-    pass
+    def __init__(self, status_code: int, detail: str):
+        super().__init__(detail)
+        self.status_code = status_code
 
 
 async def generate_reply(client: AsyncGroq, model: str, question: str) -> str:
     try:
-        completion = await client.chat.completions.create(
-            model=model,
-            messages=[
-                {"role": "system", "content": PORTFOLIO_PROMPT},
-                {"role": "user", "content": question},
-            ],
-            reasoning_effort="low",
-            max_completion_tokens=768,
-        )
+        async with asyncio.timeout(REPLY_TIMEOUT_SECONDS):
+            completion = await client.chat.completions.create(
+                model=model,
+                messages=[
+                    {"role": "system", "content": PORTFOLIO_PROMPT},
+                    {"role": "user", "content": question},
+                ],
+                reasoning_effort="low",
+                max_completion_tokens=768,
+            )
+    except (TimeoutError, APITimeoutError) as exc:
+        raise GroqReplyError(504, "Yanıt zamanında gelmedi. Yeniden deneyin.") from exc
+    except RateLimitError as exc:
+        raise GroqReplyError(429, "Asistanın kullanım sınırına ulaşıldı. Daha sonra yeniden deneyin.") from exc
+    except APIConnectionError as exc:
+        raise GroqReplyError(503, "Model servisine bağlanılamadı. Yeniden deneyin.") from exc
     except APIError as exc:
-        raise GroqReplyError("Model isteği başarısız oldu.") from exc
+        raise GroqReplyError(502, "Asistandan yanıt alınamadı. Yeniden deneyin.") from exc
 
     content = completion.choices[0].message.content if completion.choices else None
     if not content or not content.strip():
-        raise GroqReplyError("Model boş yanıt döndürdü.")
+        raise GroqReplyError(502, "Asistan boş yanıt verdi. Yeniden deneyin.")
     return content.strip()

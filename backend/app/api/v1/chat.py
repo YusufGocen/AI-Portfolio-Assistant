@@ -17,4 +17,4 @@ async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
     try:
         return await create_reply(payload, client, request.app.state.groq_model)
     except GroqReplyError as exc:
-        raise HTTPException(502, "Asistandan yanıt alınamadı.") from exc
+        raise HTTPException(exc.status_code, str(exc)) from exc

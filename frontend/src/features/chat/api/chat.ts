@@ -22,6 +22,8 @@ export async function requestChatReply(message: string, conversationId: string |
   })
 
   if (!response.ok) {
+    const body = await response.json().catch(() => null)
+    if (typeof body?.detail === 'string') throw new Error(body.detail)
     throw new Error(response.status === 422
       ? 'Mesaj 1–2000 karakter arasında olmalı.'
       : 'Asistana ulaşılamadı. Yeniden deneyin.')

@@ -148,3 +148,21 @@ it('sends a multiline draft once with Enter and inserts a newline with Shift+Ent
   expect(post).toHaveBeenCalledTimes(1)
   expect(JSON.parse(post.mock.calls[0][1].body).message).toBe('Merhaba\nProjelerin neler?')
 })
+
+it.each([
+  [429, 'Asistanın kullanım sınırına ulaşıldı. Daha sonra yeniden deneyin.'],
+  [503, 'Model servisine bağlanılamadı. Yeniden deneyin.'],
+  [504, 'Yanıt zamanında gelmedi. Yeniden deneyin.'],
+] as const)('shows the API error for %i and retries the same question once', async (status, detail) => {
+  const post = vi.fn().mockResolvedValueOnce(Response.json({ detail }, { status }))
+    .mockResolvedValueOnce(assistantResponse())
+  vi.stubGlobal('fetch', post)
+  const user = userEvent.setup()
+  render(<ChatPage />)
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  expect((await screen.findByRole('alert')).textContent).toBe(detail)
+  await user.click(screen.getByRole('button', { name: 'Yeniden dene' }))
+  await screen.findByText('API yanıtı')
+  expect(post).toHaveBeenCalledTimes(2)
+  expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
+})
