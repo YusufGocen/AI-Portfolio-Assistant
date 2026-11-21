@@ -1,3 +1,4 @@
+import { useChatLanguage } from '../language'
 import { useEffect, useRef } from 'react'
 import type { ChatMessage } from '../types'
 import { ChatReplyStatus } from './ChatReplyStatus'
@@ -11,6 +12,7 @@ type MessageListProps = {
 }
 
 export function MessageList({ messages, pending, error, onRetry }: MessageListProps) {
+  const english = useChatLanguage() === 'en'
   const listRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export function MessageList({ messages, pending, error, onRetry }: MessageListPr
   }, [messages, pending, error])
 
   return (
-    <div ref={listRef} role="log" aria-label="Sohbet mesajları" className="flex-1 overflow-y-auto">
+    <div ref={listRef} role="log" aria-label={english ? 'Chat messages' : 'Sohbet mesajları'} className="flex-1 overflow-y-auto">
       <ol className="mx-auto grid max-w-4xl gap-4 px-5 py-6 sm:px-8">
         {messages.map((message) => (
           <li key={message.id}><MessageBubble message={message} /></li>

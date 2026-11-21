@@ -1,3 +1,4 @@
+import { useChatLanguage } from '../language'
 import { Send } from 'lucide-react'
 import { useId, type Ref } from 'react'
 
@@ -16,6 +17,7 @@ export function MessageComposer({
   sendBlocked,
   inputRef,
 }: MessageComposerProps) {
+  const english = useChatLanguage() === 'en'
   const inputId = useId()
   const tooLong = Array.from(draft.trim()).length > 2000
   const canSend = !sendBlocked && !tooLong && draft.trim().length > 0
@@ -28,7 +30,7 @@ export function MessageComposer({
           if (canSend) onSend()
         }}
       >
-        <label htmlFor={inputId} className="sr-only">Mesajınız</label>
+        <label htmlFor={inputId} className="sr-only">{english ? 'Your message' : 'Mesajınız'}</label>
         <textarea
           id={inputId}
           ref={inputRef}
@@ -42,15 +44,15 @@ export function MessageComposer({
           }}
           rows={1}
           value={draft}
-          placeholder="Bir soru sor…"
+          placeholder={english ? 'Ask a question…' : 'Bir soru sor…'}
           onChange={(event) => onDraftChange(event.target.value)}
           className="min-w-0 flex-1 resize-none rounded-full bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-slate-500"
         />
         <button
           type="submit"
           disabled={!canSend}
-          aria-label="Gönder"
-          title="Gönder"
+          aria-label={english ? 'Send' : 'Gönder'}
+          title={english ? 'Send' : 'Gönder'}
           className="grid size-11 shrink-0 place-items-center rounded-full chat-send text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-55"
         >
           <Send aria-hidden="true" className="size-[18px]" />
@@ -58,7 +60,7 @@ export function MessageComposer({
       </form>
       {tooLong && (
         <p id={inputId + '-limit'} role="alert" className="mt-2 text-sm text-rose-700">
-          Mesaj en fazla 2000 karakter olabilir.
+          {english ? 'Messages can contain up to 2000 characters.' : 'Mesaj en fazla 2000 karakter olabilir.'}
         </p>
       )}
     </footer>

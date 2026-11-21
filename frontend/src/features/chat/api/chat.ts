@@ -1,3 +1,4 @@
+import type { LanguageChoice } from '../language'
 import type { ChatMessage } from '../types'
 
 type ChatReply = {
@@ -10,7 +11,7 @@ type ChatReply = {
   }
 }
 
-export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, previous: ChatMessage[]): Promise<{
+export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, previous: ChatMessage[], language: LanguageChoice): Promise<{
   conversationId: string
   message: ChatMessage
 }> {
@@ -21,11 +22,19 @@ export async function requestChatReply(message: string, conversationId: string |
   const response = await fetch('/api/v1/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, conversation_id: conversationId, history: history.length ? history : undefined }),
+    body: JSON.stringify({ message, language: language === 'auto' ? undefined : language, conversation_id: conversationId, history: history.length ? history : undefined }),
     signal,
   })
 
   if (!response.ok) {
+    if (language === 'en') {
+      const errors: Record<number, string> = {
+        422: 'Please check your message and try again.',
+        429: 'Usage limit reached. Please try again later.',
+        504: 'The reply timed out. Please try again.',
+      }
+      throw new Error(errors[response.status] ?? 'The assistant is unavailable. Please try again.')
+    }
     const body = await response.json().catch(() => null)
     if (typeof body?.detail === 'string') throw new Error(body.detail)
     throw new Error(response.status === 422

@@ -15,6 +15,7 @@ class ChatRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    language: Literal["tr", "en"] | None = None
     conversation_id: UUID | None = None
     history: list[HistoryMessage] = Field(default_factory=list, max_length=6)
 

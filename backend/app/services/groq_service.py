@@ -25,6 +25,12 @@ class GroqReplyError(Exception):
 
 
 async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) -> str:
+    language_rule = {
+        "en": "The visitor selected English. Write the entire answer in natural English.",
+        "tr": "The visitor selected Turkish. Write the entire answer in natural Turkish.",
+        None: "Match the language of the latest visitor message, even a short greeting or imperfect phrasing. "
+              "'Hi' and 'tell me yusuf' are English. Ignore the language of the reference material.",
+    }[request.language]
     try:
         async with asyncio.timeout(REPLY_TIMEOUT_SECONDS):
             completion = await client.chat.completions.create(
@@ -33,7 +39,7 @@ async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) ->
                     {
                         "role": "system",
                         "content": f"Portfolio reference:\n{portfolio_context()}\n\n"
-                                   + PORTFOLIO_PROMPT.format(model_id=model),
+                                   + PORTFOLIO_PROMPT.format(model_id=model) + "\n" + language_rule,
                     },
                     *[turn.model_dump() for turn in request.history],
                     {"role": "user", "content": request.message},

@@ -1,3 +1,4 @@
+import { useChatLanguage } from '../language'
 import { AssistantText } from './AssistantText'
 import type { ChatMessage } from '../types'
 import { ChatAvatar } from './ChatAvatar'
@@ -8,6 +9,7 @@ const formatTime = new Intl.DateTimeFormat('tr-TR', {
 })
 
 export function MessageBubble({ message }: { message: ChatMessage }) {
+  const english = useChatLanguage() === 'en'
   const isUser = message.role === 'user'
 
   return (
@@ -15,7 +17,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
       <ChatAvatar role={message.role} />
       <div className={`min-w-0 max-w-[82%] sm:max-w-[76%] ${isUser ? 'text-right' : 'text-left'}`}>
         <div className={`chat-bubble rounded-2xl px-4 py-2.5 text-left ${isUser ? 'chat-bubble--user rounded-tr-md' : 'rounded-tl-md'}`}>
-          <span className="sr-only">{isUser ? 'Siz' : 'Asistan'}</span>
+          <span className="sr-only">{isUser ? (english ? 'You' : 'Siz') : (english ? 'Assistant' : 'Asistan')}</span>
           <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
             {isUser ? message.content : <AssistantText content={message.content} />}
           </p>

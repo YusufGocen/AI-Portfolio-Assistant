@@ -1,3 +1,4 @@
+import type { LanguageChoice } from '../language'
 import { useEffect, useRef, useState } from 'react'
 import { requestChatReply } from '../api/chat'
 import type { ChatMessage } from '../types'
@@ -7,7 +8,7 @@ type ReplyState =
   | { status: 'pending' }
   | { status: 'error'; message: string; question: string }
 
-export function useChat() {
+export function useChat(language: LanguageChoice) {
   const [draft, setDraft] = useState('')
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [reply, setReply] = useState<ReplyState>({ status: 'idle' })
@@ -34,7 +35,7 @@ export function useChat() {
     setReply({ status: 'pending' })
 
     try {
-      const response = await requestChatReply(question, conversationId.current, request.signal, previous)
+      const response = await requestChatReply(question, conversationId.current, request.signal, previous, language)
 
       if (request.signal.aborted) return
 
@@ -47,7 +48,7 @@ export function useChat() {
       setReply({
         status: 'error',
         question,
-        message: error instanceof TypeError ? 'Bağlantınızı kontrol edip yeniden deneyin.'
+        message: error instanceof TypeError ? (language === 'en' ? 'Check your connection and try again.' : 'Bağlantınızı kontrol edip yeniden deneyin.')
           : error instanceof Error ? error.message : 'Yanıt alınamadı. Yeniden deneyin.',
       })
     } finally {
