@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { requestDemoReply } from '../api/demoChat'
+import { requestChatReply } from '../api/chat'
 import type { ChatMessage } from '../types'
 
 type ReplyState =
   | { status: 'idle' }
   | { status: 'pending' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; message: string; question: string }
 
 export function useChat() {
   const [draft, setDraft] = useState('')
@@ -15,17 +15,17 @@ export function useChat() {
 
   useEffect(() => () => activeRequest.current?.abort(), [])
 
-  function appendMessage(role: ChatMessage['role'], content: string) {
-    const message = {
+  function appendQuestion(content: string) {
+    const message: ChatMessage = {
       id: crypto.randomUUID(),
-      role,
+      role: 'user',
       content,
       createdAt: new Date().toISOString(),
     }
     setMessages((current) => [...current, message])
   }
 
-  async function requestReply() {
+  async function requestReply(question: string) {
     if (activeRequest.current) return
 
     const request = new AbortController()
@@ -33,18 +33,20 @@ export function useChat() {
     setReply({ status: 'pending' })
 
     try {
-      const content = await requestDemoReply(request.signal)
+      const message = await requestChatReply(question, request.signal)
 
       if (request.signal.aborted) return
 
-      appendMessage('assistant', content)
+      setMessages((current) => [...current, message])
       setReply({ status: 'idle' })
     } catch (error) {
       if (request.signal.aborted) return
 
       setReply({
         status: 'error',
-        message: error instanceof Error ? error.message : 'Yanıt alınamadı. Yeniden deneyin.',
+        question,
+        message: error instanceof TypeError ? 'Bağlantınızı kontrol edip yeniden deneyin.'
+          : error instanceof Error ? error.message : 'Yanıt alınamadı. Yeniden deneyin.',
       })
     } finally {
       if (activeRequest.current === request) activeRequest.current = null
@@ -56,9 +58,9 @@ export function useChat() {
 
     if (!content || activeRequest.current || reply.status === 'error') return
 
-    appendMessage('user', content)
+    appendQuestion(content)
     if (question === undefined) setDraft('')
-    void requestReply()
+    void requestReply(content)
   }
 
   function resetChat() {
@@ -69,5 +71,9 @@ export function useChat() {
     setReply({ status: 'idle' })
   }
 
-  return { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply: requestReply }
+  function retryReply() {
+    if (reply.status === 'error') void requestReply(reply.question)
+  }
+
+  return { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply }
 }

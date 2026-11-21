@@ -3,15 +3,25 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
 import { ChatPage } from '../src/pages/ChatPage'
 
+function assistantResponse() {
+  return Response.json({
+    conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
+    message: { id: 'server-id', role: 'assistant', content: 'API yanıtı', created_at: '2026-11-21T12:00:00Z' },
+  })
+}
+
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
 
-it('sends a suggested question directly and shows the demo reply', async () => {
+it('sends a suggested question directly and shows the API reply', async () => {
   const user = userEvent.setup()
   render(<ChatPage />)
 
+  const post = vi.fn().mockResolvedValue(assistantResponse())
+  vi.stubGlobal('fetch', post)
   const questions = screen.getByRole('list', { name: 'Önerilen sorular' })
   expect(within(questions).getAllByRole('button')).toHaveLength(8)
   within(questions).getByRole('button', { name: 'Projeler' }).focus()
@@ -20,8 +30,11 @@ it('sends a suggested question directly and shows the demo reply', async () => {
   const input = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Mesajınız' })
   expect(input.value).toBe('')
   expect(screen.getByRole('log').textContent).toContain('Hangi yazılım projelerini geliştirdi?')
-  expect(screen.getByRole('status').textContent).toContain('Asistan yanıt hazırlıyor')
-  expect(await screen.findByText(/Bu bir örnek asistan yanıtı/)).toBeTruthy()
+  expect(post).toHaveBeenCalledTimes(1)
+  expect(post).toHaveBeenCalledWith('/api/v1/chat', expect.objectContaining({
+    method: 'POST', body: JSON.stringify({ message: 'Hangi yazılım projelerini geliştirdi?' }),
+  }))
+  expect(await screen.findByText('API yanıtı')).toBeTruthy()
 })
 
 it('ignores blank drafts and cancels an in-flight reply when a new chat starts', async () => {
@@ -33,10 +46,15 @@ it('ignores blank drafts and cancels an in-flight reply when a new chat starts',
   await user.type(input, '   ')
   expect(send.disabled).toBe(true)
 
+  const post = vi.fn().mockImplementationOnce(() => new Promise(() => {})).mockResolvedValue(assistantResponse())
+  vi.stubGlobal('fetch', post)
   await user.type(input, 'İlk soru  ')
   await user.click(send)
   expect(screen.getByRole('log').textContent).toContain('İlk soru')
   expect(input.value).toBe('')
+  expect(post).toHaveBeenCalledTimes(1)
+  expect(post.mock.calls[0][1].body).toBe(JSON.stringify({ message: 'İlk soru' }))
+  expect(screen.getByRole('status').textContent).toContain('Asistan yanıt hazırlıyor')
 
   await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
   expect(document.activeElement).toBe(input)
@@ -44,20 +62,20 @@ it('ignores blank drafts and cancels an in-flight reply when a new chat starts',
   expect(screen.getByRole('heading', { name: 'Yusuf AI Assistant' })).toBeTruthy()
 
   await user.click(screen.getByRole('button', { name: 'Eğitim' }))
-  await screen.findByText(/Bu bir örnek asistan yanıtı/)
+  await screen.findByText('API yanıtı')
   expect(screen.getAllByRole('listitem')).toHaveLength(2)
 })
 
 it('retries after a connection error without duplicating the question', async () => {
-  const network = vi.spyOn(window.navigator, 'onLine', 'get').mockReturnValue(false)
+  const post = vi.fn().mockRejectedValueOnce(new TypeError('Failed to fetch')).mockResolvedValue(assistantResponse())
+  vi.stubGlobal('fetch', post)
   const user = userEvent.setup()
   render(<ChatPage />)
 
   await user.click(screen.getByRole('button', { name: 'Projeler' }))
-  expect((await screen.findByRole('alert')).textContent).toContain('Çevrimdışısınız')
+  expect((await screen.findByRole('alert')).textContent).toContain('Bağlantınızı kontrol')
 
-  network.mockReturnValue(true)
   await user.click(screen.getByRole('button', { name: 'Yeniden dene' }))
-  expect(await screen.findByText(/Bu bir örnek asistan yanıtı/)).toBeTruthy()
+  expect(await screen.findByText('API yanıtı')).toBeTruthy()
   expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
 })
