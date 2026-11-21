@@ -6,7 +6,7 @@ import { ChatPage } from '../src/pages/ChatPage'
 function assistantResponse() {
   return Response.json({
     conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
-    message: { id: 'server-id', role: 'assistant', content: 'API yanıtı', created_at: '2026-11-21T12:00:00Z' },
+    message: { id: crypto.randomUUID(), role: 'assistant', content: 'API yanıtı', created_at: '2026-11-21T12:00:00Z' },
   })
 }
 
@@ -78,4 +78,22 @@ it('retries after a connection error without duplicating the question', async ()
   await user.click(screen.getByRole('button', { name: 'Yeniden dene' }))
   expect(await screen.findByText('API yanıtı')).toBeTruthy()
   expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
+})
+
+it('reuses the server conversation ID until the user starts a new chat', async () => {
+  const post = vi.fn().mockImplementation(async () => assistantResponse())
+  vi.stubGlobal('fetch', post)
+  const user = userEvent.setup()
+  render(<ChatPage />)
+
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  await screen.findByText('API yanıtı')
+  await user.type(screen.getByRole('textbox'), 'Bir örnek?')
+  await user.click(screen.getByRole('button', { name: 'Gönder' }))
+  expect(JSON.parse(post.mock.calls[1][1].body)).toEqual({
+    message: 'Bir örnek?', conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
+  })
+  await user.click(screen.getByRole('button', { name: 'Yeni sohbet' }))
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  expect(JSON.parse(post.mock.calls[2][1].body)).not.toHaveProperty('conversation_id')
 })

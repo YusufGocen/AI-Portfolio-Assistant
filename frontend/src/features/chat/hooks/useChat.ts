@@ -11,6 +11,7 @@ export function useChat() {
   const [draft, setDraft] = useState('')
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [reply, setReply] = useState<ReplyState>({ status: 'idle' })
+  const conversationId = useRef<string | undefined>(undefined)
   const activeRequest = useRef<AbortController | null>(null)
 
   useEffect(() => () => activeRequest.current?.abort(), [])
@@ -33,11 +34,12 @@ export function useChat() {
     setReply({ status: 'pending' })
 
     try {
-      const message = await requestChatReply(question, request.signal)
+      const response = await requestChatReply(question, conversationId.current, request.signal)
 
       if (request.signal.aborted) return
 
-      setMessages((current) => [...current, message])
+      conversationId.current = response.conversationId
+      setMessages((current) => [...current, response.message])
       setReply({ status: 'idle' })
     } catch (error) {
       if (request.signal.aborted) return
@@ -66,6 +68,7 @@ export function useChat() {
   function resetChat() {
     activeRequest.current?.abort()
     activeRequest.current = null
+    conversationId.current = undefined
     setMessages([])
     setDraft('')
     setReply({ status: 'idle' })
