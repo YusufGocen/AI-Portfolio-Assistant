@@ -10,6 +10,7 @@ from app.services.groq_service import GroqReplyError
 
 class ModelReplyTests(IsolatedAsyncioTestCase):
     def setUp(self):
+        self.enterContext(patch("app.services.chat_service.select_context", return_value="Selected portfolio record"))
         self.read = self.enterContext(patch("app.services.chat_service.recent_messages", new_callable=AsyncMock))
         self.save = self.enterContext(patch("app.services.chat_service.save_exchange", new_callable=AsyncMock))
 
@@ -28,6 +29,7 @@ class ModelReplyTests(IsolatedAsyncioTestCase):
         self.assertEqual(result.conversation_id, request.conversation_id)
         self.assertEqual(call.await_args.kwargs["model"], "configured-model")
         messages = call.await_args.kwargs["messages"]
+        self.assertIn("Selected portfolio record", messages[0]["content"])
         self.assertIn("configured-model", messages[0]["content"])
         self.assertEqual(messages[-3:], history + [{"role": "user", "content": "Tam ismin?"}])
 

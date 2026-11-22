@@ -13,6 +13,7 @@ from app.api.v1.router import router
 
 class ChatErrorTests(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
+        self.enterContext(patch("app.services.chat_service.select_context", return_value="Selected portfolio record"))
         app = FastAPI()
         app.include_router(router)
         app.state.database_url = SecretStr("test-db")

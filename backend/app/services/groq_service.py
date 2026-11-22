@@ -5,7 +5,6 @@ from groq import APIConnectionError, APIError, APITimeoutError, AsyncGroq, RateL
 from app.core.config import Settings
 from app.core.prompts import PORTFOLIO_PROMPT
 from app.schemas.chat import ChatRequest
-from app.services.knowledge_service import portfolio_context
 
 
 REPLY_TIMEOUT_SECONDS = 20
@@ -24,7 +23,7 @@ class GroqReplyError(Exception):
         self.status_code = status_code
 
 
-async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) -> str:
+async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest, context: str) -> str:
     language_rule = {
         "en": "The visitor selected English. Write the entire answer in natural English.",
         "tr": "The visitor selected Turkish. Write the entire answer in natural Turkish.",
@@ -38,7 +37,7 @@ async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest) ->
                 messages=[
                     {
                         "role": "system",
-                        "content": f"Portfolio reference:\n{portfolio_context()}\n\n"
+                        "content": f"Portfolio reference:\n{context}\n\n"
                                    + PORTFOLIO_PROMPT.format(model_id=model) + "\n" + language_rule,
                     },
                     *[turn.model_dump() for turn in request.history],

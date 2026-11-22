@@ -31,12 +31,22 @@ def replace_index(url: str, model: str, chunks: tuple[KnowledgeChunk, ...], vect
             positions[chunk.source] += 1
 
 
-def nearest(url: str, model: str, vector: list[float], limit: int = 3) -> list[SearchHit]:
+def nearest(url: str, model: str, vector: list[float], limit: int = 3,
+            *, include_sources: list[str] | None = None) -> list[SearchHit]:
     with psycopg.connect(url) as connection:
         rows = connection.execute(
-            """SELECT source, position, heading, content, 1 - (embedding <=> %s::vector) AS similarity
-               FROM knowledge_records WHERE embedding_model = %s
-               ORDER BY similarity DESC, source, position LIMIT %s""",
-            (str(vector), model, limit),
+            """WITH ranked AS (
+                   SELECT source, position, heading, content, 1 - (embedding <=> %s::vector) AS similarity
+                   FROM knowledge_records WHERE embedding_model = %s
+               ), top_hits AS (
+                   SELECT * FROM ranked ORDER BY similarity DESC, source, position LIMIT %s
+               )
+               SELECT * FROM (
+                   SELECT * FROM top_hits
+                   UNION ALL
+                   SELECT r.* FROM ranked r WHERE source = ANY(%s::text[])
+                   AND NOT EXISTS (SELECT 1 FROM top_hits t WHERE (t.source,t.position)=(r.source,r.position))
+               ) selected ORDER BY similarity DESC, source, position""",
+            (str(vector), model, limit, include_sources or []),
         ).fetchall()
     return [SearchHit(*row) for row in rows]

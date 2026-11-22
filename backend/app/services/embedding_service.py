@@ -13,6 +13,9 @@ CACHE = Path.home() / ".cache" / "ai-portfolio-assistant" / "minilm" / REVISION
 
 @lru_cache(maxsize=1)
 def _encoder():
+    for filename in ("tokenizer.json", "model_qint8_arm64.onnx"):
+        if not (CACHE / filename).is_file():
+            raise FileNotFoundError(CACHE / filename)
     tokenizer = Tokenizer.from_file(str(CACHE / "tokenizer.json"))
     tokenizer.enable_truncation(max_length=128)
     tokenizer.enable_padding(pad_id=tokenizer.token_to_id("<pad>"), pad_token="<pad>")
