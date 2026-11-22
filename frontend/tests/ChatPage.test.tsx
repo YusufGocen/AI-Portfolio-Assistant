@@ -168,14 +168,12 @@ it.each([
   expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
 })
 
-it('keeps the selected language on reload and sends English quick questions in English', async () => {
+it('sends English quick questions while English is selected', async () => {
   const user = userEvent.setup()
   const post = vi.fn().mockResolvedValue(assistantResponse())
   vi.stubGlobal('fetch', post)
-  const view = render(<ChatPage />)
-  await user.selectOptions(screen.getByRole('combobox'), 'en')
-  view.unmount()
   render(<ChatPage />)
+  await user.selectOptions(screen.getByRole('combobox'), 'en')
   expect(screen.getByPlaceholderText('Ask a question…')).toBeTruthy()
   await user.click(screen.getByRole('button', { name: 'About' }))
   expect(JSON.parse(post.mock.calls[0][1].body)).toEqual({ message: 'Tell me about Yusuf.', language: 'en' })
@@ -185,14 +183,17 @@ it('keeps the selected language on reload and sends English quick questions in E
   localStorage.clear()
 })
 
-it('defaults to Turkish after the old automatic default and remembers an explicit Auto choice', async () => {
-  localStorage.setItem('chat-language', 'auto')
+it.each(['en', 'auto'])('starts in Turkish when reopened after selecting %s', async (choice) => {
+  localStorage.setItem('chat-language-preference', choice)
+  localStorage.setItem('chat-language', 'en')
   const user = userEvent.setup()
   const view = render(<ChatPage />)
   expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('tr')
-  await user.selectOptions(screen.getByRole('combobox'), 'auto')
+  await user.selectOptions(screen.getByRole('combobox'), choice)
+  expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe(choice)
   view.unmount()
   render(<ChatPage />)
-  expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('auto')
+  expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('tr')
+  expect(document.documentElement.lang).toBe('tr')
   localStorage.clear()
 })
