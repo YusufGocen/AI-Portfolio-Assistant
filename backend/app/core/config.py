@@ -16,5 +16,7 @@ class Settings(BaseSettings):
     app_name: str = Field(default="AI Portfolio Assistant", min_length=1)
     docs_enabled: bool = True
 
+    database_url: SecretStr | None = None
+
     groq_api_key: SecretStr | None = None
     groq_model: str = Field(default="openai/gpt-oss-120b", min_length=1, pattern=r"^\S+$")

@@ -13,6 +13,7 @@ settings = Settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with AsyncExitStack() as stack:
+        app.state.database_url = settings.database_url
         key = settings.groq_api_key
         app.state.groq_client = None
         if key and key.get_secret_value().strip():
