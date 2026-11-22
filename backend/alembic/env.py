@@ -5,6 +5,7 @@ from sqlalchemy.pool import NullPool
 
 from app.core.config import Settings
 from app.models.chat import Base
+from app.models.knowledge import KnowledgeRecord  # Register the table for autogeneration.
 
 secret = Settings().database_url
 if not secret:
