@@ -1,6 +1,5 @@
 import { SquarePen } from 'lucide-react'
 
-import { ChatBrand } from './ChatBrand'
 import { useChatLanguage, type LanguageChoice } from '../language'
 
 type HeaderProps = {
@@ -13,7 +12,9 @@ export function ChatHeader({ choice, onLanguageChange, onNewChat }: HeaderProps)
   const english = useChatLanguage() === 'en'
   return (
     <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-4 sm:px-8 sm:pt-6">
-      <ChatBrand />
+      <span className="chat-header-mark" aria-hidden="true">
+        <span className="chat-header-mark__bubble" />
+      </span>
       <div className="flex shrink-0 items-center gap-2">
         <div className="relative inline-flex min-h-11 items-center px-1 text-xs text-slate-500 hover:text-slate-800">
           <select
