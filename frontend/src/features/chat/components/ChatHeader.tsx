@@ -1,5 +1,6 @@
-import { CodeXml, SquarePen } from 'lucide-react'
+import { SquarePen } from 'lucide-react'
 
+import { ChatBrand } from './ChatBrand'
 import { useChatLanguage, type LanguageChoice } from '../language'
 
 type HeaderProps = {
@@ -12,12 +13,7 @@ export function ChatHeader({ choice, onLanguageChange, onNewChat }: HeaderProps)
   const english = useChatLanguage() === 'en'
   return (
     <header className="flex shrink-0 items-center justify-between gap-3 px-4 pt-4 sm:px-8 sm:pt-6">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <CodeXml aria-hidden="true" className="size-6 shrink-0 text-blue-700 sm:size-7" />
-        <span className="text-sm leading-tight font-semibold text-slate-900 sm:text-base">
-          AI Portfolio Assistant
-        </span>
-      </div>
+      <ChatBrand />
       <div className="flex shrink-0 items-center gap-2">
         <div className="relative inline-flex min-h-11 items-center px-1 text-xs text-slate-500 hover:text-slate-800">
           <select
