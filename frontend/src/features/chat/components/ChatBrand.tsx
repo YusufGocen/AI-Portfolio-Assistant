@@ -34,14 +34,14 @@ function scramble(frame: number) {
   }).join('\n')
 }
 
-export function ChatBrand() {
+export function ChatBrand({ animate = false }: { animate?: boolean }) {
   const [frame, setFrame] = useState(() =>
-    window.matchMedia?.(motionPreference).matches ? duration : 0,
+    !animate || window.matchMedia?.(motionPreference).matches ? duration : 0,
   )
 
   useEffect(() => {
     const preference = window.matchMedia?.(motionPreference)
-    if (preference?.matches) return
+    if (!animate || preference?.matches) return
 
     const start = performance.now()
     const timer = window.setInterval(() => {
@@ -57,7 +57,7 @@ export function ChatBrand() {
     }, 40)
 
     return () => window.clearInterval(timer)
-  }, [])
+  }, [animate])
 
   const settled = frame >= duration
 
