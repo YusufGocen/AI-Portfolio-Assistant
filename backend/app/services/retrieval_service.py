@@ -39,4 +39,8 @@ def select_context(database_url: str, request: ChatRequest) -> str:
     if not hits:
         logger.warning("No indexed portfolio records for the current model")
         return portfolio_context()
+    if sources:
+        # Present complete sections in editorial order, followed by other semantic matches.
+        section_hits = sorted((h for h in hits if h.source in sources), key=lambda h: (sources.index(h.source), h.position))
+        hits = section_hits + [h for h in hits if h.source not in sources]
     return "\n\n".join(f"# {hit.heading}\n{hit.content}" for hit in hits)

@@ -26,6 +26,16 @@ class RetrievalTests(TestCase):
             self.assertEqual(self.search.call_args.kwargs["include_sources"], ["experience.md"])
             self.assertEqual(context, "# Deneyim\nRast Mobile")
 
+    def test_overview_keeps_employers_in_source_order(self):
+        self.search.return_value = [
+            SearchHit("experience.md", 4, "Deneyim", "Smartiks", .9),
+            SearchHit("skills.md", 0, "Beceriler", "Java", .8),
+            SearchHit("experience.md", 3, "Deneyim", "FLO", .7),
+        ]
+        context = select_context("db", ChatRequest(message="Describe his work history"))
+        self.assertLess(context.index("FLO"), context.index("Smartiks"))
+        self.assertLess(context.index("Smartiks"), context.index("Java"))
+
     def test_empty_index_preserves_portfolio_answers(self):
         self.search.return_value = []
         with self.assertLogs("app.services.retrieval_service", level="WARNING"):
