@@ -27,7 +27,7 @@ export function useChat(language: LanguageChoice) {
     setMessages((current) => [...current, message])
   }
 
-  async function requestReply(question: string, previous: ChatMessage[]) {
+  async function requestReply(question: string) {
     if (activeRequest.current) return
 
     const request = new AbortController()
@@ -35,7 +35,7 @@ export function useChat(language: LanguageChoice) {
     setReply({ status: 'pending' })
 
     try {
-      const response = await requestChatReply(question, conversationId.current, request.signal, previous, language)
+      const response = await requestChatReply(question, conversationId.current, request.signal, language)
 
       if (request.signal.aborted) return
 
@@ -63,7 +63,7 @@ export function useChat(language: LanguageChoice) {
 
     appendQuestion(content)
     if (question === undefined) setDraft('')
-    void requestReply(content, messages)
+    void requestReply(content)
   }
 
   function resetChat() {
@@ -76,7 +76,7 @@ export function useChat(language: LanguageChoice) {
   }
 
   function retryReply() {
-    if (reply.status === 'error') void requestReply(reply.question, messages.slice(0, -1))
+    if (reply.status === 'error') void requestReply(reply.question)
   }
 
   return { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply }

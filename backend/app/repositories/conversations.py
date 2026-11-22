@@ -1,9 +1,20 @@
 from datetime import datetime
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from psycopg import AsyncConnection
 
-from app.schemas.chat import ChatResponse
+from app.schemas.chat import ChatResponse, HistoryMessage
+
+
+async def recent_messages(url: str, conversation_id: UUID) -> list[HistoryMessage]:
+    async with await AsyncConnection.connect(url, connect_timeout=3, autocommit=True) as connection:
+        cursor = await connection.execute(
+            """SELECT role, left(content, 2000) FROM messages
+               WHERE conversation_id = %s ORDER BY position DESC LIMIT 6""",
+            (conversation_id,),
+        )
+        rows = await cursor.fetchall()
+    return [HistoryMessage(role=role, content=content) for role, content in reversed(rows)]
 
 
 async def save_exchange(url: str, question: str, asked_at: datetime, reply: ChatResponse) -> None:
