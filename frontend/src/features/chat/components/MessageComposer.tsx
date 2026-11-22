@@ -44,7 +44,7 @@ export function MessageComposer({
           }}
           rows={1}
           value={draft}
-          placeholder={english ? 'Ask a question…' : 'Bir soru sor…'}
+          placeholder={english ? 'Ask something about Yusuf...' : 'Yusuf hakkında bir şey sor ...'}
           onChange={(event) => onDraftChange(event.target.value)}
           className="min-w-0 flex-1 resize-none rounded-full bg-transparent px-3 py-2.5 text-base outline-none placeholder:text-slate-500"
         />
