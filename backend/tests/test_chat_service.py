@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
 
 from app.schemas.chat import ChatRequest
@@ -9,6 +9,9 @@ from app.services.groq_service import GroqReplyError
 
 
 class ModelReplyTests(IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.save = self.enterContext(patch("app.services.chat_service.save_exchange", new_callable=AsyncMock))
+
     async def test_returns_provider_text_and_preserves_conversation(self):
         client = MagicMock()
         choice = SimpleNamespace(message=SimpleNamespace(content=" Model yanıtı "))
@@ -16,7 +19,8 @@ class ModelReplyTests(IsolatedAsyncioTestCase):
         client.chat.completions.create = call
         history = [{"role": "user", "content": "Modelin ne?"}, {"role": "assistant", "content": "configured-model"}]
         request = ChatRequest(message="Tam ismin?", conversation_id=uuid4(), history=history)
-        result = await create_reply(request, client, "configured-model")
+        result = await create_reply(request, client, "configured-model", "test-db")
+        self.save.assert_awaited_once_with("test-db", request.message, self.save.await_args.args[2], result)
         self.assertEqual(result.message.content, "Model yanıtı")
         self.assertEqual(result.conversation_id, request.conversation_id)
         self.assertEqual(call.await_args.kwargs["model"], "configured-model")
@@ -28,4 +32,5 @@ class ModelReplyTests(IsolatedAsyncioTestCase):
         client = MagicMock()
         client.chat.completions.create = AsyncMock(return_value=SimpleNamespace(choices=[]))
         with self.assertRaises(GroqReplyError):
-            await create_reply(ChatRequest(message="Merhaba"), client, "configured-model")
+            await create_reply(ChatRequest(message="Merhaba"), client, "configured-model", "test-db")
+        self.save.assert_not_awaited()

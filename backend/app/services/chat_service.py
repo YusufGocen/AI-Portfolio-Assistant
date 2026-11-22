@@ -3,12 +3,14 @@ from uuid import uuid4
 
 from groq import AsyncGroq
 
+from app.repositories.conversations import save_exchange
 from app.services.groq_service import generate_reply
 from app.schemas.chat import AssistantMessage, ChatRequest, ChatResponse
 
 
-async def create_reply(request: ChatRequest, client: AsyncGroq, model: str) -> ChatResponse:
-    return ChatResponse(
+async def create_reply(request: ChatRequest, client: AsyncGroq, model: str, database_url: str) -> ChatResponse:
+    asked_at = datetime.now(UTC)
+    reply = ChatResponse(
         conversation_id=request.conversation_id or uuid4(),
         message=AssistantMessage(
             id=uuid4(),
@@ -16,3 +18,5 @@ async def create_reply(request: ChatRequest, client: AsyncGroq, model: str) -> C
             created_at=datetime.now(UTC),
         ),
     )
+    await save_exchange(database_url, request.message, asked_at, reply)
+    return reply

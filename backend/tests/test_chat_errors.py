@@ -2,6 +2,8 @@ import asyncio
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import AsyncMock, MagicMock, patch
 
+from pydantic import SecretStr
+
 import httpx
 from fastapi import FastAPI
 from groq import APIConnectionError, APITimeoutError, RateLimitError
@@ -13,6 +15,7 @@ class ChatErrorTests(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         app = FastAPI()
         app.include_router(router)
+        app.state.database_url = SecretStr("test-db")
         app.state.groq_model = "test-model"
         app.state.groq_client = MagicMock()
         self.create = AsyncMock()
