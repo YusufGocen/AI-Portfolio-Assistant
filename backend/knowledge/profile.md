@@ -1,6 +1,6 @@
 # Profil ve eğitim
 
-Yusuf Göçen, İstanbul'da web ve çapraz platform mobil uygulamalar geliştiren bir yazılım geliştiricidir. React, Next.js, TypeScript ve React Native ile arayüz geliştirir. Java, Spring Boot ve PostgreSQL ile backend geliştirme deneyimini kişisel otomotiv projesi örneklendirir. Yönetim Bilişim Sistemleri eğitimi, sistem analizi ve iş ihtiyaçları açısından da bakmasına katkı sağlar.
+Yusuf Göçen, İstanbul’da web ve mobil uygulamalar geliştiren bir yazılımcı. Web tarafında React, Next.js ve TypeScript kullanıyor. React Native ile hem iOS hem de Android için uygulamalar geliştiriyor. Kişisel otomotiv projesinde Java, Spring Boot ve PostgreSQL ile çalıştı. Yönetim Bilişim Sistemleri eğitimi sayesinde yazılım geliştirirken iş ihtiyaçlarını da değerlendirebiliyor.
 
 İstanbul Aydın Üniversitesi, Yönetim Bilişim Sistemleri lisansı, Eylül 2022 – Haziran 2026. İlgili dersler arasında algoritmalar ve programlama, nesne yönelimli programlama, yönetim ve organizasyon, veritabanı yönetimi, sistem analizi ve tasarımı, web programlama, yapay zekâ ve makine öğrenmesi bulunur.
 
