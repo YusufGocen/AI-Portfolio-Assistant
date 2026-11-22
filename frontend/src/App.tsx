@@ -3,7 +3,7 @@ import { ChatBrand } from './features/chat/components/ChatBrand'
 import { ChatPage } from './pages/ChatPage'
 import './styles/startup.css'
 
-const introDuration = 1600
+const introDuration = 4000
 const motionPreference = '(prefers-reduced-motion: reduce)'
 
 export function App() {
@@ -25,7 +25,7 @@ export function App() {
   if (!showIntro) return <ChatPage />
 
   return (
-    <div role="status" aria-label="Sohbet açılıyor" className="startup-screen">
+    <div role="status" aria-label="Sohbet açılıyor" className="startup-screen" style={{ animationDuration: introDuration + 'ms' }}>
       <div className="startup-orbit">
         <ChatBrand animate />
       </div>

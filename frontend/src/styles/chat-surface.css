@@ -189,8 +189,11 @@
   }
 }
 
-.welcome-wordmark {
+:root {
   --wordmark-gradient: linear-gradient(100deg, #06aaf1 0%, #087cf8 48%, #173fff 100%);
+}
+
+.welcome-wordmark {
   --wordmark-reveal: 1.32s cubic-bezier(.35, .05, .4, 1) .12s both;
   font-size: clamp(1.33rem, 5.1vw, 3.6rem);
   line-height: 1.05;

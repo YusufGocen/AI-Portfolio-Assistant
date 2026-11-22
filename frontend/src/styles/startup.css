@@ -4,7 +4,7 @@
   display: grid;
   place-items: center;
   background: radial-gradient(ellipse at center, #eff7ff, #fff 64%);
-  animation: startup-exit 240ms ease-in 1360ms both;
+  animation: startup-exit ease-in both;
 }
 
 .startup-orbit {
@@ -40,7 +40,10 @@
 
 .startup-orbit .chat-brand__banner {
   font-size: min(.94vw, 3.85px);
-  color: #234063;
+  background-image: var(--wordmark-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
 @keyframes startup-spin {
@@ -48,7 +51,7 @@
 }
 
 @keyframes startup-exit {
-  from { opacity: 1; }
+  0%, 94% { opacity: 1; }
   to { opacity: 0; }
 }
 
