@@ -15,7 +15,7 @@ it('reveals the name and opens the chat after the intro', () => {
   const initial = banner?.textContent
   act(() => vi.advanceTimersByTime(1100))
   expect(banner?.textContent).not.toBe(initial)
-  act(() => vi.advanceTimersByTime(2899))
+  act(() => vi.advanceTimersByTime(1399))
   expect(screen.getByRole('status')).toBeTruthy()
   act(() => vi.advanceTimersByTime(1))
   expect(screen.queryByRole('status')).toBeNull()

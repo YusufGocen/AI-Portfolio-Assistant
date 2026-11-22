@@ -3,7 +3,7 @@ import { ChatBrand } from './features/chat/components/ChatBrand'
 import { ChatPage } from './pages/ChatPage'
 import './styles/startup.css'
 
-const introDuration = 4000
+const introDuration = 2500
 const motionPreference = '(prefers-reduced-motion: reduce)'
 
 export function App() {
