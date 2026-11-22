@@ -302,50 +302,23 @@
   letter-spacing: 0;
 }
 
-.chat-header-mark {
-  position: relative;
-  display: inline-block;
-  width: 34px;
-  height: 29px;
+.orbital-code-mark {
+  display: block;
   flex: none;
+  width: 58px;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgb(65 119 230 / 16%));
 }
 
-.chat-header-mark::before,
-.chat-header-mark__bubble {
-  position: absolute;
-  width: 25px;
-  height: 20px;
-  border: 1px solid #99bbdb;
+.orbital-code-mark__light {
+  stroke-dashoffset: -8;
+  animation: chat-orbit 8s linear infinite;
 }
 
-.chat-header-mark::before {
-  content: '';
-  inset: 0 0 auto auto;
-  border-color: #c4d9ed;
-  border-radius: 9px 9px 3px 9px;
-  background: linear-gradient(135deg, #f6fbff, #d9eafa);
+@keyframes chat-orbit {
+  to { stroke-dashoffset: -108; }
 }
 
-.chat-header-mark__bubble {
-  left: 1px;
-  bottom: 2px;
-  display: grid;
-  align-content: center;
-  gap: 3px;
-  padding-inline: 5px;
-  border-radius: 8px 8px 8px 2px;
-  background: linear-gradient(135deg, #fff 22%, #eef8ffed);
-  box-shadow: 0 2px 4px -3px #6c99bf;
-}
-
-.chat-header-mark__bubble::before,
-.chat-header-mark__bubble::after {
-  content: '';
-  height: 1.5px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #77c2ef, #5284c3);
-}
-
-.chat-header-mark__bubble::after {
-  width: 65%;
+@media (prefers-reduced-motion: reduce) {
+  .orbital-code-mark__light { animation: none; }
 }
