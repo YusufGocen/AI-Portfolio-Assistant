@@ -2,7 +2,6 @@ import { useId } from 'react'
 
 export function OrbitalCodeMark() {
   const id = useId()
-  const track = `#${id}-track`
   const light = `#${id}-light`
 
   return (
@@ -25,22 +24,16 @@ export function OrbitalCodeMark() {
           <stop offset=".7" stopColor="#abd7ff" />
           <stop offset="1" stopColor="#5c9dfc" />
         </linearGradient>
-        <path id={`${id}-track`} pathLength="100" d="M74 32a34 10 0 1 1-68 0a34 10 0 1 1 68 0Z" />
+        <clipPath id={`${id}-back`}><rect width="80" height="32" /></clipPath>
         <clipPath id={`${id}-front`}><rect x="0" y="32" width="80" height="32" /></clipPath>
-        <g id={`${id}-light`} fill="none" strokeLinecap="round">
-          <use href={track} stroke={`url(#${id}-ring)`} strokeWidth="1.55" />
-          <g className="orbital-code-mark__light">
-            <use href={track} stroke="#7edfff" strokeWidth="2" strokeDasharray="0 94 6 0" />
-            <g strokeDasharray=".01 99.99">
-              <use href={track} stroke="#7adfff" strokeWidth="7.5" opacity=".28" />
-              <use href={track} stroke="#087bf7" strokeWidth="5.4" />
-              <use href={track} stroke="#3ed8ff" strokeWidth="3.7" />
-              <use href={track} stroke="#edffff" strokeWidth="1.6" transform="translate(-.55 -.65)" />
-            </g>
-          </g>
+        <g id={`${id}-light`} transform="translate(40 32) scale(1 .3)">
+          <circle className="orbital-code-mark__ring" r="34" fill="none"
+            stroke={`url(#${id}-ring)`} strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
         </g>
       </defs>
-      <g transform="rotate(-16 40 32)"><use href={light} /></g>
+      <g transform="rotate(-16 40 32)">
+        <use href={light} clipPath={`url(#${id}-back)`} />
+      </g>
       <g transform="translate(0 11) skewY(-15)" strokeWidth="1">
         <rect x="15" y="16" width="34" height="34" rx="5" fill="#c9dcfd" opacity=".62" />
         <rect x="21" y="6" width="35" height="47" rx="6" fill={`url(#${id}-glass)`} stroke="#eaf4ff" />

@@ -310,15 +310,16 @@
   filter: drop-shadow(0 2px 3px rgb(65 119 230 / 16%));
 }
 
-.orbital-code-mark__light {
-  stroke-dashoffset: -8;
+.orbital-code-mark__ring {
+  transform-box: fill-box;
+  transform-origin: center;
   animation: chat-orbit 8s linear infinite;
 }
 
 @keyframes chat-orbit {
-  to { stroke-dashoffset: -108; }
+  to { transform: rotate(1turn); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbital-code-mark__light { animation: none; }
+  .orbital-code-mark__ring { animation: none; }
 }
