@@ -17,25 +17,23 @@ OVERVIEWS = {
     "profile.md": r"kariyer hedef|career goals|career direction|kimdir|tell me about yusuf|who is yusuf|eğitim geçmişi|educational background",
 }
 
-FOLLOW_UP = re.compile(
-    r"\b(orad\w*|orada|peki|bunda|bunu|bunun|buna|bu projede|bu şirkette|bir örnek|"
-    r"daha fazla|detaylandır\w*|there|that|this|it|those|which one|tell me more|what else|elaborate)\b", re.I
-)
-
-
 def select_context(database_url: str, request: ChatRequest) -> str:
     question = re.sub(r"\bgithbu", "github", request.message, flags=re.I)
-    query = question
-    if request.history and FOLLOW_UP.search(question):
+    queries = [question]
+    if request.history:
         previous = "\n".join(turn.content[:300] for turn in request.history[-2:])
-        query = f"{question}\n{previous}"
+        queries.append(f"{question}\n{previous}")
     sources = [source for source, pattern in OVERVIEWS.items() if re.search(pattern, question, re.I)]
     try:
-        vector = embed([query])[0]
+        vectors = embed(queries)
     except (OSError, RuntimeError, ValueError):
         logger.warning("Local embedding model unavailable; using approved portfolio context")
         return portfolio_context()
-    hits = nearest(database_url, MODEL_KEY, vector, include_sources=sources)
+    hits = nearest(database_url, MODEL_KEY, vectors[0], include_sources=sources)
+    if len(vectors) > 1:
+        related = nearest(database_url, MODEL_KEY, vectors[1], limit=2)
+        keys = {(h.source, h.position) for h in hits}
+        hits.extend(h for h in related if (h.source, h.position) not in keys)
     if not hits:
         logger.warning("No indexed portfolio records for the current model")
         return portfolio_context()

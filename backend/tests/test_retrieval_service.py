@@ -12,13 +12,19 @@ class RetrievalTests(TestCase):
         self.search = self.enterContext(patch("app.services.retrieval_service.nearest"))
         self.search.return_value = [SearchHit("experience.md", 2, "Deneyim", "Rast Mobile", .8)]
 
-    def test_follow_up_uses_previous_topic_but_new_subject_searches_independently(self):
+    def test_history_adds_evidence_without_replacing_the_current_question(self):
         history = [{"role": "user", "content": "Rast Mobile stajı nasıldı?"}]
-        select_context("db", ChatRequest(message="Orada ne yaptı?", history=history))
-        self.assertIn("Rast Mobile", self.embed.call_args.args[0][0])
-        question = "Which app has a Pomodoro timer?"
-        select_context("db", ChatRequest(message=question, history=history))
-        self.embed.assert_called_with([question])
+        self.embed.return_value = [[0.1], [0.2]]
+        extra = SearchHit("profile.md", 0, "Profil", "Web ve mobil", .7)
+        direct = self.search.return_value[0]
+        self.search.side_effect = [[direct], [direct, extra]]
+        question = "Bundan nasıl bir sonuç çıkarırsın?"
+        context = select_context("db", ChatRequest(message=question, history=history))
+        direct_query, contextual_query = self.embed.call_args.args[0]
+        self.assertEqual(direct_query, question)
+        self.assertIn("Rast Mobile", contextual_query)
+        self.assertEqual(context.count("Rast Mobile"), 1)
+        self.assertIn("Web ve mobil", context)
 
     def test_overview_expands_requested_section(self):
         for question in ("Tüm iş deneyimlerini anlat", "Describe his work history"):
