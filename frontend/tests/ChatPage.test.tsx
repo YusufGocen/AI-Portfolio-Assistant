@@ -4,10 +4,10 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { ChatPage } from '../src/pages/ChatPage'
 
 function assistantResponse() {
-  return Response.json({
+  return new Response('event: done\ndata: ' + JSON.stringify({
     conversation_id: '8f295e21-b4ca-44de-9459-50c3de458166',
     message: { id: crypto.randomUUID(), role: 'assistant', content: 'API yanıtı', created_at: '2026-11-21T12:00:00Z' },
-  })
+  }) + '\n\n')
 }
 
 afterEach(() => {
@@ -31,7 +31,7 @@ it('sends a suggested question directly and shows the API reply', async () => {
   expect(input.value).toBe('')
   expect(screen.getByRole('log').textContent).toContain('Hangi yazılım projelerini geliştirdi?')
   expect(post).toHaveBeenCalledTimes(1)
-  expect(post).toHaveBeenCalledWith('/api/v1/chat', expect.objectContaining({
+  expect(post).toHaveBeenCalledWith('/api/v1/chat/stream', expect.objectContaining({
     method: 'POST', body: JSON.stringify({ message: 'Hangi yazılım projelerini geliştirdi?', language: 'tr' }),
   }))
   expect(await screen.findByText('API yanıtı')).toBeTruthy()
@@ -195,4 +195,22 @@ it.each(['en', 'auto'])('starts in Turkish when reopened after selecting %s', as
   expect(screen.getByRole<HTMLSelectElement>('combobox').value).toBe('tr')
   expect(document.documentElement.lang).toBe('tr')
   localStorage.clear()
+})
+
+it('shows partial text before completion and removes it if the stream breaks', async () => {
+  let stream!: ReadableStreamDefaultController<Uint8Array>
+  const body = new ReadableStream<Uint8Array>({ start(controller) { stream = controller } })
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response(body)).mockResolvedValueOnce(assistantResponse()))
+  const user = userEvent.setup()
+  render(<ChatPage />)
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  const frame = new TextEncoder().encode('event: delta\r\ndata: {"text":"Şimdilik"}\r\n\r\n')
+  for (const byte of frame) stream.enqueue(Uint8Array.of(byte))
+  await screen.findByText('Şimdilik')
+  stream.close()
+  expect((await screen.findByRole('alert')).textContent).toContain('Yanıt kesildi')
+  expect(screen.queryByText('Şimdilik')).toBeNull()
+  await user.click(screen.getByRole('button', { name: 'Yeniden dene' }))
+  await screen.findByText('API yanıtı')
+  expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
 })

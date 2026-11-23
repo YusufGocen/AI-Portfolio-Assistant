@@ -1,3 +1,4 @@
+import { chatEvents } from './events'
 import type { LanguageChoice } from '../language'
 import type { ChatMessage } from '../types'
 
@@ -11,36 +12,48 @@ type ChatReply = {
   }
 }
 
-export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, language: LanguageChoice): Promise<{
+export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, language: LanguageChoice, onDelta: (text: string) => void): Promise<{
   conversationId: string
   message: ChatMessage
 }> {
-  const response = await fetch('/api/v1/chat', {
+  const response = await fetch('/api/v1/chat/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, language: language === 'auto' ? undefined : language, conversation_id: conversationId }),
     signal,
   })
 
-  if (!response.ok) {
+  function fail(status: number, detail?: string): never {
     if (language === 'en') {
       const errors: Record<number, string> = {
         422: 'Please check your message and try again.',
         429: 'Usage limit reached. Please try again later.',
         504: 'The reply timed out. Please try again.',
       }
-      throw new Error(errors[response.status] ?? 'The assistant is unavailable. Please try again.')
+      throw new Error(errors[status] ?? 'The assistant is unavailable. Please try again.')
     }
-    const body = await response.json().catch(() => null)
-    if (typeof body?.detail === 'string') throw new Error(body.detail)
-    throw new Error(response.status === 422
+    if (typeof detail === 'string') throw new Error(detail)
+    throw new Error(status === 422
       ? 'Mesaj 1–2000 karakter arasında olmalı.'
       : 'Asistana ulaşılamadı. Yeniden deneyin.')
   }
 
-  const { conversation_id, message: reply }: ChatReply = await response.json()
-  return {
-    conversationId: conversation_id,
-    message: { id: reply.id, role: reply.role, content: reply.content, createdAt: reply.created_at },
+  if (!response.ok) {
+    const error = await response.json().catch(() => null)
+    fail(response.status, error?.detail)
   }
+  if (response.body) {
+    for await (const { event, data } of chatEvents(response.body)) {
+      if (event === 'delta') onDelta(data.text)
+      if (event === 'error') fail(data.status, data.detail)
+      if (event === 'done') {
+        const { conversation_id, message: reply }: ChatReply = data
+        return {
+          conversationId: conversation_id,
+          message: { id: reply.id, role: reply.role, content: reply.content, createdAt: reply.created_at },
+        }
+      }
+    }
+  }
+  throw new Error(language === 'en' ? 'Reply interrupted. Please try again.' : 'Yanıt kesildi. Yeniden deneyin.')
 }

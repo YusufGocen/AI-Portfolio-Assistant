@@ -40,7 +40,7 @@ export function ChatPage() {
               </div>
             </div>
             {messages.length > 0 && (
-              <MessageList messages={messages} pending={pending} error={error} onRetry={retryReply} />
+              <MessageList messages={messages} pending={pending && messages[messages.length - 1]?.role === 'user'} error={error} onRetry={retryReply} />
             )}
           </main>
 

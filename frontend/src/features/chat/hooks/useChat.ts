@@ -34,17 +34,29 @@ export function useChat(language: LanguageChoice) {
     activeRequest.current = request
     setReply({ status: 'pending' })
 
+    const partial: ChatMessage = {
+      id: crypto.randomUUID(), role: 'assistant', content: '', createdAt: new Date().toISOString(),
+    }
+    function discardPartial(current: ChatMessage[]) {
+      return current.filter(message => message.id !== partial.id)
+    }
     try {
-      const response = await requestChatReply(question, conversationId.current, request.signal, language)
+      const response = await requestChatReply(question, conversationId.current, request.signal, language, text => {
+        if (request.signal.aborted || !text) return
+        partial.content += text
+        const snapshot = { ...partial }
+        setMessages(current => [...discardPartial(current), snapshot])
+      })
 
       if (request.signal.aborted) return
 
       conversationId.current = response.conversationId
-      setMessages((current) => [...current, response.message])
+      setMessages((current) => [...discardPartial(current), response.message])
       setReply({ status: 'idle' })
     } catch (error) {
       if (request.signal.aborted) return
 
+      setMessages(discardPartial)
       setReply({
         status: 'error',
         question,
