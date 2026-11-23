@@ -1,4 +1,4 @@
-import { MessageSquarePlus } from 'lucide-react'
+import { SquarePen } from 'lucide-react'
 
 import { useChatLanguage, type LanguageChoice } from '../language'
 import { OrbitalCodeMark } from './OrbitalCodeMark'
@@ -38,7 +38,7 @@ export function ChatHeader({ choice, onLanguageChange, onNewChat }: HeaderProps)
           onClick={onNewChat}
           className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          <MessageSquarePlus aria-hidden="true" strokeWidth={1.75} className="size-4" />
+          <SquarePen aria-hidden="true" strokeWidth={1.75} className="size-4" />
           <span>{english ? 'New chat' : 'Yeni sohbet'}</span>
         </button>
       </div>
