@@ -21,12 +21,14 @@ class Message(Base):
     __table_args__ = (
         CheckConstraint("role IN ('user', 'assistant')", name="ck_messages_role"),
         CheckConstraint("content ~ '[^[:space:]]'", name="ck_messages_content"),
+        CheckConstraint("helpful IS NULL OR role = 'assistant'", name="ck_messages_feedback"),
         Index("ix_messages_conversation_position", "conversation_id", "position", unique=True),
         CheckConstraint("position >= 0", name="ck_messages_position"),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)
     conversation_id: Mapped[UUID] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"))
+    helpful: Mapped[bool | None]
     position: Mapped[int]
     role: Mapped[str] = mapped_column(Text)
     content: Mapped[str] = mapped_column(Text)

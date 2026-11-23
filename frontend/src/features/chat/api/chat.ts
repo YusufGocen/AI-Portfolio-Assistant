@@ -50,7 +50,7 @@ export async function requestChatReply(message: string, conversationId: string |
         const { conversation_id, message: reply }: ChatReply = data
         return {
           conversationId: conversation_id,
-          message: { id: reply.id, role: reply.role, content: reply.content, createdAt: reply.created_at },
+          message: { conversationId: conversation_id, id: reply.id, role: reply.role, content: reply.content, createdAt: reply.created_at },
         }
       }
     }

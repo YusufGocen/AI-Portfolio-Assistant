@@ -38,3 +38,13 @@ async def save_exchange(url: str, question: str, asked_at: datetime, reply: Chat
             (uuid4(), conversation, position, question, asked_at,
              answer.id, conversation, position + 1, answer.content, answer.created_at),
         )
+
+
+async def set_message_feedback(url: str, conversation_id: UUID, message_id: UUID, helpful: bool | None) -> bool:
+    async with await AsyncConnection.connect(url, connect_timeout=3) as connection:
+        result = await connection.execute(
+            """UPDATE messages SET helpful = %s
+               WHERE conversation_id = %s AND id = %s AND role = 'assistant'""",
+            (helpful, conversation_id, message_id),
+        )
+        return result.rowcount == 1

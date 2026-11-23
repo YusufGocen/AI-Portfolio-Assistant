@@ -1,18 +1,15 @@
-const linkPattern = /(https?:\/\/[^\s<>()\]]+|(?:mailto:)?[\w.+-]+@[\w.-]+\.[a-z]{2,})/gi
+import Markdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+
+const plugins = [remarkGfm]
 
 export function AssistantText({ content }: { content: string }) {
-  const plainText = content.replace(/\*\*(?=\S)([^\n]+?)(?<=\S)\*\*/g, '$1')
-  return plainText.split(linkPattern).map((part, index) => {
-    if (index % 2 === 0) return part
-    const value = part.replace(/[.,;:!?]+$/, '')
-    const href = /^(https?:\/\/|mailto:)/i.test(value) ? value : 'mailto:' + value
-    return (
-      <span key={index}>
-        <a href={href} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-          {value.replace(/^mailto:/i, '')}
-        </a>
-        {part.slice(value.length)}
-      </span>
-    )
-  })
+  return (
+    <div className="space-y-2 whitespace-normal [&_p]:whitespace-pre-line [&_ol]:list-decimal [&_ul]:list-disc [&_ol]:pl-5 [&_ul]:pl-5 [&_h1]:font-semibold [&_h2]:font-semibold [&_h3]:font-semibold [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:bg-slate-50 [&_pre]:p-3 [&_pre]:whitespace-pre">
+      <Markdown remarkPlugins={plugins} skipHtml components={{
+        a: props => <a href={props.href} className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">{props.children}</a>,
+        img: props => <span>{props.alt}</span>,
+      }}>{content}</Markdown>
+    </div>
+  )
 }

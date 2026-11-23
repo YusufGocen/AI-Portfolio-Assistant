@@ -1,6 +1,7 @@
 import { useChatLanguage } from '../language'
 import { AssistantText } from './AssistantText'
 import type { ChatMessage } from '../types'
+import { ReplyActions } from './ReplyActions'
 import { ChatAvatar } from './ChatAvatar'
 
 const formatTime = new Intl.DateTimeFormat('tr-TR', {
@@ -18,13 +19,14 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
       <div className={`min-w-0 max-w-[82%] sm:max-w-[76%] ${isUser ? 'text-right' : 'text-left'}`}>
         <div className={`chat-bubble rounded-2xl px-4 py-2.5 text-left ${isUser ? 'chat-bubble--user rounded-tr-md' : 'rounded-tl-md'}`}>
           <span className="sr-only">{isUser ? (english ? 'You' : 'Siz') : (english ? 'Assistant' : 'Asistan')}</span>
-          <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
+          <div className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
             {isUser ? message.content : <AssistantText content={message.content} />}
-          </p>
+          </div>
         </div>
         <time dateTime={message.createdAt} className="mt-1 block px-1 text-[11px] text-slate-500">
           {formatTime.format(new Date(message.createdAt))}
         </time>
+        {message.conversationId && !isUser && <ReplyActions message={message} conversationId={message.conversationId} />}
       </div>
     </div>
   )

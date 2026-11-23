@@ -214,3 +214,21 @@ it('shows partial text before completion and removes it if the stream breaks', a
   await screen.findByText('API yanıtı')
   expect(screen.getAllByText('Hangi yazılım projelerini geliştirdi?')).toHaveLength(1)
 })
+
+it('copies the completed reply and updates or removes its vote', async () => {
+  const user = userEvent.setup()
+  const post = vi.fn().mockResolvedValueOnce(assistantResponse())
+    .mockImplementation(async () => new Response(null, { status: 204 }))
+  vi.stubGlobal('fetch', post)
+  render(<ChatPage />)
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  await user.click(await screen.findByRole('button', { name: 'Yanıtı kopyala' }))
+  expect(await navigator.clipboard.readText()).toBe('API yanıtı')
+  await screen.findByText('Kopyalandı')
+  for (const [label, value] of [['Beğendim', true], ['Beğenmedim', false], ['Beğenmedim', null]] as const) {
+    const button = screen.getByRole('button', { name: label })
+    await user.click(button)
+    expect(JSON.parse(post.mock.lastCall![1].body).helpful).toBe(value)
+    expect(button.getAttribute('aria-pressed')).toBe(String(value !== null))
+  }
+})
