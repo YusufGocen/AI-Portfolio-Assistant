@@ -6,4 +6,4 @@ Yusuf Göçen, İstanbul’da web ve mobil uygulamalar ile bu uygulamaların bac
 
 ## Mesleki yön — profil değerlendirmesi
 
-Yusuf’un çalışmaları bir ürünün arayüzünden servislerine ve veri katmanına uzanıyor. Otomotiv uygulamasında Java ve Spring Boot ile güvenli REST servisleri geliştirdi. Güncel portfolyo asistanında Python ve FastAPI kullanıyor. RAG ile bir soruya uygun portfolyo kayıtlarını PostgreSQL’de pgvector üzerinden bulup Groq modeline bağlam olarak aktarıyor. Bu deneyim, backend ve yapay zekâ özellikleri içeren ürünlerde sorumluluk alabileceğine dayanak sağlıyor.
+NeveraTech’te React ve TypeScript ile otel sitesinin arayüzünü geliştirdi ve müsaitlik verisini REST API’den aldı. Rast Mobile’da React Native ile iOS ve Android ekranları, navigasyon ve durum yönetimi üzerinde çalıştı. Otomotiv projesinde Java ve Spring Boot ile servis geliştirdi. Portfolyo asistanında Python ve FastAPI ile sohbet akışını kurdu, PostgreSQL’den alınan ilgili bilgileri RAG ile Groq modeline aktardı. Bu çalışmalar, bir kullanıcı ihtiyacını hem ekranda hem de arkasındaki serviste karşılayan ürün ekiplerinde katkı sunabileceğini gösteriyor.
