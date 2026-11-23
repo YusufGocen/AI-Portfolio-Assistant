@@ -31,13 +31,23 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
         None: "Match the language of the latest visitor message, even a short greeting or imperfect phrasing. "
               "'Hi' and 'tell me yusuf' are English. Ignore the language of the reference material.",
     }[request.language]
+    question = request.message.casefold().strip(" ?.!")
+    repeated = any(turn.role == "user" and turn.content.casefold().strip(" ?.!") == question
+                   for turn in request.history)
+    follow_up_rule = (
+        "\nThis question was already answered. For an open-ended question, skip the prior "
+        "thesis and technology list entirely. Start with a specific example that the last "
+        "answer did not explain, describe how it works, and draw a new inference. "
+        "For a factual lookup, preserve the exact fact."
+        if repeated else ""
+    )
     return dict(
         model=model,
         messages=[
             {
                 "role": "system",
                 "content": f"Portfolio reference:\n{context}\n\n"
-                           + PORTFOLIO_PROMPT.format(model_id=model) + "\n" + language_rule,
+                           + PORTFOLIO_PROMPT.format(model_id=model) + "\n" + language_rule + follow_up_rule,
             },
             *[turn.model_dump() for turn in request.history],
             {"role": "user", "content": request.message},

@@ -15,3 +15,7 @@ React Native ile Kanban tarzı görev ve pano yönetimi geliştirdi. Panolar ve 
 ### BIST 30 fiyat tahmini
 BIST 30 hisselerinin ertesi gün kapanış fiyatını tahmin etmek üzere doğrusal regresyon, Bayesçi regresyon, karar ağacı, gradient boosting ve sinir ağı modellerini karşılaştırdı. 2018'den başlayan geçmiş verileri Yahoo Finance üzerinden yfinance ile aldı; Pandas ve NumPy ile hazırladı. Streamlit ve Matplotlib ile tahminleri, gerçekleşen fiyatları ve değerlendirme ölçütlerini gösterdi. Kaynakta kazanan modelin adı veya bir başarı yüzdesi belirtilmiyor.
 [GitHub](https://github.com/YusufGocen/YapayZeka-HisseSenediFiyatTahmini)
+
+### AI Portfolio Assistant
+Yusuf’un geliştirmekte olduğu portfolyo sohbet uygulaması. React ve TypeScript arayüzünün arkasında Python ve FastAPI çalışıyor. Soru ve yanıtları PostgreSQL’e kaydediyor. RAG akışında çok dilli MiniLM soruyu vektöre dönüştürüyor, pgvector ilgili bilgi kayıtlarını buluyor, Groq üzerinde çalışan model bu kaynaklarla yanıt üretiyor.
+[GitHub](https://github.com/YusufGocen/AI-Portfolio-Assistant)
