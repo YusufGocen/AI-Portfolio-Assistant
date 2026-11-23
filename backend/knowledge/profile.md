@@ -6,4 +6,8 @@ Yusuf Göçen, İstanbul’da web ve mobil uygulamalar geliştiren bir yazılım
 
 ## Mesleki yön — profil değerlendirmesi
 
-Yusuf web ve mobil uygulamalar geliştiriyor. Backend tarafında Java ve Spring Boot ile çalıştı; güncel çalışmalarında Python, FastAPI, Groq, PostgreSQL ve RAG ile yapay zekâ destekli servisler geliştiriyor. Yönetim Bilişim Sistemleri eğitimi ile hem arayüz hem de servis geliştirme deneyimi, kullanıcıların neye ihtiyaç duyduğunu anlayıp bu ihtiyacı çalışan bir ürüne dönüştüren roller için uygun bir temel sunuyor.
+Rol yönelimi: Full-Stack Software Developer
+Web ve mobil deneyimi: React, Next.js, TypeScript, React Native
+Backend deneyimi: Java, Spring Boot, PostgreSQL
+Güncel yapay zekâ çalışmaları: Python, FastAPI, Groq, RAG
+Gelişim odağı: sürekli öğrenme, yeni teknolojilere uyum, ölçeklenebilir uygulamalar

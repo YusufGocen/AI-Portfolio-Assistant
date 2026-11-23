@@ -1,4 +1,5 @@
 import asyncio
+import re
 from contextlib import asynccontextmanager
 
 from groq import APIConnectionError, APIError, APITimeoutError, AsyncGroq, RateLimitError
@@ -42,7 +43,7 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
             *[turn.model_dump() for turn in request.history],
             {"role": "user", "content": request.message},
         ],
-        temperature=0.2,
+        temperature=0.75 if re.search(r"\b(?:kariyer|career)\w*", request.message, re.I) else 0.2,
         reasoning_effort="low",
         max_completion_tokens=768,
     )
