@@ -13,8 +13,8 @@ OVERVIEWS = {
     "experience.md": r"hangi şirketlerde|nerelerde çalış|iş deneyim|deneyimler|iş tecrübeleri|work history|work experience|where (?:has|did) .+ work|each company|all .*(?:jobs|internships)",
     "projects.md": r"projeler(i|ini|inden)?\b|(?:what|which|all|his|his software|software) projects\b",
     "skills.md": r"hangi teknolojileri kullanıyor|teknik becerileri|what technologies does yusuf use|technical skills",
-    "contact.md": r"iletişime geç|nasıl ulaş|how (?:can|do) i (?:reach|contact)",
-    "profile.md": r"kimdir|tell me about yusuf|who is yusuf|eğitim geçmişi|educational background",
+    "contact.md": r"git\s*hub|linkedin|e-?posta|e-?mail|iletişime geç|nasıl ulaş|how (?:can|do) i (?:reach|contact)",
+    "profile.md": r"kariyer hedef|career goals|career direction|kimdir|tell me about yusuf|who is yusuf|eğitim geçmişi|educational background",
 }
 
 FOLLOW_UP = re.compile(
@@ -24,7 +24,7 @@ FOLLOW_UP = re.compile(
 
 
 def select_context(database_url: str, request: ChatRequest) -> str:
-    question = request.message
+    question = re.sub(r"\bgithbu", "github", request.message, flags=re.I)
     query = question
     if request.history and FOLLOW_UP.search(question):
         previous = "\n".join(turn.content[:300] for turn in request.history[-2:])

@@ -36,6 +36,13 @@ class RetrievalTests(TestCase):
         self.assertLess(context.index("FLO"), context.index("Smartiks"))
         self.assertLess(context.index("Smartiks"), context.index("Java"))
 
+    def test_profile_link_and_career_questions_include_their_sources(self):
+        for question in ("githbu üzerinden geçebilirmiyim", "Yusuf’un GitHub profili?", "His GitHub link?"):
+            select_context("db", ChatRequest(message=question))
+            self.assertIn("contact.md", self.search.call_args.kwargs["include_sources"])
+        select_context("db", ChatRequest(message="Yusuf’un kariyer hedefleri neler?"))
+        self.assertIn("profile.md", self.search.call_args.kwargs["include_sources"])
+
     def test_empty_index_preserves_portfolio_answers(self):
         self.search.return_value = []
         with self.assertLogs("app.services.retrieval_service", level="WARNING"):
