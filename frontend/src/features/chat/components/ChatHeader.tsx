@@ -36,13 +36,10 @@ export function ChatHeader({ choice, onLanguageChange, onNewChat }: HeaderProps)
         <button
           type="button"
           onClick={onNewChat}
-          aria-label={english ? 'New chat' : 'Yeni sohbet'}
-          title={english ? 'New chat' : 'Yeni sohbet'}
-          className="group grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-slate-500 transition-colors hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs text-slate-500 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
         >
-          <span className="grid size-7 place-items-center rounded-md transition-colors group-hover:bg-blue-50 group-focus-visible:bg-blue-50">
-            <MessageSquarePlus aria-hidden="true" strokeWidth={1.75} className="size-4" />
-          </span>
+          <MessageSquarePlus aria-hidden="true" strokeWidth={1.75} className="size-4" />
+          <span>{english ? 'New chat' : 'Yeni sohbet'}</span>
         </button>
       </div>
     </header>
