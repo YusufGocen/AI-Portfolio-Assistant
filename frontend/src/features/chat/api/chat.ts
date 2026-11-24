@@ -2,6 +2,20 @@ import { chatEvents } from './events'
 import type { LanguageChoice } from '../language'
 import type { ChatMessage } from '../types'
 
+let sessionId: string | undefined
+
+function chatSession(): string {
+  if (sessionId) return sessionId
+  sessionId = crypto.randomUUID()
+  try {
+    sessionId = sessionStorage.getItem('chat-session') || sessionId
+    sessionStorage.setItem('chat-session', sessionId)
+  } catch {
+    // Storage can be disabled. Keep this tab's in-memory identifier.
+  }
+  return sessionId
+}
+
 type ChatReply = {
   conversation_id: string
   message: {
@@ -18,7 +32,7 @@ export async function requestChatReply(message: string, conversationId: string |
 }> {
   const response = await fetch('/api/v1/chat/stream', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-Chat-Session': chatSession() },
     body: JSON.stringify({ message, language: language === 'auto' ? undefined : language, conversation_id: conversationId }),
     signal,
   })
@@ -40,6 +54,12 @@ export async function requestChatReply(message: string, conversationId: string |
 
   if (!response.ok) {
     const error = await response.json().catch(() => null)
+    if (response.status === 429 && error?.detail?.code === 'chat_rate_limit') {
+      const seconds = error.detail.retry_after
+      throw new Error(language === 'en'
+        ? `Chat request limit reached. Try again in ${seconds} seconds.`
+        : `Sohbet istek sınırına ulaştın. ${seconds} saniye sonra yeniden deneyebilirsin.`)
+    }
     fail(response.status, error?.detail)
   }
   if (response.body) {

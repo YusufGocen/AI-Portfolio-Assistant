@@ -1,4 +1,5 @@
 import json
+from uuid import UUID
 from contextlib import aclosing
 
 from fastapi.responses import StreamingResponse
@@ -20,6 +21,15 @@ def chat_settings(request: Request):
     url = request.app.state.database_url
     if not url:
         raise HTTPException(503, "Sohbet kaydı yapılandırılmadı.")
+    ip = request.client.host if request.client else "unknown"
+    try:
+        session = str(UUID(request.headers.get("x-chat-session", "")))
+    except ValueError:
+        session = f"ip:{ip}"
+    wait = request.app.state.chat_limiter.admit(ip, session)
+    if wait:
+        raise HTTPException(429, detail={"code": "chat_rate_limit", "retry_after": wait},
+                            headers={"Retry-After": str(wait)})
     return client, request.app.state.groq_model, url.get_secret_value()
 
 

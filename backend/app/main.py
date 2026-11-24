@@ -3,6 +3,7 @@ from contextlib import AsyncExitStack, asynccontextmanager
 from fastapi import FastAPI
 
 from .api.v1.router import router as api_router
+from .core.rate_limit import ChatRateLimiter
 from .core.config import Settings
 
 from .services.groq_service import create_groq_client
@@ -13,6 +14,7 @@ settings = Settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with AsyncExitStack() as stack:
+        app.state.chat_limiter = ChatRateLimiter(settings.chat_ip_per_minute, settings.chat_session_per_minute)
         app.state.database_url = settings.database_url
         key = settings.groq_api_key
         app.state.groq_client = None

@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     )
 
     app_name: str = Field(default="AI Portfolio Assistant", min_length=1)
+    chat_ip_per_minute: int = Field(default=30, gt=0)
+    chat_session_per_minute: int = Field(default=10, gt=0)
     docs_enabled: bool = True
 
     database_url: SecretStr | None = None

@@ -232,3 +232,13 @@ it('copies the completed reply and updates or removes its vote', async () => {
     expect(button.getAttribute('aria-pressed')).toBe(String(value !== null))
   }
 })
+
+it('shows the local chat limit wait time', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(
+    { detail: { code: 'chat_rate_limit', retry_after: 24 } }, { status: 429 },
+  )))
+  const user = userEvent.setup()
+  render(<ChatPage />)
+  await user.click(screen.getByRole('button', { name: 'Projeler' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('24 saniye')
+})
