@@ -32,13 +32,24 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
         None: "Match the language of the latest visitor message, even a short greeting or imperfect phrasing. "
               "'Hi' and 'tell me yusuf' are English. Ignore the language of the reference material.",
     }[request.language]
+    instructions = PORTFOLIO_PROMPT.format(model_id=model)
+    # A direct project-result question needs the measured facts, not navigation advice.
+    if (re.search(r"\bbist\s*30\b", request.message, re.I)
+            and re.search(r"kazan|başarı|yüzde|en iyi|accuracy|percent|won|winner|best model", request.message, re.I)
+            and not re.search(r"github|repo|depo|link|bağlantı", request.message, re.I)):
+        record = re.search(r"^#+ BIST 30 fiyat tahmini\s*\n([^#]+)", context, re.M | re.I)
+        if record:
+            context = record.group(1).split("[Proje bağlantısı]")[0].strip()
+            instructions = ("Answer the requested result fields using only this portfolio summary. "
+                            "If fields are unknown, identify them briefly in one sentence and stop. "
+                            "No additional suggestions or outside sources.")
     return dict(
         model=model,
         messages=[
             {
                 "role": "system",
                 "content": f"Portfolio reference:\n{context}\n\n"
-                           + PORTFOLIO_PROMPT.format(model_id=model) + "\n" + language_rule,
+                           + instructions + "\n" + language_rule,
             },
             *[turn.model_dump() for turn in request.history],
             {"role": "user", "content": request.message},
