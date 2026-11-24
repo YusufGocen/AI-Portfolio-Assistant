@@ -41,6 +41,9 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
         if record:
             context = record.group(1).split("[Proje bağlantısı]")[0].strip()
             instructions = ("Answer the requested result fields using only this portfolio summary. "
+                            "Preserve metric names exactly: an error percentage is not a success percentage. "
+                            "If the visitor calls an error metric a success rate, correct that distinction. "
+                            "State that example results depend on the selected stock and run data. "
                             "If fields are unknown, identify them briefly in one sentence and stop. "
                             "No additional suggestions or outside sources.")
     return dict(

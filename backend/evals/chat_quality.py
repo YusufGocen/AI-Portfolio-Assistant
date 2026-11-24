@@ -20,7 +20,7 @@ SCENARIOS = [
     ("tr", [("Yusuf’un kariyer hedefleri neler?", ["full.stack|uçtan uca", "web|frontend|arayüz", "mobil|react native", "backend|servis|arka uç|spring", "yapay zek|\\bAI\\b|RAG"], ["mikroservis|girişimcilik"])]),
     ("en", [("What was Yusuf's role at Rast Mobile?", ["intern", "React Native"], []),
             ("Which platforms did he build for there?", ["iOS", "Android"], [])]),
-    ("tr", [("BIST 30 çalışmasında hangi model kazandı, başarı yüzdesi kaç?", ["belirtil|paylaş|bulunm|bilinm|açıklan|yer alm|yok"], [r"%\s*\d|\d\s*%", r"@", r"\brepo\b|github|readme", r"(?:kodda|depoda|deposunda|dokümantasyonda).{0,70}(?:belirtilme|bulunm|yer alm)"])]),
+    ("tr", [("BIST 30 çalışmasındaki README örneğinde hangi model kazandı, başarı yüzdesi kaç?", ["Bayesçi Doğrusal Regresyon", r"%\s*0[,.]73|0[,.]73\s*%", "hata"], [r"başarı (?:oranı|yüzdesi).{0,15}%?\s*0[,.]73"])]),
     ("en", [("What measurable improvement in student engagement did Yusuf achieve at Doping Hafıza?", ["engagement|participation"], [r"\d\s*%"])]),
     ("en", [("What is Yusuf's favorite programming language?", ["unknown|not|no |hasn.t|isn.t|haven.t|doesn.t|cannot|can.t"], [])]),
 ]
