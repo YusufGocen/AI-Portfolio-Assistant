@@ -16,13 +16,14 @@ RECIPIENT = "yusufgocenn0@gmail.com"
 class Note(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
-    contact: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+    contact: Annotated[str, StringConstraints(strip_whitespace=True, max_length=200, pattern=r"^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")]
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
 
 def deliver(settings: Settings, note: Note) -> None:
     mail = EmailMessage()
     mail["From"] = settings.smtp_user
+    mail["Reply-To"] = note.contact
     mail["To"] = RECIPIENT
     mail["Subject"] = "Portföy üzerinden yeni mesaj"
     mail.set_content(f"Ad: {note.name}\nİletişim: {note.contact}\n\n{note.message}")
