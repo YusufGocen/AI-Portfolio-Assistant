@@ -46,6 +46,10 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
                             "State that example results depend on the selected stock and run data. "
                             "If fields are unknown, identify them briefly in one sentence and stop. "
                             "No additional suggestions or outside sources.")
+    if request.contact_form:
+        instructions += (" The interface will display a contact form directly below this reply. "
+                         "Briefly invite the visitor to fill it out to contact Yusuf. The form guides "
+                         "them through sending. Never promise delivery or claim a message has been sent.")
     return dict(
         model=model,
         messages=[

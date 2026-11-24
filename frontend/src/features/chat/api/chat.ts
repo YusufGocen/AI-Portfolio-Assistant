@@ -26,14 +26,14 @@ type ChatReply = {
   }
 }
 
-export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, language: LanguageChoice, onDelta: (text: string) => void): Promise<{
+export async function requestChatReply(message: string, conversationId: string | undefined, signal: AbortSignal, language: LanguageChoice, showForm: boolean, onDelta: (text: string) => void): Promise<{
   conversationId: string
   message: ChatMessage
 }> {
   const response = await fetch('/api/v1/chat/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Chat-Session': chatSession() },
-    body: JSON.stringify({ message, language: language === 'auto' ? undefined : language, conversation_id: conversationId }),
+    body: JSON.stringify({ message, language: language === 'auto' ? undefined : language, conversation_id: conversationId, contact_form: showForm || undefined }),
     signal,
   })
 

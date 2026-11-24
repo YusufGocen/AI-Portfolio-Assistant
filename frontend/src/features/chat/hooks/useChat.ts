@@ -1,12 +1,13 @@
 import type { LanguageChoice } from '../language'
 import { useEffect, useRef, useState } from 'react'
+import { isContactQuestion } from '../components/ContactNote'
 import { requestChatReply } from '../api/chat'
 import type { ChatMessage } from '../types'
 
 type ReplyState =
   | { status: 'idle' }
   | { status: 'pending' }
-  | { status: 'error'; message: string; question: string }
+  | { status: 'error'; message: string; question: string; showForm: boolean }
 
 export function useChat(language: LanguageChoice) {
   const [draft, setDraft] = useState('')
@@ -28,7 +29,7 @@ export function useChat(language: LanguageChoice) {
     setMessages((current) => [...current, message])
   }
 
-  async function requestReply(question: string) {
+  async function requestReply(question: string, showForm: boolean) {
     if (activeRequest.current) return
 
     const request = new AbortController()
@@ -42,7 +43,7 @@ export function useChat(language: LanguageChoice) {
       return current.filter(message => message.id !== partial.id)
     }
     try {
-      const response = await requestChatReply(question, conversationId.current, request.signal, language, text => {
+      const response = await requestChatReply(question, conversationId.current, request.signal, language, showForm, text => {
         if (request.signal.aborted || !text) return
         partial.content += text
         const snapshot = { ...partial }
@@ -60,7 +61,7 @@ export function useChat(language: LanguageChoice) {
       setMessages(discardPartial)
       setReply({
         status: 'error',
-        question,
+        question, showForm,
         message: error instanceof TypeError ? (language === 'en' ? 'Check your connection and try again.' : 'Bağlantınızı kontrol edip yeniden deneyin.')
           : error instanceof Error ? error.message : 'Yanıt alınamadı. Yeniden deneyin.',
       })
@@ -76,7 +77,7 @@ export function useChat(language: LanguageChoice) {
 
     appendQuestion(content, question === undefined ? 'typed' : 'suggested')
     if (question === undefined) setDraft('')
-    void requestReply(content)
+    void requestReply(content, question === undefined && isContactQuestion(content))
   }
 
   function resetChat() {
@@ -89,7 +90,7 @@ export function useChat(language: LanguageChoice) {
   }
 
   function retryReply() {
-    if (reply.status === 'error') void requestReply(reply.question)
+    if (reply.status === 'error') void requestReply(reply.question, reply.showForm)
   }
 
   return { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply }
