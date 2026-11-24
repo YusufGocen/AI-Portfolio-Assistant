@@ -46,10 +46,6 @@ def completion_options(model: str, request: ChatRequest, context: str) -> dict:
                             "State that example results depend on the selected stock and run data. "
                             "If fields are unknown, identify them briefly in one sentence and stop. "
                             "No additional suggestions or outside sources.")
-    if request.contact_form:
-        instructions += (" The interface will display a contact form directly below this reply. "
-                         "Briefly invite the visitor to fill it out to contact Yusuf. The form guides "
-                         "them through sending. Never promise delivery or claim a message has been sent.")
     return dict(
         model=model,
         messages=[
@@ -82,7 +78,17 @@ async def provider_deadline():
         raise GroqReplyError(502, "Asistandan yanıt alınamadı. Yeniden deneyin.") from exc
 
 
+def contact_invitation(request: ChatRequest) -> str:
+    english = request.language == "en" or (request.language is None and
+              re.search(r"\b(contact|reach|leave|send|get in touch)\b", request.message, re.I))
+    if english:
+        return "You can use the form below to leave Yusuf a message."
+    return "Yusuf’a mesaj bırakmak için aşağıdaki formu doldurabilirsin."
+
+
 async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest, context: str) -> str:
+    if request.contact_form:
+        return contact_invitation(request)
     async with provider_deadline():
         completion = await client.chat.completions.create(**completion_options(model, request, context))
     content = completion.choices[0].message.content if completion.choices else None
@@ -92,6 +98,9 @@ async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest, co
 
 
 async def stream_text(client: AsyncGroq, model: str, request: ChatRequest, context: str):
+    if request.contact_form:
+        yield contact_invitation(request)
+        return
     async with provider_deadline():
         stream = await client.chat.completions.create(**completion_options(model, request, context), stream=True)
         async with stream:
