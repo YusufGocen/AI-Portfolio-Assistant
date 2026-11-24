@@ -20,6 +20,11 @@ class Settings(BaseSettings):
     chat_session_per_minute: int = Field(default=10, gt=0)
     docs_enabled: bool = True
 
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 465
+    smtp_user: str | None = None
+    smtp_password: SecretStr | None = None
+
     database_url: SecretStr | None = None
 
     groq_api_key: SecretStr | None = None

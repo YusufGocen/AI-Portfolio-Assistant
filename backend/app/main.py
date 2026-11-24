@@ -17,6 +17,8 @@ settings = Settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     async with AsyncExitStack() as stack:
+        app.state.note_settings = settings
+        app.state.note_limiter = ChatRateLimiter(3, 30, seconds=3600)
         app.state.chat_limiter = ChatRateLimiter(settings.chat_ip_per_minute, settings.chat_session_per_minute)
         app.state.database_url = settings.database_url
         key = settings.groq_api_key
