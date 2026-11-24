@@ -17,10 +17,11 @@ export function useChat(language: LanguageChoice) {
 
   useEffect(() => () => activeRequest.current?.abort(), [])
 
-  function appendQuestion(content: string) {
+  function appendQuestion(content: string, source: ChatMessage['source']) {
     const message: ChatMessage = {
       id: crypto.randomUUID(),
       role: 'user',
+      source,
       content,
       createdAt: new Date().toISOString(),
     }
@@ -73,7 +74,7 @@ export function useChat(language: LanguageChoice) {
 
     if (!content || activeRequest.current || reply.status === 'error') return
 
-    appendQuestion(content)
+    appendQuestion(content, question === undefined ? 'typed' : 'suggested')
     if (question === undefined) setDraft('')
     void requestReply(content)
   }

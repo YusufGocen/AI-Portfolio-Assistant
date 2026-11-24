@@ -3,7 +3,7 @@ import { useChatLanguage } from '../language'
 
 export function isContactQuestion(text: string) {
   const normalized = text.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('ı', 'i')
-  return /ulas|iletisim|irtibat|e-?posta|mail|mesaj (?:birak|gonder|at|yaz)|contact|reach (?:him|yusuf|you)|get in touch|leave (?:him |yusuf )?(?:a )?(?:note|message)/i.test(normalized)
+  return /(?:nasil|nereden|buradan|yusuf.{0,8})[^?]{0,30}ulas|(?:iletisim[e]?|irtibata) gec|(?:mesaj|not) (?:birak|gonder|at|yaz)|(?:how|can|could).{0,35}(?:contact|reach|get in touch)|(?:leave|send) (?:him |yusuf )?(?:a )?(?:note|message)/i.test(normalized)
 }
 
 export function ContactNote() {
@@ -45,8 +45,8 @@ export function ContactNote() {
     }
   }
   const field = 'w-full rounded-lg border border-slate-200 bg-white p-2 text-sm'
-  return <form onSubmit={submit} onChange={() => { setDraftLink(''); setStatus('') }} className="my-3 grid max-w-md gap-2 rounded-xl border border-blue-100 bg-white p-4">
-    <h3 className="text-sm font-semibold">{en ? 'Leave Yusuf a message' : 'Yusuf’a mesaj bırak'}</h3>
+  return <form onSubmit={submit} onChange={() => { setDraftLink(''); setStatus('') }} className="mt-3 grid gap-2 border-t border-blue-100 pt-3">
+    <h3 className="text-sm font-semibold">{en ? 'You can leave Yusuf a message here.' : 'İstersen Yusuf’a buradan mesaj bırakabilirsin.'}</h3>
     <fieldset disabled={busy} className="grid gap-2">
       <input className={field} required name="name" maxLength={80} autoComplete="name" aria-label={en ? 'Name' : 'Adın'} placeholder={en ? 'Name' : 'Adın'} />
       <input className={field} required name="contact" maxLength={200} aria-label={en ? 'Contact details' : 'İletişim bilgin'} placeholder={en ? 'How can Yusuf reach you?' : 'Yusuf sana nasıl ulaşabilir?'} />

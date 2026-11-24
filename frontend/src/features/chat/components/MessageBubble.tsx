@@ -1,4 +1,5 @@
 import { useChatLanguage } from '../language'
+import type { ReactNode } from 'react'
 import { AssistantText } from './AssistantText'
 import type { ChatMessage } from '../types'
 import { ReplyActions } from './ReplyActions'
@@ -9,7 +10,7 @@ const formatTime = new Intl.DateTimeFormat('tr-TR', {
   minute: '2-digit',
 })
 
-export function MessageBubble({ message }: { message: ChatMessage }) {
+export function MessageBubble({ message, children }: { message: ChatMessage; children?: ReactNode }) {
   const english = useChatLanguage() === 'en'
   const isUser = message.role === 'user'
 
@@ -22,6 +23,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
           <div className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">
             {isUser ? message.content : <AssistantText content={message.content} />}
           </div>
+          {children}
         </div>
         <time dateTime={message.createdAt} className="mt-1 block px-1 text-[11px] text-slate-500">
           {formatTime.format(new Date(message.createdAt))}
