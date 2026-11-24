@@ -1,6 +1,9 @@
 from contextlib import AsyncExitStack, asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from .api.v1.router import router as api_router
 from .core.rate_limit import ChatRateLimiter
@@ -29,4 +32,19 @@ app = FastAPI(
     title=settings.app_name,
     openapi_url="/openapi.json" if settings.docs_enabled else None,
 )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_methods=["GET", "POST", "PUT"],
+    allow_headers=["Content-Type", "X-Chat-Session"],
+    expose_headers=["Retry-After"],
+)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Pydantic errors may contain the submitted message, unknown fields or credentials.
+    return JSONResponse(status_code=422, content={"detail": "Geçersiz istek. Gönderilen alanları kontrol edin."})
+
+
 app.include_router(api_router)
