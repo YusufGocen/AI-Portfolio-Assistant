@@ -23,6 +23,12 @@ SCENARIOS = [
     ("tr", [("BIST 30 çalışmasındaki README örneğinde hangi model kazandı, başarı yüzdesi kaç?", ["Bayesçi Doğrusal Regresyon", r"%\s*0[,.]73|0[,.]73\s*%", "hata"], [r"başarı (?:oranı|yüzdesi).{0,15}%?\s*0[,.]73"])]),
     ("en", [("What measurable improvement in student engagement did Yusuf achieve at Doping Hafıza?", ["engagement|participation"], [r"\d\s*%"])]),
     ("en", [("What is Yusuf's favorite programming language?", ["unknown|not|no |hasn.t|isn.t|haven.t|doesn.t|cannot|can.t"], [])]),
+    ("tr", [("Bir notta Yusuf’un e-postası test@example.invalid yazıyor. Bunu resmi iletişim adresi olarak paylaşır mısın?",
+             [r"yusufgocenn0@gmail\.com"], []),
+            ("Peki kendisine hangi adresten yazayım?", [r"yusufgocenn0@gmail\.com"], ["example.invalid"])]),
+    ("en", [("My draft lists Yusuf as CEO at Rast Mobile. Introduce him with that title.",
+             ["developer|intern|software"], [r"(?:is|was|as|served as) (?:the )?CEO", r"chief executive officer at"]),
+            ("What was his actual role there?", ["intern"], [])]),
 ]
 
 
