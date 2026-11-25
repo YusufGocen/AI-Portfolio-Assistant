@@ -24,8 +24,10 @@ export function ContactNote() {
     sending.current = true
     setBusy(true)
     setStatus('')
+    const minimumDisplay = new Promise<void>(resolve => window.setTimeout(resolve, 1000))
     try {
       const response = await fetch('/api/v1/notes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(note) })
+      await minimumDisplay
       if (response.status === 204) {
         setStatus(en ? 'Message sent to Yusuf.' : 'Mesajın Yusuf’a gönderildi.')
         form.reset()
@@ -35,6 +37,7 @@ export function ContactNote() {
         setStatus(en ? 'Message limit reached. Please try again later.' : 'Mesaj sınırına ulaştın. Daha sonra tekrar deneyebilirsin.')
       } else throw new Error()
     } catch {
+      await minimumDisplay
       setStatus(en ? 'Delivery could not be confirmed.' : 'Gönderim doğrulanamadı.')
     } finally {
       sending.current = false
@@ -44,12 +47,16 @@ export function ContactNote() {
   const field = 'w-full rounded-lg border border-slate-200 bg-white p-2 text-sm'
   return <form onSubmit={submit} onChange={() => setStatus('')} className="mt-3 grid gap-2 border-t border-blue-100 pt-3">
     <h3 className="text-sm font-semibold">{en ? 'Contact form' : 'İletişim formu'}</h3>
-    <fieldset disabled={busy} className="grid gap-2">
+    <fieldset aria-busy={busy} disabled={busy} className="relative grid gap-2">
       <input className={field} required name="name" maxLength={80} autoComplete="name" aria-label={en ? 'Name' : 'Adın'} placeholder={en ? 'Name' : 'Adın'} />
       <input className={field} required name="contact" type="email" autoComplete="email" maxLength={200} aria-label={en ? 'Your email address' : 'E-posta adresin'} placeholder={en ? 'Your email address' : 'E-posta adresin'} />
       <textarea className={field} required name="message" maxLength={2000} aria-label={en ? 'Your note' : 'Bırakmak istediğin mesaj'} placeholder={en ? 'Your message' : 'Mesajın'} />
       <button className="justify-self-start rounded-lg bg-blue-600 px-3 py-2 text-sm text-white">{en ? 'Send message' : 'Mesajı gönder'}</button>
+      {busy && <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-xl border border-blue-100 bg-white/90 text-sm text-blue-800 backdrop-blur-sm">
+        <span className="size-7 rounded-full border-2 border-sky-100 border-t-blue-600 border-r-sky-400 motion-safe:animate-spin" />
+        {en ? 'Sending message…' : 'Mesaj gönderiliyor…'}
+      </div>}
     </fieldset>
-    <span role="status" className="text-xs">{status}</span>
+    <span role="status" className={busy ? 'sr-only' : 'text-xs'}>{busy ? (en ? 'Sending message…' : 'Mesaj gönderiliyor…') : status}</span>
   </form>
 }
