@@ -82,8 +82,8 @@ def contact_invitation(request: ChatRequest) -> str:
     english = request.language == "en" or (request.language is None and
               re.search(r"\b(contact|reach|leave|send|get in touch)\b", request.message, re.I))
     if english:
-        return "You can use the form below to leave Yusuf a message."
-    return "Yusuf’a mesaj bırakmak için aşağıdaki formu doldurabilirsin."
+        return "When you submit the form below, your note is emailed to Yusuf. He can reply to the email address you enter."
+    return "Aşağıdaki formu gönderdiğinde mesajın Yusuf’a e-postayla iletilir. Yusuf sana formda yazdığın e-posta adresinden yanıt verebilir."
 
 
 async def generate_reply(client: AsyncGroq, model: str, request: ChatRequest, context: str) -> str:
