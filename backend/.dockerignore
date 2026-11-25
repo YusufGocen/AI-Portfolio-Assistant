@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!app/
+!knowledge/
+!alembic/
+!alembic.ini
+**/__pycache__/
+**/*.pyc

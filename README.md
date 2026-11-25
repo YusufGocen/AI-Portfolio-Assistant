@@ -47,3 +47,11 @@ Sağlık kontrolü [GET /api/v1/health](http://127.0.0.1:8000/api/v1/health) adr
 ### Groq ayarları
 
 Yerel geliştirmede Groq anahtarını `backend/.env` içindeki `GROQ_API_KEY` alanına ekle. Modeli `GROQ_MODEL` ile seçebilirsin. Varsayılan değer `openai/gpt-oss-120b`. Sohbet için geçerli bir Groq anahtarı gerekir. Ortam ayarlarını değiştirdikten sonra backend sunucusunu yeniden başlat.
+
+## Docker Desktop ile yerel çalıştırma
+
+Docker Desktop çalışırken repo kökünde `docker compose up -d --build` komutunu kullan. İlk kurulumda kökteki Git tarafından yok sayılan `.env` dosyasına `POSTGRES_PASSWORD` ekle. Değeri üretmek için `openssl rand -hex 32` kullanabilirsin. Aynı veritabanı birimini kullandığın sürece bu değeri sakla. Groq ve SMTP ayarları mevcut `backend/.env` dosyasından çalışma anında yüklenir.
+
+Compose ayrı bir PostgreSQL 16 birimi oluşturur. `init` servisi pgvector uzantısını etkinleştirir, Alembic geçişlerini uygular ve portföyü indeksler. ARM64 MiniLM dosyaları yerel model önbelleğinden salt okunur bağlanır. Yeni bir Mac için indirme komutları [veri ilerleme kaydında](docs/veri-ilerleme.md) yer alır.
+
+Arayüzü [localhost:5180](http://localhost:5180) adresinde aç. Nginx aynı adresteki `/api/` isteklerini FastAPI’ye iletir ve sohbet yanıtlarını akış halinde aktarır. Veritabanı bağlantısını `curl -f http://localhost:5180/api/v1/health/database` ile kontrol et. Servis durumlarını `docker compose ps -a`, kurulum çıktısını `docker compose logs init` gösterir. `docker compose down` servisleri kapatır ve veritabanı birimini korur.
