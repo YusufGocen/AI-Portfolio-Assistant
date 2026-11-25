@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 # A section overview needs every record, even when only three rank highly.
 OVERVIEWS = {
-    "experience.md": r"hangi şirketlerde|nerelerde çalış|iş deneyim|deneyimler|iş tecrübeleri|work history|work experience|where (?:has|did) .+ work|each company|all .*(?:jobs|internships)",
+    "experience.md": r"\bstaj\w*|\binternships?\b|hangi şirketlerde|nerelerde çalış|iş deneyim|deneyimler|iş tecrübeleri|work history|work experience|where (?:has|did) .+ work|each company|all .*(?:jobs|internships)",
     "projects.md": r"projeler(i|ini|inden)?\b|(?:what|which|all|his|his software|software) projects\b",
     "skills.md": r"hangi teknolojileri kullanıyor|teknik becerileri|what technologies does yusuf use|technical skills",
     "contact.md": r"git\s*hub|linkedin|e-?posta|e-?mail|iletişime geç|nasıl ulaş|how (?:can|do) i (?:reach|contact)",
