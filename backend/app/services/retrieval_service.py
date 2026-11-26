@@ -24,6 +24,9 @@ def select_context(database_url: str, request: ChatRequest) -> str:
         previous = "\n".join(turn.content[:300] for turn in request.history[-2:])
         queries.append(f"{question}\n{previous}")
     sources = [source for source, pattern in OVERVIEWS.items() if re.search(pattern, question, re.I)]
+    hiring = re.search(r"işe al|işe uygun|neden.*(?:seç|tercih)|hire|hiring|good fit|bring to.*team", question, re.I)
+    if hiring:
+        sources = list(dict.fromkeys([*sources, "profile.md", "skills.md"]))
     try:
         vectors = embed(queries)
     except (OSError, RuntimeError, ValueError):
@@ -37,6 +40,8 @@ def select_context(database_url: str, request: ChatRequest) -> str:
     if not hits:
         logger.warning("No indexed portfolio records for the current model")
         return portfolio_context()
+    if hiring:
+        hits = [hit for hit in hits if hit.source in sources]
     if sources:
         # Present complete sections in editorial order, followed by other semantic matches.
         section_hits = sorted((h for h in hits if h.source in sources), key=lambda h: (sources.index(h.source), h.position))
