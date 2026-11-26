@@ -29,7 +29,8 @@
 }
 
 .chat-send {
-  background: linear-gradient(145deg, #006ccb, #2354e3);
+  background: linear-gradient(125deg, #06aaf1 0%, #087cf8 48%, #173fff 100%);
+  box-shadow: 0 4px 12px rgb(8 124 248 / 22%);
 }
 
 .chat-typing-dot {
