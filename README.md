@@ -1,36 +1,18 @@
 # AI Portfolio Assistant
 
-Projelerimi, deneyimlerimi, eğitimimi ve teknik yetkinliklerimi sohbet yoluyla keşfedebilmeniz için geliştirdiğim yapay zekâ destekli portföy asistanım.
+Projelerim, deneyimlerim ve teknik yetkinliklerim hakkında soruları yanıtlayan yapay zekâ destekli portföy asistanı.
 
-React ve TypeScript ile geliştirilen arayüz, FastAPI üzerinden Groq'a bağlanır. PostgreSQL ve pgvector üzerinde tutulan portföy bilgileri RAG akışıyla seçilir, yanıtlar SSE üzerinden gerçek zamanlı gösterilir. Sohbet geçmişi, mesajlar ve kullanıcı geri bildirimleri veritabanında saklanır.
-
-Bu uygulamayı, beni ve çalışmalarımı doğal dilde sorular sorarak tanıyabilmeniz için geliştiriyorum. Kullanıcı bir proje hakkında ayrıntı isteyebilir, iş deneyimlerini öğrenebilir, teknik yetkinlikleri karşılaştırabilir veya iletişim bilgilerine ulaşabilir.
-
-Yanıt üretimi için portföy bilgileri Markdown dosyalarında yönetilir. Bu dosyalar veritabanına indekslenir. Her soruda uygun kayıtlar bulunarak konuşma geçmişiyle birlikte dil modeline iletilir.
-
-Bilgi havuzunda kendi portföy içeriklerimi kullanıyorum. Başka bir portföye uyarlarken bilgi dosyaları, kişisel metinler, bağlantılar, e-posta alıcısı ve görseller güncellenmelidir.
+React ve TypeScript arayüzü, FastAPI backend'i ve Groq model entegrasyonuyla çalışır. Portföy bilgileri PostgreSQL üzerinde saklanır, RAG ile ilgili kayıtlar seçilir ve yanıtlar gerçek zamanlı aktarılır.
 
 ## Özellikler
 
-- Türkçe, İngilizce ve otomatik dil seçimi.
-- Sayfa ilk açıldığında Türkçe dil tercihi.
-- Profil, beceriler, deneyimler, projeler, eğitim, kariyer yönü ve iletişim için hazır sorular.
-- Hazır sorularda doğrudan gönderim.
-- Enter ile gönderme, Shift + Enter ile yeni satır.
-- SSE ile yanıtın parçalar hâlinde ekrana gelmesi.
-- PostgreSQL'den okunan son mesajlarla takip sorularını yanıtlama.
-- Yeni sohbet başlatma.
-- MiniLM ve pgvector ile anlamsal bilgi araması.
-- Markdown metin, liste, kod ve bağlantı gösterimi.
-- Asistan yanıtını kopyalama.
-- Yanıta beğeni veya olumsuz geri bildirim verme, değiştirme ve kaldırma.
-- Sohbet içinde açılan iletişim formu ve backend üzerinden SMTP gönderimi.
-- Yükleme, bağlantı hatası, yeniden deneme ve kullanım sınırı durumları.
-- Mobil düzen, animasyonlu arka plan ve azaltılmış hareket tercihine uyum.
-- Alembic ile sürümlenen veritabanı değişiklikleri.
-- Docker Compose ile frontend, backend ve PostgreSQL kurulumu.
-- Neon PostgreSQL bağlantısı için ek Compose yapılandırması.
-- GitHub Actions üzerinden backend testleri, frontend testleri ve üretim derlemesi.
+- MiniLM ve pgvector ile portföy bilgilerinde anlamsal arama.
+- Sohbet geçmişini kullanarak takip sorularına bağlama uygun yanıt üretimi.
+- SSE üzerinden gerçek zamanlı yanıt akışı.
+- Türkçe ve İngilizce sohbet desteği.
+- Sohbet ve mesaj geri bildirimlerinin PostgreSQL'de saklanması.
+- Sohbet içinden iletişim formu ve SMTP ile e-posta gönderimi.
+- Docker Compose ile kurulum, Neon bağlantısı ve GitHub Actions otomasyonu.
 
 ## Teknoloji yığını
 
