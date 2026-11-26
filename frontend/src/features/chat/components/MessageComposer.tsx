@@ -53,7 +53,7 @@ export function MessageComposer({
           disabled={!canSend}
           aria-label={english ? 'Send' : 'Gönder'}
           title={english ? 'Send' : 'Gönder'}
-          className="grid size-11 shrink-0 place-items-center rounded-full chat-send text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:saturate-75"
+          className="grid size-11 cursor-pointer shrink-0 place-items-center rounded-full chat-send text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:saturate-75"
         >
           <Send aria-hidden="true" className="size-[18px]" />
         </button>
