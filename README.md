@@ -55,3 +55,13 @@ Docker Desktop çalışırken repo kökünde `docker compose up -d --build` komu
 Compose ayrı bir PostgreSQL 16 birimi oluşturur. `init` servisi pgvector uzantısını etkinleştirir, Alembic geçişlerini uygular ve portföyü indeksler. ARM64 MiniLM dosyaları yerel model önbelleğinden salt okunur bağlanır. Yeni bir Mac için indirme komutları [veri ilerleme kaydında](docs/veri-ilerleme.md) yer alır.
 
 Arayüzü [localhost:5180](http://localhost:5180) adresinde aç. Nginx aynı adresteki `/api/` isteklerini FastAPI’ye iletir ve sohbet yanıtlarını akış halinde aktarır. Veritabanı bağlantısını `curl -f http://localhost:5180/api/v1/health/database` ile kontrol et. Servis durumlarını `docker compose ps -a`, kurulum çıktısını `docker compose logs init` gösterir. `docker compose down` servisleri kapatır ve veritabanı birimini korur.
+
+### Docker uygulamasını Neon ile kullanma
+
+Kayıtlı Neon bağlantısını kullanmak için backend/.env içinde NEON_DATABASE_URL tanımlı olmalı. Repo kökünden başlat:
+
+```sh
+docker compose --env-file .env --env-file backend/.env -f compose.yaml -f compose.neon.yaml up -d
+```
+
+Bu modda yeni sohbetler ve portföy indeksi Neon'a yazılır. Önceden yerel PostgreSQL'e kaydedilen sohbetler yerel birimde kalır. Neon'un boşta uyuyabilmesi için backend sağlık kontrolü yalnızca uygulamayı sorgular. Yerel veritabanına dönmek için standart docker compose up -d komutunu kullan.

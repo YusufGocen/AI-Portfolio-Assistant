@@ -1,0 +1,9 @@
+services:
+  init:
+    environment:
+      DATABASE_URL: ${NEON_DATABASE_URL:?Set NEON_DATABASE_URL in backend/.env}
+  backend:
+    environment:
+      DATABASE_URL: ${NEON_DATABASE_URL:?Set NEON_DATABASE_URL in backend/.env}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/api/v1/health', timeout=5).close()"]
