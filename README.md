@@ -1,37 +1,14 @@
 # AI Portfolio Assistant
 
-Yusuf Göçen'in projelerini, deneyimlerini, eğitimini ve teknik yetkinliklerini sohbet yoluyla keşfetmeyi sağlayan yapay zekâ destekli portföy uygulaması.
+Projelerimi, deneyimlerimi, eğitimimi ve teknik yetkinliklerimi sohbet yoluyla keşfedebilmeniz için geliştirdiğim yapay zekâ destekli portföy asistanım.
 
 React ve TypeScript ile geliştirilen arayüz, FastAPI üzerinden Groq'a bağlanır. PostgreSQL ve pgvector üzerinde tutulan portföy bilgileri RAG akışıyla seçilir, yanıtlar SSE üzerinden gerçek zamanlı gösterilir. Sohbet geçmişi, mesajlar ve kullanıcı geri bildirimleri veritabanında saklanır.
 
-## İçindekiler
-
-- [Proje hakkında](#proje-hakkında)
-- [Özellikler](#özellikler)
-- [Teknoloji yığını](#teknoloji-yığını)
-- [Sistem mimarisi](#sistem-mimarisi)
-- [Frontend yapısı](#frontend-yapısı)
-- [Backend yapısı](#backend-yapısı)
-- [Bilgi havuzu ve RAG](#bilgi-havuzu-ve-rag)
-- [Veritabanı yapısı](#veritabanı-yapısı)
-- [Docker ile kurulum](#docker-ile-kurulum)
-- [Neon ile çalıştırma](#neon-ile-çalıştırma)
-- [Docker olmadan geliştirme](#docker-olmadan-geliştirme)
-- [Ortam değişkenleri](#ortam-değişkenleri)
-- [API kullanımı](#api-kullanımı)
-- [E-posta gönderimi](#e-posta-gönderimi)
-- [Testler ve CI](#testler-ve-ci)
-- [Sorun giderme](#sorun-giderme)
-- [Dağıtım durumu](#dağıtım-durumu)
-- [İletişim](#iletişim)
-
-## Proje hakkında
-
-Uygulama, ziyaretçinin portföy sahibini doğal dilde sorular sorarak tanımasını amaçlar. Kullanıcı bir proje hakkında ayrıntı isteyebilir, iş deneyimlerini öğrenebilir, teknik yetkinlikleri karşılaştırabilir veya iletişim bilgilerine ulaşabilir.
+Bu uygulamayı, beni ve çalışmalarımı doğal dilde sorular sorarak tanıyabilmeniz için geliştiriyorum. Kullanıcı bir proje hakkında ayrıntı isteyebilir, iş deneyimlerini öğrenebilir, teknik yetkinlikleri karşılaştırabilir veya iletişim bilgilerine ulaşabilir.
 
 Yanıt üretimi için portföy bilgileri Markdown dosyalarında yönetilir. Bu dosyalar veritabanına indekslenir. Her soruda uygun kayıtlar bulunarak konuşma geçmişiyle birlikte dil modeline iletilir.
 
-Projede sunulan portföy içeriği Yusuf Göçen'e aittir. Başka bir portföye uyarlarken bilgi dosyaları, kişisel metinler, bağlantılar, e-posta alıcısı ve görseller güncellenmelidir.
+Bilgi havuzunda kendi portföy içeriklerimi kullanıyorum. Başka bir portföye uyarlarken bilgi dosyaları, kişisel metinler, bağlantılar, e-posta alıcısı ve görseller güncellenmelidir.
 
 ## Özellikler
 
@@ -99,18 +76,6 @@ flowchart LR
     API --> M[SMTP sunucusu]
 ```
 
-Bir sohbet isteğinin işlenişi:
-
-1. Arayüz kullanıcı mesajını, dil tercihini ve varsa conversation_id değerini API'ye gönderir.
-2. Backend istek alanlarını ve kullanım sınırlarını değerlendirir.
-3. Devam eden konuşmada son altı mesaj veritabanından okunur.
-4. Soru vektöre dönüştürülür ve portföy kayıtlarında benzerlik araması yapılır.
-5. Bölüm özeti gerektiren sorularda ilgili bölümün kayıtları bağlama eklenir.
-6. Kaynak metin, konuşma geçmişi ve yanıt yönergeleri Groq'a iletilir.
-7. Yanıt parçaları SSE üzerinden arayüze aktarılır.
-8. Tamamlanan soru ve yanıt aynı veritabanı işlemiyle kaydedilir.
-9. Nihai mesaj kimliği arayüze gönderilir; kullanıcı kopyalama ve geri bildirim işlemlerini yapabilir.
-
 ## Frontend yapısı
 
 Frontend, sayfa ve özellik odaklı bileşenlere ayrılmıştır.
@@ -136,18 +101,6 @@ frontend/
 ├── nginx.conf
 └── vite.config.ts
 ```
-
-| Parça | Sorumluluk |
-| --- | --- |
-| ChatHeader | Logo, dil seçici ve yeni sohbet işlemi |
-| ChatWelcome / SuggestedQuestions | Karşılama ve hazır sorular |
-| MessageComposer | Metin girişi, klavye davranışı ve gönderme |
-| MessageList / MessageBubble | Mesajların konuşma içinde gösterilmesi |
-| AssistantText | Markdown gösterimi |
-| ReplyActions | Kopyalama ve geri bildirim |
-| ContactNote | Form doğrulama, gönderim ve yükleme durumu |
-| useChat | Mesaj listesi, conversation_id, akış, hata ve yeniden deneme |
-| api/events.ts | SSE olaylarının okunması |
 
 Vite geliştirme sunucusu /api isteklerini 8000 portuna iletir. Docker üretim derlemesinde Nginx statik dosyaları sunar ve /api/ yolunu backend servisine yönlendirir.
 
@@ -177,14 +130,6 @@ backend/
 ```
 
 API katmanı HTTP ve SSE işlemlerini yürütür. Servisler yanıt üretme ve bilgi arama akışını yönetir. Repository katmanı PostgreSQL sorgularını içerir. SQLAlchemy şemayı temsil eder, Psycopg üzerinden gerçek sorgular çalıştırılır.
-
-### Doğrulama ve kullanım sınırları
-
-Mesaj alanı 1–2000 karakterdir. İsteklerde tanımsız alanlar reddedilir. CORS açıkça tanımlanmış origin listesiyle çalışır.
-
-Varsayılan sohbet sınırları IP başına dakikada 30, oturum başına dakikada 10 istektir. Yerel çalışmada sayaçlar uygulama belleğindedir. VERCEL=1 ortamında PostgreSQL sayaçları kullanılarak sınırlar uygulama örnekleri arasında paylaşılır.
-
-Groq çağrılarında zaman aşımı ve sağlayıcı hata yönetimi bulunur. Hatalar arayüzde yeniden deneme akışıyla gösterilir.
 
 ## Bilgi havuzu ve RAG
 
@@ -231,17 +176,6 @@ Bir soru ve bir yanıt messages tablosunda iki ayrı satır oluşturur. role ala
 helpful alanı true, false veya null olabilir. null henüz oy verilmediğini ya da oyun kaldırıldığını ifade eder.
 
 Sohbet kaydında ziyaretçi adı veya e-posta için ayrı bir kimlik alanı bulunmaz. Kullanıcının mesaj metnine yazdığı bilgiler content içinde saklanır. İletişim formu içeriği SMTP üzerinden gönderilir.
-
-### Migration
-
-| Sürüm | Değişiklik |
-| --- | --- |
-| 0001 | Sohbet ve mesaj tabloları |
-| 0002 | Portföy vektör kayıtları |
-| 0003 | Mesaj geri bildirimi |
-| 0004 | Paylaşılan istek sayaçları |
-
-Docker init servisi pgvector uzantısını etkinleştirir, alembic upgrade head çalıştırır ve indeksi oluşturur.
 
 ## Docker ile kurulum
 
@@ -335,20 +269,14 @@ Beklenen sağlık yanıtı:
 {"status":"ok"}
 ```
 
-### Günlük Docker komutları
+### Günlük kullanım
 
-| İşlem | Komut |
-| --- | --- |
-| Başlat | docker compose up -d |
-| Koddan sonra yeniden derle | docker compose up -d --build |
-| Durumu göster | docker compose ps -a |
-| Son logları göster | docker compose logs --tail=100 init backend frontend |
-| Backend logunu izle | docker compose logs -f backend |
-| Servisleri kapat | docker compose down |
+- Başlatmak için docker compose up -d çalıştır.
+- Kod değişikliğinde docker compose up -d --build ile yeniden derle.
+- Durumu docker compose ps -a ile, logları docker compose logs -f backend ile incele.
+- Kapatmak için docker compose down kullan. Veriler pgdata biriminde kalır. down -v bu birimi siler.
 
-Docker Desktop → Containers üzerinden proje grubu Start/Stop düğmeleriyle de yönetilebilir. PostgreSQL verileri pgdata biriminde saklanır. down komutu bu birimi korur. down -v komutu birimi ve yerel veritabanını siler.
-
-Docker üretim derlemesinde kaynak değişikliği için yeniden build gerekir. Hızlı geliştirme için aşağıdaki Vite/Uvicorn akışı kullanılabilir.
+İlk kurulumdan sonra Docker Desktop → Containers ekranındaki Start/Stop düğmelerini kullanabilirsin. Kod düzenlemediğinde VS Code açık olmak zorunda değildir.
 
 ## Neon ile çalıştırma
 
@@ -477,57 +405,9 @@ curl -X POST http://localhost:5180/api/v1/chat \
   -d '{"message":"Yusuf hangi teknolojileri kullanıyor?","language":"tr"}'
 ```
 
-Yanıt yapısı:
+Takip mesajında API yanıtındaki conversation_id değerini yeniden gönder. Yeni sohbet için bu alanı çıkar. language alanı tr, en veya otomatik seçim için null olabilir.
 
-```json
-{
-  "conversation_id": "UUID",
-  "message": {
-    "id": "UUID",
-    "role": "assistant",
-    "content": "Asistanın yanıtı",
-    "created_at": "ISO-8601 zaman damgası"
-  }
-}
-```
-
-Takip mesajında dönen conversation_id değerini yeniden gönder. Yeni sohbet için bu alanı çıkar. language alanı tr, en veya otomatik seçim için null olabilir.
-
-### Akışlı yanıt
-
-```sh
-curl -N http://localhost:5180/api/v1/chat/stream \
-  -H 'Content-Type: application/json' \
-  -d '{"message":"Yusuf’un backend deneyimini anlat.","language":"tr"}'
-```
-
-Akış delta olaylarıyla metin parçalarını gönderir. done olayı nihai mesajı ve konuşma kimliğini taşır. Sağlayıcı veya veritabanı hataları için error olayı üretilebilir.
-
-### Geri bildirim
-
-```json
-{
-  "conversation_id": "UUID",
-  "helpful": true
-}
-```
-
-helpful için false olumsuz oy, null oy kaldırma anlamına gelir.
-
-### Durum kodları
-
-| Kod | Anlam |
-| --- | --- |
-| 200 | Başarılı sohbet veya sağlık kontrolü |
-| 204 | Başarılı form gönderimi veya geri bildirim |
-| 404 | Geri bildirim için mesaj bulunamadı |
-| 422 | Geçersiz istek |
-| 429 | Yerel ya da sağlayıcı kullanım sınırı |
-| 502 | Model veya e-posta sağlayıcısı hatası |
-| 503 | Gerekli servis ayarı veya veritabanı kullanılamıyor |
-| 504 | Model yanıtı zaman aşımı |
-
-DOCS_ENABLED=true olduğunda doğrudan backend adresindeki /docs sayfasından Swagger kullanılabilir. Docker Nginx yalnızca /api/ yolunu backend'e yönlendirir.
+Akışlı yanıt için aynı gövdeyi /api/v1/chat/stream yoluna gönder. delta olayları metin parçalarını, done nihai yanıtı taşır. /docs sayfası DOCS_ENABLED=true olduğunda doğrudan backend adresinde kullanılabilir.
 
 ## E-posta gönderimi
 
@@ -562,17 +442,6 @@ npm run build
 
 Vitest ve Testing Library sohbet etkileşimleri ve akış ayrıştırma gibi davranışları test eder. Backend unittest testleri şema, servis, hata ve kaynak seçimi davranışlarını kapsar.
 
-### Canlı yanıt değerlendirmeleri
-
-backend/evals/chat_quality.py Türkçe ve İngilizce çok turlu senaryolar içerir. Bu komut çalışan 5173 arayüz proxy'sine, ayarlanmış veritabanına ve gerçek Groq erişimine ihtiyaç duyar. Test konuşmalarını silmek için DATABASE_URL hedefi uygulamanın kullandığı veritabanıyla aynı olmalıdır.
-
-```sh
-cd backend
-.venv/bin/python evals/chat_quality.py
-```
-
-Bu değerlendirmeler gerçek API kotası kullanır. Otomatik kalıp sonuçları yanıtların anlam ve kaynak doğruluğuyla birlikte incelenmelidir.
-
 ### GitHub Actions
 
 .github/workflows/ci.yml her push ve pull request olayında iki işi çalıştırır:
@@ -582,28 +451,11 @@ Bu değerlendirmeler gerçek API kotası kullanır. Otomatik kalıp sonuçları 
 
 CI birim testleri için gerçek Groq veya SMTP anahtarları gerekmez.
 
-## Sorun giderme
-
-| Belirti | Yapılacak işlem |
-| --- | --- |
-| docker komutu bulunamıyor | Docker CLI kurulumunu ve terminal PATH ayarını kontrol et |
-| Docker motoruna bağlanılamıyor | Docker Desktop'ı aç ve motor hazır olana kadar bekle |
-| Model klasörü bulunamadı | Model indirme adımını tamamla, önbellek yolunu kontrol et |
-| init hata ile kapanıyor | docker compose logs init çıktısını incele |
-| Port 5180 kullanımda | Diğer uygulamayı kapat veya Compose port eşlemesini değiştir |
-| Groq yanıt vermiyor | API anahtarını, model erişimini ve sağlayıcı kotasını kontrol et |
-| Yeni bilgi yanıta yansımıyor | knowledge index komutunu çalıştır ve uygulamayı yeniden başlat |
-| Neon sohbet tabloları boş | Neon Compose modunu kullandığını doğrula ve yeni sohbet başlat |
-| Form gönderimi kullanılamıyor | SMTP_USER ve SMTP_PASSWORD ayarlarını kontrol et |
-| Parola değişti ama PostgreSQL açılmıyor | Mevcut veri biriminin önceki parolayla oluşturulduğunu dikkate al |
-
-Docker kurulumunda backend ve veritabanı portları dışarı açılmaz. Uygulamaya Nginx üzerinden 5180 portundan erişilir.
-
 ## Dağıtım durumu
 
 Yerel Docker kurulumu, Neon indeksleme ve sohbet kaydı çalışır durumdadır. Backend için Vercel yapılandırması ve model indirme komutu hazırlanmıştır. Linux AMD64 hedefinde embedding üretimi doğrulanmıştır.
 
-Canlı Vercel dağıtımı, gerçek dağıtım paketinin boyutu ve portföye açılır sohbet entegrasyonu henüz tamamlanmamıştır. Depodaki Vercel ayarlarının bulunması uygulamanın yayında olduğu anlamına gelmez.
+Canlı Vercel dağıtımını ve mevcut portföy siteme açılır sohbet entegrasyonunu sonraki aşamada tamamlayacağım.
 
 ## İletişim
 
