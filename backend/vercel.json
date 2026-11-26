@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["fra1"],
+  "buildCommand": "EMBEDDING_MODEL_DIR=model python -m app.commands.download_model",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60,
+      "includeFiles": "model/**"
+    }
+  }
+}

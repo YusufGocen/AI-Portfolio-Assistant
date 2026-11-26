@@ -6,7 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .api.v1.router import router as api_router
-from .core.rate_limit import ChatRateLimiter
+from .core.rate_limit import ChatRateLimiter, DatabaseRateLimiter
+import os
 from .core.config import Settings
 
 from .services.groq_service import create_groq_client
@@ -20,6 +21,12 @@ async def lifespan(app: FastAPI):
         app.state.note_settings = settings
         app.state.note_limiter = ChatRateLimiter(3, 30, seconds=3600)
         app.state.chat_limiter = ChatRateLimiter(settings.chat_ip_per_minute, settings.chat_session_per_minute)
+        if os.environ.get("VERCEL") == "1":
+            if not settings.database_url:
+                raise RuntimeError("DATABASE_URL required on Vercel")
+            url = settings.database_url.get_secret_value()
+            app.state.chat_limiter = DatabaseRateLimiter(url, "chat", settings.chat_ip_per_minute, settings.chat_session_per_minute)
+            app.state.note_limiter = DatabaseRateLimiter(url, "notes", 3, 30, seconds=3600)
         app.state.database_url = settings.database_url
         key = settings.groq_api_key
         app.state.groq_client = None

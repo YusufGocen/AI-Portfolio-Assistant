@@ -39,7 +39,7 @@ async def leave_note(note: Note, request: Request) -> Response:
     if not settings.smtp_user or not settings.smtp_password:
         raise HTTPException(503, "mail_unconfigured")
     ip = request.client.host if request.client else "unknown"
-    wait = request.app.state.note_limiter.admit(ip, "mailbox")
+    wait = await asyncio.to_thread(request.app.state.note_limiter.admit, ip, "mailbox")
     if wait:
         raise HTTPException(429, "rate_limited", headers={"Retry-After": str(wait)})
     try:

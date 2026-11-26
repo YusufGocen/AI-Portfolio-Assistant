@@ -1,3 +1,4 @@
+import asyncio
 import json
 from uuid import UUID
 from contextlib import aclosing
@@ -14,7 +15,7 @@ from app.services.groq_service import GroqReplyError
 router = APIRouter(tags=["chat"])
 
 
-def chat_settings(request: Request):
+async def chat_settings(request: Request):
     client = request.app.state.groq_client
     if client is None:
         raise HTTPException(503, "Sohbet servisi yapılandırılmadı.")
@@ -26,7 +27,7 @@ def chat_settings(request: Request):
         session = str(UUID(request.headers.get("x-chat-session", "")))
     except ValueError:
         session = f"ip:{ip}"
-    wait = request.app.state.chat_limiter.admit(ip, session)
+    wait = await asyncio.to_thread(request.app.state.chat_limiter.admit, ip, session)
     if wait:
         raise HTTPException(429, detail={"code": "chat_rate_limit", "retry_after": wait},
                             headers={"Retry-After": str(wait)})
@@ -37,7 +38,7 @@ def chat_settings(request: Request):
 async def chat(payload: ChatRequest, request: Request) -> ChatResponse:
     """Portfolyo sorusunu modele gönderir. Sonraki istekte aynı conversation_id kullanılabilir."""
     try:
-        return await create_reply(payload, *chat_settings(request))
+        return await create_reply(payload, *(await chat_settings(request)))
     except DatabaseError as exc:
         raise HTTPException(503, "Sohbet kaydedilemedi. Yeniden deneyin.") from exc
     except GroqReplyError as exc:
@@ -51,7 +52,7 @@ def event_frame(event: str, data: dict) -> str:
 @router.post("/chat/stream", summary="Portfolyo yanıtını canlı izle",
              responses={200: {"content": {"text/event-stream": {}}}}, response_class=StreamingResponse)
 async def chat_stream(payload: ChatRequest, request: Request) -> StreamingResponse:
-    settings = chat_settings(request)
+    settings = await chat_settings(request)
 
     async def events():
         try:

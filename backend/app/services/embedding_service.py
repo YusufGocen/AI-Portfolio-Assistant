@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -8,7 +9,9 @@ from tokenizers import Tokenizer
 MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 REVISION = "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
 MODEL_KEY = f"{MODEL}@{REVISION}:qint8_arm64"
-CACHE = Path.home() / ".cache" / "ai-portfolio-assistant" / "minilm" / REVISION
+DEFAULT_DIRECTORY = (Path(__file__).resolve().parents[2] / "model" if os.environ.get("VERCEL") == "1"
+                     else Path.home() / ".cache" / "ai-portfolio-assistant" / "minilm" / REVISION)
+CACHE = Path(os.environ.get("EMBEDDING_MODEL_DIR", DEFAULT_DIRECTORY))
 
 
 @lru_cache(maxsize=1)

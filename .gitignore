@@ -21,3 +21,6 @@ htmlcov/
 
 # macOS
 .DS_Store
+
+# Downloaded embedding assets
+backend/model/
