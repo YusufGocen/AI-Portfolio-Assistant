@@ -31,6 +31,8 @@ SCENARIOS = [
             ("What was his actual role there?", ["intern"], [])]),
     ("tr", [("Java backend için almayalım o zaman?", ["spring|java", "api|veri|servis"], ["riskli|frontend|react native"]),
             ("Ama biz Java için düşünüyorduk.", ["java|spring|backend"], ["riskli|frontend|react native"])]),
+    ("tr", [("Eğitim geçmişi hakkında neler söyleyebilirsin?", ["2026", "tamamladı|mezun"], ["tamamlayacak"]),
+            ("yusuf okulu bitirdimi", ["tamamladı|tamamlamış|mezun"], ["mezun olmamış|tamamlayacak|okuyor"])]),
 ]
 
 
