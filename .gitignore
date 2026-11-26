@@ -24,3 +24,6 @@ htmlcov/
 
 # Downloaded embedding assets
 backend/model/
+
+# Local development progress notes
+docs/*ilerleme.md

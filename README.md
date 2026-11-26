@@ -52,7 +52,7 @@ Yerel geliştirmede Groq anahtarını `backend/.env` içindeki `GROQ_API_KEY` al
 
 Docker Desktop çalışırken repo kökünde `docker compose up -d --build` komutunu kullan. İlk kurulumda kökteki Git tarafından yok sayılan `.env` dosyasına `POSTGRES_PASSWORD` ekle. Değeri üretmek için `openssl rand -hex 32` kullanabilirsin. Aynı veritabanı birimini kullandığın sürece bu değeri sakla. Groq ve SMTP ayarları mevcut `backend/.env` dosyasından çalışma anında yüklenir.
 
-Compose ayrı bir PostgreSQL 16 birimi oluşturur. `init` servisi pgvector uzantısını etkinleştirir, Alembic geçişlerini uygular ve portföyü indeksler. ARM64 MiniLM dosyaları yerel model önbelleğinden salt okunur bağlanır. Yeni bir Mac için indirme komutları [veri ilerleme kaydında](docs/veri-ilerleme.md) yer alır.
+Compose ayrı bir PostgreSQL 16 birimi oluşturur. `init` servisi pgvector uzantısını etkinleştirir, Alembic geçişlerini uygular ve portföyü indeksler. ARM64 MiniLM dosyaları yerel model önbelleğinden salt okunur bağlanır. Modeli ilk kez hazırlamak için backend dizininde sanal ortam etkinken aşağıdaki komutu çalıştır:
 
 Arayüzü [localhost:5180](http://localhost:5180) adresinde aç. Nginx aynı adresteki `/api/` isteklerini FastAPI’ye iletir ve sohbet yanıtlarını akış halinde aktarır. Veritabanı bağlantısını `curl -f http://localhost:5180/api/v1/health/database` ile kontrol et. Servis durumlarını `docker compose ps -a`, kurulum çıktısını `docker compose logs init` gösterir. `docker compose down` servisleri kapatır ve veritabanı birimini korur.
 
@@ -65,3 +65,9 @@ docker compose --env-file .env --env-file backend/.env -f compose.yaml -f compos
 ```
 
 Bu modda yeni sohbetler ve portföy indeksi Neon'a yazılır. Önceden yerel PostgreSQL'e kaydedilen sohbetler yerel birimde kalır. Neon'un boşta uyuyabilmesi için backend sağlık kontrolü yalnızca uygulamayı sorgular. Yerel veritabanına dönmek için standart docker compose up -d komutunu kullan.
+
+
+```sh
+cd backend
+EMBEDDING_MODEL_DIR="$HOME/.cache/ai-portfolio-assistant/minilm/e8f8c211226b894fcb81acc59f3b34ba3efd5f42" .venv/bin/python -m app.commands.download_model
+```
