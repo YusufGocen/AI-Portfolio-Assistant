@@ -1,8 +1,8 @@
 # AI Portfolio Assistant
 
-Projelerim, deneyimlerim ve teknik yetkinliklerim hakkında soruları yanıtlayan yapay zekâ destekli portföy asistanı.
+Projelerim, iş deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde sorular sorabileceğiniz yapay zekâ destekli bir portföy asistanı. Ziyaretçilerin çalışmalarımı sohbet ederek tanımasını sağlayan uygulama, Türkçe ve İngilizce iletişimi destekler. Konuşma geçmişini kullanarak takip sorularını yanıtlar ve ilgili proje, deneyim veya iletişim bilgilerini sohbet içinde sunar.
 
-React ve TypeScript arayüzü, FastAPI backend'i ve Groq model entegrasyonuyla çalışır. Portföy bilgileri PostgreSQL üzerinde saklanır, RAG ile ilgili kayıtlar seçilir ve yanıtlar gerçek zamanlı aktarılır.
+React ve TypeScript ile hazırlanan arayüz, Python ve FastAPI tabanlı backend üzerinden Groq dil modeline bağlanır. Yanıtlar oluşturulurken RAG yaklaşımıyla PostgreSQL üzerinde saklanan portföy kayıtları arasından soruyla ilgili bilgiler seçilir. MiniLM ve pgvector anlamsal aramayı sağlarken SSE, üretilen yanıtı gerçek zamanlı olarak arayüze aktarır. Sohbetler ve mesaj geri bildirimleri veritabanında tutulur; Docker Compose ise frontend, backend ve veritabanının birlikte çalıştırılmasını sağlar.
 
 ## Özellikler
 
