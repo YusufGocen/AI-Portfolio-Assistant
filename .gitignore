@@ -27,3 +27,6 @@ backend/model/
 
 # Local development progress notes
 docs/*ilerleme.md
+
+# Vercel local project metadata
+.vercel/
