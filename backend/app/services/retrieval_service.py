@@ -13,7 +13,7 @@ OVERVIEWS = {
     "experience.md": r"\bstaj\w*|\binternships?\b|hangi şirketlerde|nerelerde çalış|iş deneyim|deneyimler|iş tecrübeleri|work history|work experience|where (?:has|did) .+ work|each company|all .*(?:jobs|internships)",
     "projects.md": r"projeler(i|ini|inden)?\b|(?:what|which|all|his|his software|software) projects\b",
     "skills.md": r"hangi teknolojileri kullanıyor|teknik becerileri|what technologies does yusuf use|technical skills",
-    "contact.md": r"git\s*hub|linkedin|e-?posta|e-?mail|iletişime geç|nasıl ulaş|how (?:can|do) i (?:reach|contact)",
+    "contact.md": r"git\s*hub|linkedin|e-?posta|e-?mail|iletişim\w*|irtibat\w*|ulaş\w*|contact\w*|reach\w*|how (?:can|do) i (?:reach|contact)",
     "profile.md": r"\b(?:okul\w*|mezun\w*|lisans\w*|öğrenci\w*|eğitim\w*|üniversite\w*|graduat\w*|degree|student|education)\b|kariyer hedef|career goals|career direction|kimdir|tell me about yusuf|who is yusuf|eğitim geçmişi|educational background",
 }
 
