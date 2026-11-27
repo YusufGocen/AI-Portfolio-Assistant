@@ -11,7 +11,7 @@ export function EmbeddedHeader({ choice, onLanguageChange, onNewChat }: Embedded
   const english = useChatLanguage() === 'en'
   return (
     <header className="embedded-header">
-      <img src="/assistant-avatar.svg" alt="" className="embedded-mascot" />
+      <img src="/assistant-avatar.png" alt="" className="embedded-mascot" />
       <div className="min-w-0 flex-1">
         <h1>{english ? 'Yusuf’s AI Assistant' : 'Yusuf’un AI Asistanı'}</h1>
         <p>{english ? 'Ask about Yusuf' : 'Yusuf hakkında sorularını sor'}</p>

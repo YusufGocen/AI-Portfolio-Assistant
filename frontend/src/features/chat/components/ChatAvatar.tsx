@@ -3,7 +3,7 @@ import type { ChatMessage } from '../types'
 
 export function ChatAvatar({ role }: { role: ChatMessage['role'] }) {
   if (role === 'assistant') {
-    return <img src="/assistant-avatar.svg" alt="" aria-hidden="true" className="assistant-mascot-avatar" />
+    return <img src="/assistant-avatar.png" alt="" aria-hidden="true" className="assistant-mascot-avatar" />
   }
 
   return (
