@@ -2,6 +2,8 @@
 
 <img width="1466" height="763" alt="Ekran Resmi 2026-11-26 22 13 55" src="https://github.com/user-attachments/assets/99e6811a-e3d8-4a7f-afb1-fb51d647843a" />
 
+**Canlı Demo** — [ai-portfolio-assistant-nine.vercel.app](https://ai-portfolio-assistant-nine.vercel.app/)
+
 Projelerim, iş deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde sorular sorabileceğiniz yapay zekâ destekli bir portföy asistanı. Ziyaretçilerin çalışmalarımı sohbet ederek tanımasını sağlayan uygulama, Türkçe ve İngilizce iletişimi destekler. Konuşma geçmişini kullanarak takip sorularını yanıtlar ve ilgili proje, deneyim veya iletişim bilgilerini sohbet içinde sunar.
 
 React ve TypeScript ile hazırlanan arayüz, Python ve FastAPI tabanlı backend üzerinden Groq dil modeline bağlanır. Yanıtlar oluşturulurken RAG yaklaşımıyla PostgreSQL üzerinde saklanan portföy kayıtları arasından soruyla ilgili bilgiler seçilir. MiniLM ve pgvector anlamsal aramayı sağlarken SSE, üretilen yanıtı gerçek zamanlı olarak arayüze aktarır. Sohbetler ve mesaj geri bildirimleri veritabanında tutulur; Docker Compose ise frontend, backend ve veritabanının birlikte çalıştırılmasını sağlar.
@@ -435,11 +437,11 @@ Vitest ve Testing Library sohbet etkileşimleri ve akış ayrıştırma gibi dav
 
 CI birim testleri için gerçek Groq veya SMTP anahtarları gerekmez.
 
-## Dağıtım durumu
+## Dağıtım
 
-Yerel Docker kurulumu, Neon indeksleme ve sohbet kaydı çalışır durumdadır. Backend için Vercel yapılandırması ve model indirme komutu hazırlanmıştır. Linux AMD64 hedefinde embedding üretimi doğrulanmıştır.
+Frontend ve FastAPI ayrı Vercel projelerinde yayımlanır. GitHub proje kökleri frontend ve backend olarak ayarlanmıştır. Frontend /api isteklerini FastAPI projesine yönlendirir. Backend Frankfurt bölgesinde çalışır ve Neon PostgreSQL'e bağlanır.
 
-Canlı Vercel dağıtımını ve mevcut portföy siteme açılır sohbet entegrasyonunu sonraki aşamada tamamlayacağım.
+Model dosyaları derleme sırasında indirilir. Groq, Neon ve SMTP kimlik bilgileri Vercel ortam değişkenlerinde saklanır. Canlı frontend üzerinden SSE yanıt akışı ve sohbetin Neon'a kaydı doğrulanmıştır.
 
 ## İletişim
 
