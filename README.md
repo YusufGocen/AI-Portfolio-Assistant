@@ -2,7 +2,7 @@
 
 <img width="1466" height="763" alt="Ekran Resmi 2026-11-26 22 13 55" src="https://github.com/user-attachments/assets/99e6811a-e3d8-4a7f-afb1-fb51d647843a" />
 
-**Canlı Demo** — [ai-portfolio-assistant-nine.vercel.app](https://ai-portfolio-assistant-nine.vercel.app/)
+**Canlı Demo** — [ai-yusuf-assistant.vercel.app](https://ai-yusuf-assistant.vercel.app/)
 
 Projelerim, iş deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde sorular sorabileceğiniz yapay zekâ destekli bir portföy asistanı. Ziyaretçilerin çalışmalarımı sohbet ederek tanımasını sağlayan uygulama, Türkçe ve İngilizce iletişimi destekler. Konuşma geçmişini kullanarak takip sorularını yanıtlar ve ilgili proje, deneyim veya iletişim bilgilerini sohbet içinde sunar.
 
