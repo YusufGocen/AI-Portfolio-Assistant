@@ -72,3 +72,7 @@
 .widget-suggestions button:focus-visible { outline: 2px solid #087cf8; outline-offset: 2px; }
 @keyframes widget-pulse { 50% { opacity: .35; transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .widget-dots i { animation: none; } }
+.embedded-panel [role="log"] > ol { padding: 20px 14px; gap: 18px; }
+.embedded-panel .chat-bubble { padding: 12px 14px; }
+.embedded-panel [role="log"] .text-sm { font-size: 13px; }
+.embedded-panel form input, .embedded-panel form textarea { min-width: 0; }

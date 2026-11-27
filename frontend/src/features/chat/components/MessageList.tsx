@@ -2,7 +2,7 @@ import { useChatLanguage } from '../language'
 import { useEffect, useRef } from 'react'
 import type { ChatMessage } from '../types'
 import { ChatReplyStatus } from './ChatReplyStatus'
-import { ContactNote, isContactQuestion } from './ContactNote'
+import { ContactNote } from './ContactNote'
 import { MessageBubble } from './MessageBubble'
 
 type MessageListProps = {
@@ -25,11 +25,10 @@ export function MessageList({ messages, pending, error, onRetry }: MessageListPr
   return (
     <div ref={listRef} role="log" aria-label={english ? 'Chat messages' : 'Sohbet mesajları'} className="flex-1 overflow-y-auto">
       <ol className="mx-auto grid max-w-4xl gap-4 px-5 py-6 sm:px-8">
-        {messages.map((message, index) => (
+        {messages.map((message) => (
           <li key={message.id}>
             <MessageBubble message={message}>
-              {message.conversationId && messages[index - 1]?.source === 'typed'
-                && isContactQuestion(messages[index - 1].content) && <ContactNote />}
+              {message.conversationId && message.contactForm && <ContactNote />}
             </MessageBubble>
           </li>
         ))}

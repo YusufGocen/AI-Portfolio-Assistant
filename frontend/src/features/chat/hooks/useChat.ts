@@ -53,7 +53,7 @@ export function useChat(language: LanguageChoice) {
       if (request.signal.aborted) return
 
       conversationId.current = response.conversationId
-      setMessages((current) => [...discardPartial(current), response.message])
+      setMessages((current) => [...discardPartial(current), { ...response.message, contactForm: showForm }])
       setReply({ status: 'idle' })
     } catch (error) {
       if (request.signal.aborted) return
@@ -70,14 +70,14 @@ export function useChat(language: LanguageChoice) {
     }
   }
 
-  function sendMessage(question?: string) {
+  function sendMessage(question?: string, contactForm = false) {
     const content = (question ?? draft).trim()
 
     if (!content || activeRequest.current || reply.status === 'error') return
 
     appendQuestion(content, question === undefined ? 'typed' : 'suggested')
     if (question === undefined) setDraft('')
-    void requestReply(content, question === undefined && isContactQuestion(content))
+    void requestReply(content, contactForm || (question === undefined && isContactQuestion(content)))
   }
 
   function resetChat() {
