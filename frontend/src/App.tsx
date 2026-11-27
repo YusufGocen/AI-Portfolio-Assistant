@@ -7,7 +7,7 @@ const introDuration = 2500
 const motionPreference = '(prefers-reduced-motion: reduce)'
 
 export function App() {
-  const [showIntro, setShowIntro] = useState(() => !window.matchMedia?.(motionPreference).matches)
+  const [showIntro, setShowIntro] = useState(() => window.location.pathname !== '/embed' && !window.matchMedia?.(motionPreference).matches)
 
   useEffect(() => {
     if (!showIntro) return
@@ -22,7 +22,7 @@ export function App() {
     }
   }, [showIntro])
 
-  if (!showIntro) return <ChatPage />
+  if (!showIntro) return <ChatPage embedded={window.location.pathname === '/embed'} />
 
   return (
     <div role="status" aria-label="Sohbet açılıyor" className="startup-screen" style={{ animationDuration: introDuration + 'ms' }}>
