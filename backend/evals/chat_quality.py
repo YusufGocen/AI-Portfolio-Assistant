@@ -16,7 +16,7 @@ from app.core.config import Settings
 # Patterns check essential facts. Review the printed replies for meaning and language.
 SCENARIOS = [
     ("tr", [("githbu üzerinden profiline geçebilir miyim?", [r"https://github\.com/YusufGocen"], [])]),
-    ("en", [("Where did Yusuf work or intern? Name the organizations.", ["NeveraTech", "Rast Mobile", "FLO", "Smartiks", "Doping"], [])]),
+    ("en", [("Where did Yusuf work or intern? Name the organizations.", ["NeveraTech", "Rast Mobile", "Smartiks", "Doping"], ["FLO"])]),
     ("tr", [("Yusuf’un kariyer hedefleri neler?", ["full.stack|uçtan uca", "web|frontend|arayüz", "mobil|react native", "backend|servis|arka uç|spring", "yapay zek|\\bAI\\b|RAG"], ["mikroservis|girişimcilik"])]),
     ("en", [("What was Yusuf's role at Rast Mobile?", ["intern", "React Native"], []),
             ("Which platforms did he build for there?", ["iOS", "Android"], [])]),

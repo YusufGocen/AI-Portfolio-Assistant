@@ -47,6 +47,12 @@ def select_context(database_url: str, request: ChatRequest) -> str:
     if not hits:
         logger.warning("No indexed portfolio records for the current model")
         return portfolio_context()
+    flo_requested = re.search(r"\bflo\b", question, re.I) or any(
+        turn.role == "user" and re.search(r"\bflo\b", turn.content, re.I)
+        for turn in request.history[-2:]
+    )
+    if not flo_requested:
+        hits = [hit for hit in hits if not re.search(r"\bFLO Group\b", hit.content, re.I)]
     if hiring:
         hits = [hit for hit in hits if hit.source in sources]
     if sources:
