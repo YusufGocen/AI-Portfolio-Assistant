@@ -76,3 +76,11 @@
 .embedded-panel .chat-bubble { padding: 12px 14px; }
 .embedded-panel [role="log"] .text-sm { font-size: 13px; }
 .embedded-panel form input, .embedded-panel form textarea { min-width: 0; }
+.embedded-mascot {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 7px rgb(38 125 225 / 16%));
+}
+.embedded-panel .assistant-mascot-avatar { width: 36px; height: 36px; }

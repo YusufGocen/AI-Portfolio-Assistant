@@ -324,3 +324,10 @@
 @media (prefers-reduced-motion: reduce) {
   .orbital-code-mark__ring { animation: none; }
 }
+.assistant-mascot-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgb(38 125 225 / 15%));
+}
