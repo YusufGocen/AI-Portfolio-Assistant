@@ -7,6 +7,8 @@ import { ChatHeader } from '../features/chat/components/ChatHeader'
 import { ChatWelcome } from '../features/chat/components/ChatWelcome'
 import { MessageComposer } from '../features/chat/components/MessageComposer'
 import { MessageList } from '../features/chat/components/MessageList'
+import { useWidgetGreeting } from '../features/chat/hooks/useWidgetGreeting'
+import { WidgetSuggestions } from '../features/chat/components/WidgetSuggestions'
 import { useChat } from '../features/chat/hooks/useChat'
 
 import { LanguageContext, type LanguageChoice } from '../features/chat/language'
@@ -18,6 +20,8 @@ export function ChatPage({ embedded = false }: { embedded?: boolean }) {
     document.documentElement.lang = language
   }, [language])
   const { draft, setDraft, messages, reply, sendMessage, resetChat, retryReply } = useChat(choice)
+  const { ready, greeting } = useWidgetGreeting(embedded, language)
+  const visibleMessages = embedded && ready ? [greeting, ...messages] : messages
   const pending = reply.status === 'pending'
   const error = reply.status === 'error' ? reply.message : null
   const inputRef = useRef<HTMLTextAreaElement>(null)
@@ -36,26 +40,28 @@ export function ChatPage({ embedded = false }: { embedded?: boolean }) {
 
           <main className="flex min-h-0 flex-1 flex-col">
             <div
-              hidden={messages.length > 0}
+              hidden={embedded || messages.length > 0}
               className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"
             >
               <div className="my-auto">
-                {embedded ? <div className="embedded-empty">
-                  <h2>{language === 'en' ? 'Meet Yusuf' : 'Yusuf’u tanı'}</h2>
-                  <p>{language === 'en' ? 'Ask about his projects, experience and technical skills.' : 'Projeleri, deneyimleri ve teknik becerileri hakkında soru sorabilirsin.'}</p>
-                </div> : <ChatWelcome onQuestionSelect={sendMessage} />}
+                <ChatWelcome onQuestionSelect={sendMessage} />
               </div>
             </div>
-            {messages.length > 0 && (
-              <MessageList messages={messages} pending={pending && messages[messages.length - 1]?.role === 'user'} error={error} onRetry={retryReply} />
+            {embedded && !ready && <div role="status" className="widget-preparing">
+              <span className="widget-dots" aria-hidden="true"><i /><i /><i /></span>
+              {language === 'en' ? 'Assistant is getting ready…' : 'Asistan hazırlanıyor…'}
+            </div>}
+            {visibleMessages.length > 0 && (
+              <MessageList messages={visibleMessages} pending={pending && messages[messages.length - 1]?.role === 'user'} error={error} onRetry={retryReply} />
             )}
+            {embedded && ready && messages.length === 0 && <WidgetSuggestions onSelect={sendMessage} />}
           </main>
 
           <MessageComposer
             draft={draft}
             onDraftChange={setDraft}
             onSend={() => sendMessage()}
-            sendBlocked={pending || error !== null}
+            sendBlocked={pending || error !== null || (embedded && !ready)}
             inputRef={inputRef}
           />
         </div>
