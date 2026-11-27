@@ -50,30 +50,3 @@
 @media (prefers-reduced-motion: reduce) {
   .assistant-widget-launcher { animation: none; }
 }
-
-
-.assistant-widget-label {
-  right: 66px;
-  top: 24px;
-  padding: 8px 15px 8px 12px;
-  border-radius: 14px 5px 14px 14px;
-  font-size: 12px;
-  box-shadow: 0 4px 14px rgb(28 93 157 / 9%);
-  z-index: -1;
-}
-@media (max-width: 480px) {
-  .assistant-widget-label { right: 59px; top: 21px; }
-}
-
-.assistant-widget-label {
-  right: 64px;
-  top: auto;
-  bottom: 5px;
-  padding: 6px 9px;
-  border-radius: 11px 11px 3px 11px;
-  font-size: 10px;
-  line-height: 1.2;
-}
-@media (max-width: 480px) {
-  .assistant-widget-label { right: 57px; top: auto; bottom: 4px; }
-}
