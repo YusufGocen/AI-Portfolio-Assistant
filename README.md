@@ -2,11 +2,12 @@
 
 <img width="1466" height="763" alt="Ekran Resmi 2026-11-26 22 13 55" src="https://github.com/user-attachments/assets/99e6811a-e3d8-4a7f-afb1-fb51d647843a" />
 
-**Canlı Demo** — [ai-yusuf-assistant.vercel.app](https://ai-yusuf-assistant.vercel.app/)
 
 Projelerim, iş deneyimlerim, eğitimim ve teknik yetkinliklerim hakkında doğal dilde sorular sorabileceğiniz yapay zekâ destekli bir portföy asistanı. Ziyaretçilerin çalışmalarımı sohbet ederek tanımasını sağlayan uygulama, Türkçe ve İngilizce iletişimi destekler. Konuşma geçmişini kullanarak takip sorularını yanıtlar ve ilgili proje, deneyim veya iletişim bilgilerini sohbet içinde sunar.
 
 React ve TypeScript ile hazırlanan arayüz, Python ve FastAPI tabanlı backend üzerinden Groq dil modeline bağlanır. Yanıtlar oluşturulurken RAG yaklaşımıyla PostgreSQL üzerinde saklanan portföy kayıtları arasından soruyla ilgili bilgiler seçilir. MiniLM ve pgvector anlamsal aramayı sağlarken SSE, üretilen yanıtı gerçek zamanlı olarak arayüze aktarır. Sohbetler ve mesaj geri bildirimleri veritabanında tutulur; Docker Compose ise frontend, backend ve veritabanının birlikte çalıştırılmasını sağlar.
+
+**🌐 Canlı site:** : [ai-yusuf-assistant.vercel.app](https://ai-yusuf-assistant.vercel.app/)
 
 ## Özellikler
 
