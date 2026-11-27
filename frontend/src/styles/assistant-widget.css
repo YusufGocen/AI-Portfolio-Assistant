@@ -34,3 +34,19 @@
   .assistant-widget-panel:not([hidden]) { animation: none; }
   .assistant-widget-launcher { transition: none; }
 }
+
+.assistant-widget-launcher img {
+  animation: assistant-float 4.5s ease-in-out infinite;
+}
+.assistant-widget-launcher:hover img,
+.assistant-widget-launcher:focus-visible img,
+.assistant-widget-launcher[aria-expanded="true"] img {
+  animation-play-state: paused;
+}
+@keyframes assistant-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-widget-launcher img { animation: none; }
+}
