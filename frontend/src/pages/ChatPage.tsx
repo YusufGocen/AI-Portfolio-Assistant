@@ -14,7 +14,30 @@ import { useChat } from '../features/chat/hooks/useChat'
 import { LanguageContext, type LanguageChoice } from '../features/chat/language'
 
 export function ChatPage({ embedded = false }: { embedded?: boolean }) {
-  const [choice, setChoice] = useState<LanguageChoice>('tr')
+  const [choice, setChoice] = useState<LanguageChoice>(() =>
+    embedded && new URLSearchParams(window.location.search).get('language') === 'en' ? 'en' : 'tr')
+  useEffect(() => {
+    if (!embedded || window.parent === window) return;
+    const parentOrigin = document.referrer ? new URL(document.referrer).origin : null;
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== window.parent || event.origin !== parentOrigin) return;
+      if (event.data?.type === 'portfolio-assistant-language' && ['tr', 'en'].includes(event.data.language)) {
+        setChoice(event.data.language);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && parentOrigin) {
+        window.parent.postMessage({ type: 'portfolio-assistant-minimize' }, parentOrigin);
+      }
+    };
+    window.addEventListener('message', onMessage);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [embedded]);
+
   const language = choice === 'en' ? 'en' : 'tr'
   useEffect(() => {
     document.documentElement.lang = language
