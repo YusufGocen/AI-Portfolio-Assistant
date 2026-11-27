@@ -7,6 +7,7 @@
       "source": "/api/:path*",
       "destination": "https://ai-portfolio-assistant-api.vercel.app/api/:path*"
     },
-    { "source": "/embed", "destination": "/index.html" }
+    { "source": "/embed", "destination": "/index.html" },
+    { "source": "/widget-demo", "destination": "/index.html" }
   ]
 }
