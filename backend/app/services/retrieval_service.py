@@ -19,6 +19,13 @@ OVERVIEWS = {
 
 def select_context(database_url: str, request: ChatRequest) -> str:
     question = re.sub(r"\bgithbu", "github", request.message, flags=re.I)
+    social = re.fullmatch(
+        r"(?:merhaba|selam|selamlar|hey|hi|hello|günaydın|iyi (?:günler|akşamlar)|"
+        r"teşekkür(?:ler| ederim)?|sağ ?ol|thanks|thank you|nasılsın|how are you)[!?.\s]*",
+        question.strip(), re.I,
+    )
+    if social:
+        return ""
     queries = [question]
     if request.history:
         previous = "\n".join(turn.content[:300] for turn in request.history[-2:])
