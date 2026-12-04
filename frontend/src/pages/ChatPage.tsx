@@ -61,10 +61,10 @@ export function ChatPage({ embedded = false }: { embedded?: boolean }) {
             inputRef.current?.focus()
           }} />
 
-          <main className="flex min-h-0 flex-1 flex-col">
+          <main className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div
               hidden={embedded || messages.length > 0}
-              className="flex flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"
+              className="flex min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-8 sm:py-8"
             >
               <div className="my-auto">
                 <ChatWelcome onQuestionSelect={sendMessage} />
